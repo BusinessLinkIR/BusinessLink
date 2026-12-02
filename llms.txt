@@ -28,6 +28,8 @@
 - [/business](https://businesslink.ir/business.html): بیزینس پلن/پیچ دک سرمایه‌گذاری با پیش‌بینی مالی سه‌ساله
 - [/marketing](https://businesslink.ir/marketing.html): مارکتینگ پلن نسخهٔ ۲ (۵ فاز، ۴ ستون کانال، بودجه، KPI) + دانلود سند
 - [/join](https://businesslink.ir/join.html): سطوح عضویت و روال بررسی ۵ مرحله‌ای
+- [/privacy](https://businesslink.ir/privacy.html): سیاست حفظ حریم خصوصی (بدون کوکی ردیابی، معرفی‌ها با رضایت دو طرف، پاسخ در ۷۲ ساعت)
+- [/terms](https://businesslink.ir/terms.html): قوانین عضویت و استفاده (صندلی انحصاری، ممنوعیت اسپم، محرمانگی، زبان مرجع: فارسی)
 - [/admin](https://businesslink.ir/admin.html): CRM داخلی تیم (عمومی نیست)
 
 ## تماس

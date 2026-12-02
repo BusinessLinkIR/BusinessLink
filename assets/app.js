@@ -29,9 +29,11 @@
       if(!el.dataset.faph){el.dataset.faph=el.getAttribute('placeholder')}
       el.setAttribute('placeholder',l==='fa'?el.dataset.faph:el.getAttribute('data-en-ph'));
     });
-    document.querySelectorAll('.lang-btn').forEach(function(b){b.classList.toggle('active',b.dataset.lang===l)});
+    var lb=document.getElementById('langBtn');
+    if(lb) lb.textContent = l==='fa' ? 'فا' : 'EN';
   }
-  document.querySelectorAll('.lang-btn').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var lbBtn=document.getElementById('langBtn');
+  if(lbBtn) lbBtn.addEventListener('click',function(){apply(lang==='fa'?'en':'fa')});
   apply(lang);
   /* burger */
   var bg=document.getElementById('burger'),nl=document.getElementById('navLinks');

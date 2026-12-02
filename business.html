@@ -45,11 +45,11 @@
 </head>
 <body>
 <nav><div class="nav-in">
-<a class="logo" href="index.html"><img src="/logo/logo-tile.svg" alt="لوگوی هم‌افزا BL" width="38" height="38"><span data-en="HamAfza">هم‌افزا</span></a>
-<div class="nav-links" id="navLinks"><a href="index.html" data-en="Home">خانه</a><a href="why.html" data-en="Why HamAfza">چرا هم‌افزا</a><a href="features.html" data-en="Features">امکانات</a><a href="chapters.html" data-en="Chapters">فصل‌ها</a><a href="events.html" data-en="Events">رویدادها</a><a href="academy.html" data-en="Academy">آکادمی</a><a href="knowledge.html" data-en="Knowledge">پایگاه دانش</a><a href="business.html" data-en="Business Plan">بیزینس پلن</a><a href="join.html" data-en="Join">عضویت</a><a href="about.html" data-en="About">دربارهٔ ما</a><a href="contact.html" data-en="Contact">تماس</a></div>
+<a class="logo" href="index.html"><img src="/logo/logo-tile.svg" alt="لوگوی هم‌افزا — دست‌دادن دو کسب‌وکار" width="38" height="38"><span data-en="HamAfza">هم‌افزا</span></a>
+<div class="nav-links" id="navLinks"><a href="index.html" data-en="Home">خانه</a><div class="nav-item"><button class="nav-drop" type="button" data-en="Organization">سازمان <i>▾</i></button><div class="dropdown"><a href="why.html" data-en="Why HamAfza">چرا هم‌افزا</a><a href="about.html" data-en="About">دربارهٔ ما</a><a href="contact.html" data-en="Contact">تماس با ما</a></div></div><div class="nav-item"><button class="nav-drop" type="button" data-en="Services">خدمات <i>▾</i></button><div class="dropdown"><a href="features.html" data-en="Features">امکانات</a><a href="chapters.html" data-en="Chapters">فصل‌ها</a><a href="events.html" data-en="Events">رویدادها</a><a href="academy.html" data-en="Academy">آکادمی</a></div></div><div class="nav-item"><button class="nav-drop" type="button" data-en="Resources">منابع <i>▾</i></button><div class="dropdown"><a href="knowledge.html" data-en="Knowledge">پایگاه دانش</a><a href="guide.html" data-en="Networking Guide">راهنمای شبکه‌سازی</a><a href="article-1.html" data-en="First Article">مقالهٔ اول</a><a href="business.html" data-en="Business Plan">بیزینس پلن</a><a href="marketing.html" data-en="Marketing Plan">مارکتینگ پلن</a></div></div><a href="join.html" data-en="Join">عضویت</a></div>
 <div class="nav-cta">
 <button class="theme-btn" id="themeBtn" aria-label="تغییر تم">🌙</button>
-<button class="lang-btn" data-lang="fa">FA</button><button class="lang-btn" data-lang="en">EN</button>
+<button class="lang-btn" id="langBtn" aria-label="تغییر زبان">فا</button>
 <a href="join.html" class="btn btn-primary" style="padding:9px 20px;font-size:.88rem" data-en="Join HamAfza">درخواست عضویت</a>
 <button class="burger" id="burger" aria-label="منو">☰</button>
 </div></div></nav>
@@ -211,27 +211,58 @@
 </section>
 
 </main>
-<footer><div class="container">
+<footer>
+<div class="container">
 <div class="foot-grid">
+<div class="foot-brand">
+<a class="logo" href="index.html"><img src="/logo/logo-tile.svg" alt="لوگوی هم‌افزا" width="40" height="40"><span data-en="HamAfza">هم‌افزا</span></a>
+<p data-en="Iran's largest networking organization in the making — weekly referral chapters, structured opportunities and follow-up until a real outcome.">بزرگ‌ترین سازمان شبکه‌سازی در حال ساختِ ایران — فصل‌های هفتگی ارجاع، فرصت‌های ساختارمند و پیگیری تا نتیجهٔ واقعی.</p>
+<div class="foot-social">
+<a href="https://t.me/AmirMotefaker" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.5.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.5 13.2l-4.4-1.4c-1-.3-1-1 .2-1.4L20.4 3.1c.8-.3 1.7.2 1.5 1.5z"/></svg></a>
+<a href="https://wa.me/989127893644" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1a14 14 0 0 1-6.2-5.4c-.5-.8-.9-1.7-.9-2.5 0-.9.5-1.4.7-1.6.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .5.4l.8 2c.1.2.1.3 0 .5l-.4.6c-.2.2-.3.3-.1.6a10 10 0 0 0 4.5 3.9c.3.1.5.1.7-.1l.9-1c.2-.3.4-.3.7-.2l2 1c.3.1.5.2.5.4v.6z"/></svg></a>
+<a href="https://www.linkedin.com/company/businesslinkir" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.2 8h4.6v14.8H.2V8zm7.6 0h4.4v2h.1c.6-1.1 2.1-2.3 4.3-2.3 4.6 0 5.4 3 5.4 6.9v8.2h-4.6v-7.3c0-1.7 0-4-2.4-4s-2.8 1.9-2.8 3.9v7.4H7.8V8z"/></svg></a>
+<a href="https://instagram.com/businesslink.ir" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.5a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
+</div>
+</div>
+<div class="foot-col"><h4 data-en="Organization">سازمان</h4><a href="why.html" data-en="Why HamAfza">چرا هم‌افزا</a><a href="about.html" data-en="About Us">دربارهٔ ما</a><a href="contact.html" data-en="Contact">تماس با ما</a></div>
+<div class="foot-col"><h4 data-en="Services">خدمات</h4><a href="features.html" data-en="Features">امکانات</a><a href="chapters.html" data-en="Chapters">فصل‌ها</a><a href="events.html" data-en="Events">رویدادها</a><a href="academy.html" data-en="Academy">آکادمی</a></div>
+<div class="foot-col"><h4 data-en="Resources">منابع</h4><a href="knowledge.html" data-en="Knowledge Base">پایگاه دانش</a><a href="guide.html" data-en="Networking Guide">راهنمای شبکه‌سازی</a><a href="business.html" data-en="Business Plan">بیزینس پلن</a><a href="marketing.html" data-en="Marketing Plan">مارکتینگ پلن</a></div>
+<div class="foot-col"><h4 data-en="Membership">عضویت</h4><a href="join.html" data-en="Membership">عضویت</a><a href="join.html#tiers" data-en="Membership Tiers">سطوح عضویت</a><a href="join.html#process" data-en="Review Process">روال بررسی</a><a href="contact.html" data-en="Request an Invitation">درخواست دعوت‌نامه</a></div>
+<div class="foot-col foot-contact">
+<h4 data-en="Contact">تماس</h4>
+<a href="tel:+989127893644" dir="ltr" style="font-family:var(--mono,monospace)">+98 912 789 3644</a>
+<a href="mailto:hello@businesslink.ir" data-en="hello@businesslink.ir">hello@businesslink.ir</a>
+<span data-en="Tehran · Isfahan · Shiraz — and online chapters everywhere.">تهران · اصفهان · شیراز — و فصل‌های آنلاین در همه‌جا.</span>
+</div>
+</div>
+
+<div class="foot-news">
 <div>
-<a class="logo" href="index.html" style="margin-bottom:14px"><img src="/logo/logo-tile.svg" alt="لوگوی هم‌افزا" width="38" height="38"><span data-en="HamAfza">هم‌افزا</span></a>
-<p style="color:var(--muted);font-size:.9rem;margin-top:12px" data-en="Iran's business-development network — from connection to opportunity, from opportunity to growth. Building Iran's largest networking organization: a verified professional community, a B2B opportunity hub, human-powered targeted matchmaking, events and specialized sessions.">شبکهٔ توسعهٔ کسب‌وکار ایران — از ارتباط تا فرصت، از فرصت تا رشد. در حال ساختن بزرگ‌ترین سازمان شبکه‌سازی ایران: جامعهٔ حرفه‌ای اعتبارسنجی‌شده، مرکز فرصت‌های B2B، تطبیق هدفمند انسانی، رویدادها و نشست‌های تخصصی.</p>
+<h3 data-en="HamAfza Newsletter">خبرنامهٔ هم‌افزا</h3>
+<p data-en="One bilingual networking article a week — plus early access to events. No spam, ever.">هر هفته یک مقالهٔ دوزبانهٔ شبکه‌سازی — به‌همراه دسترسی زودهنگام به رویدادها. بدون اسپم.</p>
 </div>
-<div><h5 data-en="Site">سایت</h5><ul><li><a href="index.html" data-en="Home">خانه</a></li><li><a href="why.html" data-en="Why HamAfza">چرا هم‌افزا</a></li><li><a href="features.html" data-en="Features">امکانات</a></li><li><a href="chapters.html" data-en="Chapters">فصل‌ها</a></li><li><a href="events.html" data-en="Events">رویدادها</a></li><li><a href="academy.html" data-en="Academy">آکادمی</a></li><li><a href="knowledge.html" data-en="Knowledge">پایگاه دانش</a></li><li><a href="business.html" data-en="Business Plan">بیزینس پلن</a></li><li><a href="join.html" data-en="Join">عضویت</a></li><li><a href="about.html" data-en="About">دربارهٔ ما</a></li><li><a href="contact.html" data-en="Contact">تماس</a></li><li><a href="marketing.html" data-en="Marketing Plan">مارکتینگ پلن</a></li><li><a href="guide.html" data-en="B2B Networking Guide">راهنمای شبکه‌سازی</a></li></ul></div>
-<div><h5 data-en="Connect">ارتباط</h5><ul>
-<li><a href="tel:+989127893644" data-en="Call: 0912 789 3644">تماس: ۰۹۱۲۷۸۹۳۶۴۴</a></li>
-<li><a href="https://wa.me/989127893644" target="_blank" rel="noopener">WhatsApp</a></li>
-<li><a href="https://t.me/AmirMotefaker" target="_blank" rel="noopener">Telegram</a></li>
-<li><a href="https://amirmotefaker.ir" target="_blank" rel="noopener">amirmotefaker.ir</a></li>
-</ul></div>
+<form class="news-form" onsubmit="newsOK(event)">
+<input type="email" required data-en-ph="Your email address" placeholder="ایمیل شما">
+<button class="btn btn-primary" type="submit" data-en="Subscribe">عضویت در خبرنامه</button>
+</form>
 </div>
-<div class="foot-bottom">
-<div class="col">
-<span data-en="© 1405 HamAfza (HAMAFZA) — All rights reserved.">© ۱۴۰۵ هم‌افزا (HAMAFZA) — تمامی حقوق محفوظ است.</span>
-<span class="credit" data-en-html='Crafted with <span class="heart">❤️</span> for Iran by <a class="author-link" href="https://amirmotefaker.ir" target="_blank" rel="noopener">Amir Motefaker</a>'>ساخته شده با <span class="heart">❤️</span> برای ایران توسط <a class="author-link" href="https://amirmotefaker.ir" target="_blank" rel="noopener">امیر متفکر</a></span>
 </div>
-<span data-en="Official domain: BusinessLink.ir">دامنهٔ رسمی: BusinessLink.ir</span>
-</div></div></footer>
-<script src="/assets/app.js"></script>
+<div class="foot-legal"><div class="container" style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:center">
+<a href="privacy.html" data-en="Privacy Policy">سیاست حفظ حریم خصوصی</a>
+<a href="terms.html" data-en="Terms &amp; Conditions">قوانین و شرایط استفاده</a>
+<a href="privacy.html#cookies" data-en="Cookie Policy">سیاست کوکی</a>
+<span style="opacity:.7" data-en="© 2026 HamAfza — BusinessLink.ir">© ۱۴۰۵ هم‌افزا — BusinessLink.ir</span>
+<a href="https://amirmotefaker.ir" style="opacity:.7" data-en="Built with ♥ by Amir Motefaker">ساخته‌شده با ♥ توسط امیر متفکر</a>
+</div></div>
+<script>
+function newsOK(e){e.preventDefault();
+  var f=e.target, m=document.createElement('span');
+  m.setAttribute('data-en','✓ Done — the first issue is on its way.'); m.textContent='✓ ثبت شد — شمارهٔ اول به‌زودی می‌رسد.';
+  m.style.color='var(--accText)'; m.style.fontSize='.85rem';
+  f.replaceWith(m);}
+</script>
+</footer>
+<script src="/assets/app.js?v=2.3" defer></script>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </body>
 </html>
