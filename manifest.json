@@ -1,15 +1,20 @@
 {
-  "name": "هم‌افزا | شبکه توسعه کسب‌وکار ایران",
+  "name": "هم‌افزا | HamAfza — BusinessLink.ir",
   "short_name": "هم‌افزا",
-  "description": "شبکهٔ تخصصی توسعهٔ کسب‌وکار ایران — جامعهٔ حرفه‌ای اعتبارسنجی‌شده، مرکز فرصت‌های B2B و تطبیق هدفمند انسانی",
-  "lang": "fa-IR",
-  "dir": "rtl",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#070B14",
-  "theme_color": "#070B14",
+  "theme_color": "#85ced1",
   "icons": [
-    { "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+    {
+      "src": "/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
   ]
 }

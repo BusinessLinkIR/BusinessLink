@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="BusinessLink monogram"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="11">
-<path d="M19 18 V82" stroke="#04121C"/>
-<path d="M19 18 H48 A16 16 0 0 1 48 50" stroke="#04121C"/>
-<path d="M19 82 H52 A16 16 0 0 0 52 50 H19" stroke="#04121C"/>
-<path d="M78 18 V82 H94" stroke="#04121C"/>
-<path d="M19 50 H78" stroke="#2DD4A8"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 100"><g fill="#0A1622" fill-rule="evenodd"><path d="M17 18 H50 C62 18 67 23 67 34 C67 43.5 62.5 49 53 50 C62.5 51 67 56.5 67 66 C67 77 62 82 50 82 H17 Z M30 27 H47.5 C53.5 27 55.5 30 55.5 34 C55.5 38 53.5 41 47.5 41 H30 Z M30 59 H47.5 C53.5 59 55.5 62 55.5 66 C55.5 70 53.5 73 47.5 73 H30 Z"/><path d="M77 18 H90 V69 H99 V82 H77 Z"/></g></svg>
