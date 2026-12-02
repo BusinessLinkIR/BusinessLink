@@ -27,8 +27,8 @@ nav{position:sticky;top:0;z-index:50;background:rgba(7,11,20,.82);backdrop-filte
 .nav-in{max-width:var(--maxw);margin:0 auto;padding:12px clamp(16px,4vw,28px);display:flex;align-items:center;gap:20px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.12rem;flex:none}
 .logo img{width:38px;height:38px;border-radius:12px}
-.nav-links{display:flex;gap:4px;flex:1;justify-content:center;flex-wrap:wrap}
-.nav-links a{padding:8px 13px;border-radius:10px;font-size:.92rem;font-weight:600;color:var(--muted);transition:.2s}
+.nav-links{display:flex;gap:1px;flex:1;justify-content:center;flex-wrap:wrap}
+.nav-links a{padding:8px 9px;border-radius:10px;font-size:.86rem;font-weight:600;color:var(--muted);transition:.2s}
 .nav-links a:hover{color:var(--txt);background:var(--surface2)}
 .nav-links a.active{color:var(--txt);background:var(--surface2)}
 .nav-cta{display:flex;align-items:center;gap:8px;flex:none}
@@ -155,6 +155,21 @@ html[dir="ltr"] .price .pbadge{transform:translateX(-50%)}
 .contact-card b{display:block;margin-bottom:3px}
 .contact-card span{color:var(--muted);font-size:.88rem;direction:ltr;unicode-bidi:embed}
 @media(max-width:960px){.nav-links{display:none;position:absolute;top:100%;inset-inline:0;background:var(--bg2);border-bottom:1px solid var(--line);flex-direction:column;padding:14px 20px;gap:6px}
+/* ---- why page: synergy formula + quiz + faq ---- */
+.syn-grid{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:34px}
+.syn-node{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 28px;display:grid;place-items:center;gap:8px;font-size:2rem;min-width:130px}
+.syn-node span{font-size:.85rem;color:var(--muted);font-weight:600}
+.syn-out{border-color:rgba(133,206,209,.5);box-shadow:0 8px 30px rgba(133,206,209,.15)}
+.syn-op{font-size:1.8rem;font-weight:900;color:var(--accText)}
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:18px;max-width:680px;margin:30px auto 0;padding:26px;text-align:start;display:grid;gap:12px}
+.quiz label{display:flex;align-items:flex-start;gap:10px;color:var(--muted);font-size:.93rem;cursor:pointer;line-height:1.7}
+.quiz input{width:18px;height:18px;accent-color:#85ced1;margin-top:5px;flex:none}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.faq summary{padding:14px 18px;cursor:pointer;font-weight:700;font-size:.95rem;list-style:none}
+.faq summary::before{content:"▾";color:var(--accText);margin-inline-end:10px}
+.faq details[open] summary{color:var(--accText)}
+.faq details p{padding:0 18px 16px;color:var(--muted);font-size:.9rem;text-align:justify}
+@media(max-width:960px){.syn-grid{gap:8px}.syn-node{min-width:100px;padding:16px 18px}}
 .nav-links.open{display:flex}
 .burger{display:block}
 .nav-cta .btn{display:none}}
