@@ -42,6 +42,40 @@
   var path=location.pathname.split('/').pop()||'index.html';
   document.querySelectorAll('.nav-links a').forEach(function(a){
     var h=a.getAttribute('href');if(h===path||(h==='index.html'&&(path===''||path==='/')))a.classList.add('active')});
+  /* read progress */
+  var rp=document.createElement('div');rp.id='readProgress';document.body.appendChild(rp);
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+    rp.style.width=(p*100)+'%';},{passive:true});
+  /* article rating (localStorage) */
+  document.querySelectorAll('.art-rate').forEach(function(w){
+    var slug=w.getAttribute('data-article'),key='bl_rate_'+slug;
+    var stars=w.querySelectorAll('.rt-star'),msg=w.querySelector('.rt-msg');
+    function paint(v){stars.forEach(function(st,k){st.classList.toggle('lit',k<v)})}
+    var saved=parseInt(localStorage.getItem(key)||'0',10);
+    if(saved){paint(saved);msg.textContent='امتیاز ثبت‌شدهٔ شما: '+saved+' از ۵ ✓ — سپاس!';msg.classList.add('ok')}
+    stars.forEach(function(st){st.addEventListener('click',function(){
+      var v=+st.getAttribute('data-v');localStorage.setItem(key,v);paint(v);
+      msg.textContent='ثبت شد ✓ — امتیاز شما: '+v+' از ۵. سپاس!';msg.classList.add('ok');});});
+  });
+  /* copy link */
+  var cp=document.querySelector('.sh-copy');
+  if(cp)cp.addEventListener('click',function(){
+    var u=location.href.split('?')[0];
+    (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){
+      cp.textContent='✓';setTimeout(function(){cp.textContent='🔗'},1600);},
+      function(){window.prompt('لینک مقاله:',u)});});
+  /* knowledge tag filter */
+  var chips=document.querySelectorAll('.kb-tf');
+  if(chips.length){
+    function apply(tag){
+      chips.forEach(function(c){c.classList.toggle('on',c.getAttribute('data-tag')===tag)});
+      document.querySelectorAll('.kb-card').forEach(function(card){
+        var tags=(card.getAttribute('data-tags')||'');
+        card.style.display=(tag==='all'||tags.indexOf(tag)>-1)?'':'none';});}
+    chips.forEach(function(c){c.addEventListener('click',function(){apply(c.getAttribute('data-tag'));
+      history.replaceState(null,'',c.getAttribute('data-tag')==='all'?'knowledge.html':'knowledge.html?tag='+c.getAttribute('data-tag'))})});
+    var m=location.search.match(/tag=([\w-]+)/);if(m)apply(m[1]);}
   /* hero slider */
   var sl=document.getElementById('heroSlider');
   if(sl){
