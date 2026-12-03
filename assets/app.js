@@ -53,10 +53,21 @@
     var stars=w.querySelectorAll('.rt-star'),msg=w.querySelector('.rt-msg');
     function paint(v){stars.forEach(function(st,k){st.classList.toggle('lit',k<v)})}
     var saved=parseInt(localStorage.getItem(key)||'0',10);
-    if(saved){paint(saved);msg.textContent='امتیاز ثبت‌شدهٔ شما: '+saved+' از ۵ ✓ — سپاس!';msg.classList.add('ok')}
-    stars.forEach(function(st){st.addEventListener('click',function(){
-      var v=+st.getAttribute('data-v');localStorage.setItem(key,v);paint(v);
-      msg.textContent='ثبت شد ✓ — امتیاز شما: '+v+' از ۵. سپاس!';msg.classList.add('ok');});});
+    function showSaved(){
+      paint(saved);
+      if(saved){msg.textContent='امتیاز ثبت‌شدهٔ شما: '+saved+' از ۵ ✓ — سپاس!';msg.classList.add('ok')}
+      else{msg.textContent='روی ستاره‌ها بزنید؛ امتیاز شما در همین دستگاه ذخیره می‌شود.';msg.classList.remove('ok')}}
+    showSaved();
+    stars.forEach(function(st){
+      var v=+st.getAttribute('data-v');
+      st.addEventListener('mouseenter',function(){      /* hover preview: light every star up to this one */
+        paint(v);
+        msg.textContent=(saved===v?'انتخاب شما: ':'پیش‌نمایش: ')+v+' از ۵ — برای ثبت کلیک کنید';
+        msg.classList.remove('ok');});
+      st.addEventListener('click',function(){
+        saved=v;localStorage.setItem(key,v);paint(v);
+        msg.textContent='ثبت شد ✓ — امتیاز شما: '+v+' از ۵. سپاس!';msg.classList.add('ok');});});
+    w.addEventListener('mouseleave',showSaved);
   });
   /* copy link */
   var cp=document.querySelector('.sh-copy');

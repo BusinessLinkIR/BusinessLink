@@ -61,6 +61,7 @@ section{padding:clamp(44px,7vw,84px) 0}
 .grid{display:grid;gap:20px}
 .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .g4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.25s}
 .card:hover{transform:translateY(-4px);border-color:rgba(133,206,209,.4)}
@@ -241,7 +242,7 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 .art-rate h3{font-size:1.02rem;margin-bottom:8px}
 .rt-editorial{color:var(--muted);font-size:.88rem;margin-bottom:10px}
 .rt-editorial b{color:var(--accText);font-size:1.1rem}
-.rt-stars{display:flex;justify-content:center;gap:6px;margin-bottom:8px}
+.rt-stars{display:flex;justify-content:center;gap:6px;margin-bottom:8px;direction:ltr}
 .rt-star{background:none;border:0;font-size:1.9rem;color:rgba(255,255,255,.18);cursor:pointer;transition:.15s;padding:0 2px;line-height:1}
 .rt-star.lit,.rt-star:hover{color:#F8B84F;transform:scale(1.12)}
 .rt-msg{color:var(--dim);font-size:.82rem}
@@ -284,8 +285,10 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 .kb-card-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
 .kb-rate{color:#F8B84F;font-size:.82rem;font-weight:700}
 .kb-more{color:var(--accText);font-weight:800;font-size:.85rem}
-.kb-card-soon{border-style:dashed;opacity:.92}
-.kb-soon-img{display:grid;place-items:center;color:var(--dim);font-weight:800;font-size:1rem;border-bottom:1px solid var(--line)}
+.kb-card-soon{border-style:dashed;opacity:.96}
+.kb-soon-badge{position:absolute;top:14px;inset-inline-start:14px;background:rgba(7,11,20,.85);border:1px solid var(--line);color:var(--accText);font-weight:800;font-size:.82rem;border-radius:999px;padding:6px 14px;backdrop-filter:blur(6px)}
+.kb-card-img{position:relative}
+.kb-publish-line{display:flex;align-items:center;gap:8px;background:rgba(79,168,248,.09);border:1px solid rgba(79,168,248,.35);color:var(--accText);font-weight:800;font-size:.9rem;border-radius:12px;padding:9px 14px}
 .foot-bottom{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);padding-top:22px;color:var(--dim);font-size:.82rem}
 .foot-bottom .col{display:flex;flex-direction:column;gap:8px}
 /* ---------- misc ---------- */
