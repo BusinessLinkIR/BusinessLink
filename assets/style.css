@@ -296,6 +296,13 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 .reveal.on{opacity:1;transform:none}
 .page-head{padding:clamp(48px,8vw,90px) 0 clamp(28px,5vw,50px);text-align:center;position:relative;overflow:hidden}
 .page-head::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 240px at 50% 0%,rgba(133,206,209,.1),transparent 65%);pointer-events:none}
+/* v2.7: full-screen image hero for every dedicated page */
+.page-head.hero-full{height:100svh;min-height:560px;display:flex;align-items:flex-end;justify-content:center;background-size:cover;background-position:center;padding:0}
+.page-head.hero-full::before{background:linear-gradient(to top,rgba(7,11,20,.94) 0%,rgba(7,11,20,.55) 45%,rgba(7,11,20,.28) 100%)}
+.page-head.hero-full::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,11,20,.4),transparent 40%);pointer-events:none}
+.page-head.hero-full .container{position:relative;z-index:2;padding-bottom:clamp(40px,7vw,72px)}
+.page-head.hero-full h1{font-size:clamp(1.7rem,4.6vw,3rem);text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.page-head.hero-full .hero-sub,.page-head.hero-full .kicker{text-shadow:0 1px 14px rgba(0,0,0,.6)}
 .tag{display:inline-block;font-size:.78rem;font-weight:700;padding:5px 14px;border-radius:100px;background:var(--surface2);border:1px solid var(--line);color:var(--muted);margin:4px}
 .timeline{position:relative;padding-inline-start:26px}
 .timeline::before{content:"";position:absolute;inset-inline-start:7px;top:6px;bottom:6px;width:2px;background:var(--grad)}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>پنل مدیریت هم‌افزا — CRM نسخهٔ ۲</title>
+<title>پنل مدیریت هم‌افزا ، سی‌آر‌ام نسخهٔ ۲</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
@@ -99,19 +99,19 @@ tr:hover td{background:rgba(133,206,209,.04)}
 <div class="gate" id="gate">
   <div class="gate-card">
     <img src="/logo/logo-tile.svg" alt="لوگوی هم‌افزا BL">
-    <h1>پنل مدیریت هم‌افزا — CRM نسخهٔ ۲</h1>
-    <div class="sub">دسترسی فقط برای مدیر — ورود با رمز عبور</div>
+    <h1>پنل مدیریت هم‌افزا ، سی‌آر‌ام نسخهٔ ۲</h1>
+    <div class="sub">دسترسی فقط برای مدیر ، ورود با رمز عبور</div>
     <input type="password" id="pw" placeholder="رمز عبور" autocomplete="current-password">
     <div class="gate-err" id="gerr">رمز عبور نادرست است.</div>
     <div style="margin-top:16px"><button class="btn btn-p" style="width:100%;justify-content:center" onclick="tryLogin()">ورود به پنل</button></div>
-    <div class="gate-note">🔒 داده‌های CRM فقط در مرورگر همین دستگاه ذخیره می‌شود و روی سرور منتشر نمی‌شود.</div>
+    <div class="gate-note">🔒 داده‌های سی‌آر‌ام فقط در مرورگر همین دستگاه ذخیره می‌شود و روی سرور منتشر نمی‌شود.</div>
     <div class="gate-tip">💡 رمز را می‌توانید از بخش «تنظیمات» عوض کنید.</div>
   </div>
 </div>
 
 <div class="shell" id="shell">
   <div class="top">
-    <div class="logo"><img src="/logo/logo-tile.svg" alt="BL">هم‌افزا · CRM</div>
+    <div class="logo"><img src="/logo/logo-tile.svg" alt="BL">هم‌افزا · سی‌آر‌ام</div>
     <div class="spacer"></div>
     <a class="btn btn-sm" href="/" target="_blank">مشاهدهٔ سایت ↗</a>
     <button class="btn btn-sm btn-danger" onclick="logout()">خروج</button>
@@ -149,7 +149,7 @@ tr:hover td{background:rgba(133,206,209,.04)}
   </div>
 
   <div class="pane" id="p-opp">
-    <h2 class="pt">پایپ‌لاین فرصت‌ها — ارزش کل: <span id="oppValue" style="color:var(--acc)"></span></h2>
+    <h2 class="pt">پایپ‌لاین فرصت‌ها ، ارزش کل: <span id="oppValue" style="color:var(--acc)"></span></h2>
     <div class="toolbar">
       <input id="oQ" placeholder="🔍 جست‌وجوی فرصت" oninput="renderPipe()">
       <button class="btn btn-p" onclick="oppModal()">＋ فرصت جدید</button>
@@ -200,14 +200,14 @@ tr:hover td{background:rgba(133,206,209,.04)}
     </div>
   </div>
 
-  <div class="foot">CRM هم‌افزا نسخهٔ ۲ — ذخیره‌سازی محلی (localStorage) · <a href="/" target="_blank">businesslink.ir</a> · ساخته شده با ❤️ برای ایران توسط امیر متفکر</div>
+  <div class="foot">سی‌آر‌ام هم‌افزا نسخهٔ ۲ ، ذخیره‌سازی محلی (localStorage) · <a href="/" target="_blank">businesslink.ir</a> · ساخته شده با ❤️ برای ایران توسط امیر متفکر</div>
 </div>
 
 <div class="mask" id="mask"><div class="modal" id="modalBox"></div></div>
 <div id="toast"></div>
 
 <script>
-/* ============ HamAfza CRM v2 — local-first ============ */
+/* ============ HamAfza CRM v2 ,  local-first ============ */
 var DEFAULT_HASH='5f2be1ffa2693d5eb9e979999f95dd18e8519c1822a4565e35ef03c2f5cd3939';
 var LS_KEY='hamafza_crm_v1';
 var STAGES=['ثبت','تطبیق','معرفی','پیگیری','نتیجه'];
@@ -282,7 +282,7 @@ function renderMem(){
     return !q||((m.name+' '+m.business+' '+m.city+' '+m.industry).toLowerCase().indexOf(q)>=0)});
   document.getElementById('memCount').textContent='('+rows.length+' از '+db.members.length+')';
   document.getElementById('t-mem').innerHTML='<tr><th>نام</th><th>کسب‌وکار</th><th>صنعت</th><th>شهر</th><th>تماس</th><th>سطح</th><th>وضعیت</th><th>عملیات</th></tr>'+
-    rows.map(function(m){return '<tr><td><b>'+esc(m.name)+'</b></td><td>'+esc(m.business)+'</td><td>'+esc(m.industry)+'</td><td>'+esc(m.city)+'</td><td style="direction:ltr">'+esc(m.phone)+'</td><td>'+tierBadge(m.tier)+'</td><td>'+statusBadge(m.status)+'</td><td><div class="rowact"><button class="btn btn-sm" onclick="memModal('+m.id+')">ویرایش</button><button class="btn btn-sm btn-danger" onclick="delRec(\'members\','+m.id+')">حذف</button></div></td></tr>'}).join('')||'<tr><td colspan="8" class="empty">عضوی ثبت نشده — «＋ عضو جدید» را بزنید</td></tr>';
+    rows.map(function(m){return '<tr><td><b>'+esc(m.name)+'</b></td><td>'+esc(m.business)+'</td><td>'+esc(m.industry)+'</td><td>'+esc(m.city)+'</td><td style="direction:ltr">'+esc(m.phone)+'</td><td>'+tierBadge(m.tier)+'</td><td>'+statusBadge(m.status)+'</td><td><div class="rowact"><button class="btn btn-sm" onclick="memModal('+m.id+')">ویرایش</button><button class="btn btn-sm btn-danger" onclick="delRec(\'members\','+m.id+')">حذف</button></div></td></tr>'}).join('')||'<tr><td colspan="8" class="empty">عضوی ثبت نشده ، «＋ عضو جدید» را بزنید</td></tr>';
 }
 function memModal(id){
   var m=db.members.find(function(x){return x.id===id})||{};
@@ -318,7 +318,7 @@ function renderPipe(){
     var items=list.filter(function(o){return o.stage===s});
     var sv=items.reduce(function(a,o){return a+(Number(o.value)||0)},0);
     return '<div class="pcol"><h4>'+s+' <small>'+items.length+' · '+money(sv)+'</small></h4>'+
-      (items.map(function(o){return '<div class="pcard"><b>'+esc(o.title)+'</b>'+esc(o.member||'—')+' · '+esc(o.industry||'—')+
+      (items.map(function(o){return '<div class="pcard"><b>'+esc(o.title)+'</b>'+esc(o.member||'نامشخص')+' · '+esc(o.industry||'نامشخص')+
         (Number(o.value)?'<div class="pv">'+money(o.value)+' تومان</div>':'')+
         '<div class="pm">'+
         (s!==STAGES[0]?'<button class="btn btn-sm" onclick="moveStage('+o.id+',-1)">◀</button>':'')+
@@ -337,7 +337,7 @@ function oppModal(id){
   var memOpts=db.members.map(function(m){return '<option'+(o.member===m.name?' selected':'')+'>'+esc(m.name)+'</option>'}).join('');
   modal('<h3>'+(id?'ویرایش فرصت':'فرصت جدید')+'</h3><div class="mgrid">'+
   '<div class="full"><label>عنوان فرصت</label><input id="f_title" value="'+esc(o.title)+'" placeholder="مثلاً: توزیع‌کنندهٔ فارس برای برند X"></div>'+
-  '<div><label>عضو مرتبط</label><select id="f_member"><option value="">—</option>'+memOpts+'</select></div>'+
+  '<div><label>عضو مرتبط</label><select id="f_member"><option value="">انتخاب کنید</option>'+memOpts+'</select></div>'+
   '<div><label>صنعت</label><input id="f_oindustry" value="'+esc(o.industry)+'"></div>'+
   '<div><label>ارزش تقریبی (تومان)</label><input id="f_value" type="number" value="'+(o.value||'')+'" style="direction:ltr"></div>'+
   '<div><label>مرحله</label><select id="f_stage">'+STAGES.map(function(s){return '<option'+(o.stage===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select></div>'+
@@ -360,7 +360,7 @@ function renderRef(){
 }
 function refModal(id){
   var r=db.referrals.find(function(x){return x.id===id})||{};
-  var memOpts=function(sel){return '<option value="">—</option>'+db.members.map(function(m){return '<option'+(sel===m.name?' selected':'')+'>'+esc(m.name)+'</option>'}).join('')};
+  var memOpts=function(sel){return '<option value="">انتخاب کنید</option>'+db.members.map(function(m){return '<option'+(sel===m.name?' selected':'')+'>'+esc(m.name)+'</option>'}).join('')};
   modal('<h3>'+(id?'ویرایش ارجاع':'ارجاع جدید')+'</h3><div class="mgrid">'+
   '<div><label>از عضو</label><select id="f_from">'+memOpts(r.fromMember)+'</select></div>'+
   '<div><label>به عضو</label><select id="f_to">'+memOpts(r.toMember)+'</select></div>'+
@@ -380,7 +380,7 @@ function saveRef(id){
 }
 function renderEvt(){
   document.getElementById('t-evt').innerHTML='<tr><th>عنوان</th><th>نوع</th><th>تاریخ</th><th>شهر</th><th>ظرفیت</th><th>ثبت‌نام</th><th>عملیات</th></tr>'+
-    db.events.map(function(e){return '<tr><td><b>'+esc(e.title)+'</b></td><td>'+evtBadge(e.type)+'</td><td>'+esc(e.date)+'</td><td>'+esc(e.city)+'</td><td style="direction:ltr">'+(e.capacity||'—')+'</td><td><b style="color:var(--acc)">'+((e.rsvps||[]).length)+'</b></td><td><div class="rowact"><button class="btn btn-sm" onclick="evtModal('+e.id+')">ویرایش</button><button class="btn btn-sm" onclick="rsvpModal('+e.id+')">ثبت‌نام‌ها</button><button class="btn btn-sm btn-danger" onclick="delRec(\'events\','+e.id+')">حذف</button></div></td></tr>'}).join('')||'<tr><td colspan="7" class="empty">رویدادی ثبت نشده</td></tr>';
+    db.events.map(function(e){return '<tr><td><b>'+esc(e.title)+'</b></td><td>'+evtBadge(e.type)+'</td><td>'+esc(e.date)+'</td><td>'+esc(e.city)+'</td><td style="direction:ltr">'+(e.capacity||'نامشخص')+'</td><td><b style="color:var(--acc)">'+((e.rsvps||[]).length)+'</b></td><td><div class="rowact"><button class="btn btn-sm" onclick="evtModal('+e.id+')">ویرایش</button><button class="btn btn-sm" onclick="rsvpModal('+e.id+')">ثبت‌نام‌ها</button><button class="btn btn-sm btn-danger" onclick="delRec(\'events\','+e.id+')">حذف</button></div></td></tr>'}).join('')||'<tr><td colspan="7" class="empty">رویدادی ثبت نشده</td></tr>';
 }
 function evtModal(id){
   var e=db.events.find(function(x){return x.id===id})||{};
