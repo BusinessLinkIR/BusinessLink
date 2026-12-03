@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Assemble the full multi-page HamAfza/BusinessLink site into download/."""
+import os, sys, json, re, shutil
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+D = os.environ.get('SITE_OUT', '/home/z/my-project/download')
+from site_lib import CSS, JS, ORG_JSONLD, page, SITE
+import site_pages as P1
+import site_pages2 as P2
+import site_pages3 as P3
+import site_pages4 as P4
+import site_pages5 as P5
+import site_pages6 as P6
+from datetime import datetime
+import articles_reg as R
+import article_lib as AL
+from article_lib import TEHRAN as _TZ
+
+NOW = datetime.now(_TZ)
+
+# ---------- assets ----------
+os.makedirs(f'{D}/assets', exist_ok=True)
+open(f'{D}/assets/style.css', 'w').write(CSS)
+open(f'{D}/assets/app.js', 'w').write(JS)
+
+# docs (marketing plan downloads) — ASCII filenames for the site
+os.makedirs(f'{D}/docs', exist_ok=True)
+import shutil
+for src, dst in [('/home/z/my-project/download/مارکتینگ پلن هم‌افزا.docx', f'{D}/docs/hamafza-marketing-plan.docx'),
+                 ('/home/z/my-project/download/مارکتینگ پلن هم‌افزا.pdf', f'{D}/docs/hamafza-marketing-plan.pdf')]:
+    if os.path.exists(src): shutil.copy(src, dst)
+
+# manifest: brand color + BL icon
+manifest = {
+    "name": "هم‌افزا | HamAfza — BusinessLink.ir",
+    "short_name": "هم‌افزا",
+    "start_url": "/", "display": "standalone",
+    "background_color": "#070B14", "theme_color": "#85ced1",
+    "icons": [
+        {"src": "/favicon-192.png", "sizes": "192x192", "type": "image/png"},
+        {"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}
+    ]
+}
+open(f'{D}/manifest.json', 'w', encoding='utf-8').write(json.dumps(manifest, ensure_ascii=False, indent=2))
+
+def breadcrumb(path, name_fa, name_en):
+    return f'''<script type="application/ld+json">
+{{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{{"@type":"ListItem","position":1,"name":"هم‌افزا","item":"{SITE}/"}},
+{{"@type":"ListItem","position":2,"name":"{name_fa}","item":"{SITE}/{path}"}}]}}
+</script>'''
+
+def faq_jsonld():
+    import site_pages as P
+    qs = []
+    for q, a, en_a in P.INDEX_FAQ:
+        qs.append(json.dumps({'@type': 'Question', 'name': q,
+                              'acceptedAnswer': {'@type': 'Answer', 'text': a}}, ensure_ascii=False))
+    return '<script type="application/ld+json">\n{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[' + ','.join(qs) + ']}\n</script>'
+
+WEBSITE_JSONLD = ("""<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"هم‌افزا | HamAfza","alternateName":["BusinessLink","هم‌افزا"],"url":"%s/","inLanguage":["fa","en"],
+"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"%s/knowledge.html?q={search_term_string}"},"query-input":"required name=search_term_string"}}
+</script>""" % (SITE, SITE))
+
+
+PAGES = [
+    # (file, title_fa, desc_fa, body, ogtype, extra_jsonld)
+    ('index.html',
+     'هم‌افزا | بزرگ‌ترین سازمان شبکه‌سازی ایران — BusinessLink.ir',
+     'هم‌افزا (HamAfza) سازمان شبکه‌سازی حرفه‌ای ایران: جامعهٔ B2B اعتبارسنجی‌شده، مرکز فرصت‌های ساختارمند، تطبیق هدفمند انسانی، جلسات هفتگی ارجاع به سبک BNI و رویدادهای تخصصی — دوزبانه.',
+     P1.INDEX_BODY, 'website', ORG_JSONLD + '\n' + faq_jsonld() + '\n' + WEBSITE_JSONLD),
+    ('why.html',
+     'چرا هم‌افزا؟ مقایسهٔ شفاف با گروه‌های تلگرامی، لینکدین و کافه ارتباط — BusinessLink.ir',
+     'چرا هم‌افزا از گروه‌های تلگرامی، لینکدین، رویدادهای حضوری و کافه ارتباط مؤثرتر است؟ مقایسهٔ فیچر به فیچر + موتور هم‌افزایی ۱+۱>۲ و سیستم پیگیری ۴ تماس.',
+     P1.WHY_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('why.html', 'چرا هم‌افزا', 'Why HamAfza')),
+    ('features.html',
+     'امکانات هم‌افزا — مرکز فرصت، تطبیق انسانی، جلسات ارجاع و آکادمی — BusinessLink.ir',
+     'ده امکان کاربردی هم‌افزا: مرکز فرصت B2B ساختارمند، دایرکتوری اعتبارسنجی‌شده، تطبیق انسانی، جلسات هفتگی ارجاع، صندلی انحصاری صنعت، پروفایل GAINS، پرسش‌وپاسخ، Smart Connect، رویدادها و آکادمی.',
+     P1.FEATURES_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('features.html', 'امکانات', 'Features')),
+    ('events.html',
+     'رویدادها، نشست‌های تخصصی و گفتگوهای تخصصی هم‌افزا — BusinessLink.ir',
+     'ایونت شبکه‌سازی ماهانه، نشست تخصصی صنایع، گفتگوی تخصصی با متخصصان و جلسات هفتگی فصل‌ها — تقویم پایلوت ۹۰ روزه و دستور جلسهٔ ۶۰ دقیقه‌ای.',
+     P1.EVENTS_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('events.html', 'رویدادها', 'Events')),
+    ('knowledge.html',
+     'پایگاه دانش هم‌افزا — مقالات هفتگی شبکه‌سازی B2B به قلم امیر متفکر — BusinessLink.ir',
+     'مقالات هفتگی هم‌افزا دربارهٔ توسعهٔ کسب‌وکار B2B، شبکه‌سازی ساختارمند و رشد فروش در بازار ایران؛ نوشتهٔ امیر متفکر، بنیان‌گذار هم‌افزا.',
+     R.knowledge_body(NOW), 'website', ORG_JSONLD + '\n' + breadcrumb('knowledge.html', 'پایگاه دانش', 'Knowledge')),
+    ('join.html',
+     'عضویت در هم‌افزا — ۱۰۰ صندلی مؤسس — BusinessLink.ir',
+     'سطوح عضویت هم‌افزا: عضو مؤسس (رایگان در پایلوت، فقط ۱۰۰ نفر)، حرفه‌ای و سازمانی — روال بررسی ۵ مرحله‌ای در حدود یک هفته.',
+     P2.JOIN_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('join.html', 'عضویت', 'Membership')),
+    ('about.html',
+     'دربارهٔ هم‌افزا — چشم‌انداز بزرگ‌ترین سازمان شبکه‌سازی ایران — BusinessLink.ir',
+     'داستان، چشم‌انداز و مأموریت هم‌افزا: ساختن بزرگ‌ترین سازمان شبکه‌سازی ایران با ۱٬۰۰۰ عضو در ۱۲ شهر — و چهار قاعدهٔ بنیادین. بنیان‌گذار: امیر متفکر.',
+     P2.ABOUT_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('about.html', 'دربارهٔ ما', 'About')),
+    ('chapters.html',
+     'فصل‌های هم‌افزا — صندلی انحصاری صنعت و جلسات هفتگی ارجاع — BusinessLink.ir',
+     'فصل‌های هفتگی هم‌افزا به سبک BNI برای ایران: صندلی انحصاری هر صنعت، نور نیاز هفتگی، گفتگوهای ۱-۲-۱، نقشهٔ فصل‌های پایلوت (تهران، اصفهان، شیراز) و راه‌اندازی فصل در شهر شما.',
+     P4.CHAPTERS_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('chapters.html', 'فصل‌ها', 'Chapters')),
+    ('academy.html',
+     'آکادمی هم‌افزا — آموزش شبکه‌سازی ساختارمند و مسیر اتصال‌گر ارشد — BusinessLink.ir',
+     'آکادمی هم‌افزا: مسیر یادگیری ۴ سطحی از مهمان تا اتصال‌گر ارشد، کارگاه GAINS، مقالات هفتگی، گفتگوهای تخصصی و نشست‌های صنایع — آموزش جزء عضویت است.',
+     P4.ACADEMY_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('academy.html', 'آکادمی', 'Academy')),
+    ('guide.html',
+     'شبکه‌سازی B2B در ایران — راهنمای کامل و عملی ۱۴۰۵ — BusinessLink.ir',
+     'راهنمای کامل شبکه‌سازی B2B ایران: چرا ارجاع از سرد تماس قوی‌تر است، مقایسهٔ تلگرام/لینکدین/رویداد، روش پروفایل GAINS، چرخهٔ پیگیری ۴ تماس و چک‌لیست عملی همین هفته.',
+     P4.GUIDE_BODY, 'article', breadcrumb('guide.html', 'راهنمای شبکه‌سازی', 'Guide') + '\n' + ORG_JSONLD),
+    ('business.html',
+     'بیزینس پلن هم‌افزا — فرصت سرمایه‌گذاری اولیه — BusinessLink.ir',
+     'پیچ دک آنلاین هم‌افزا برای سرمایه‌گذاران: مسئله، راه‌حل، بازار، مدل درآمدی، اهداف، رقابت، پیش‌بینی مالی سه‌ساله، تیم و درخواست سرمایه — با اعداد شفاف.',
+     P3.BUSINESS_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('business.html', 'بیزینس پلن', 'Business Plan')),
+    ('marketing.html',
+     'مارکتینگ پلن هم‌افزا — استراتژی رشد و کانال‌ها — BusinessLink.ir',
+     'مارکتینگ پلن کامل هم‌افزا در یک صفحه: جایگاه‌سازی، مخاطب هدف، چهار ستون کانال، تخصیص بودجه، تقویم ۹۰ روزه و داشبورد KPI — به‌همراه دانلود سند Word و PDF.',
+     P3.MARKETING_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('marketing.html', 'مارکتینگ پلن', 'Marketing Plan')),
+    ('privacy.html',
+     'سیاست حفظ حریم خصوصی هم‌افزا — دادهٔ شما، کنترل شما — BusinessLink.ir',
+     'سیاست حریم خصوصی هم‌افزا به زبان ساده: چه داده‌هایی جمع می‌کنیم، چرا، رضایت در معرفی‌ها، بدون کوکی ردیابی، حقوق کاربران و پاسخ در ۷۲ ساعت.',
+     P5.PRIVACY_BODY, 'website', ORG_JSONLD),
+    ('terms.html',
+     'قوانین و شرایط استفاده از هم‌افزا — BusinessLink.ir',
+     'قوانین عضویت و استفاده از هم‌افزا: صندلی انحصاری صنعت، ممنوعیت اسپم، محرمانگی، هویت واقعی، بدون تضمین نتیجه، مالکیت فکری و زبان مرجع.',
+     P5.TERMS_BODY, 'website', ORG_JSONLD),
+    ('contact.html',
+     'تماس با هم‌افزا — عضویت، رویدادها و همکاری — BusinessLink.ir',
+     'تلفن، واتساپ، تلگرام و فرم درخواست عضویت هم‌افزا — پاسخ شخصی و سریع.',
+     P2.CONTACT_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('contact.html', 'تماس', 'Contact')),
+]
+
+print('=== building pages ===')
+for fn, t, d, body, og, jl in PAGES:
+    html = page(t, d, fn, body, og, jl)
+    open(os.path.join(D, fn), 'w', encoding='utf-8').write(html)
+    print(f'  {fn}: {len(html)//1024} KB')
+
+# ---------- knowledge base articles (auto-published, Sat/Mon/Wed 08:00 Tehran) ----------
+published = sorted([a for a in R.ARTICLES if a['pub'] <= NOW], key=lambda x: x['pub'])
+print(f'=== articles: {len(published)} published / {len(R.ARTICLES)} total (now: {NOW.isoformat()}) ===')
+ART_FILES = []
+for a in R.ARTICLES:
+    if a['pub'] > NOW:
+        print(f'  scheduled: {a["slug"]} -> {a["pub"].isoformat()} (not built yet)')
+        continue
+    hero, body, toc = R.process_article(a, published)
+    full = hero + body
+    t = a['title_fa'] + ' — پایگاه دانش هم‌افزا | BusinessLink.ir'
+    jl = R.article_jsonld(a) + '\n' + R.breadcrumb_jsonld(a) + '\n' + R.faq_jsonld(a) + '\n' + ORG_JSONLD
+    html = page(t, a['desc_fa'], a['slug'] + '.html', full, 'article', jl)
+    html = html.replace('property="og:type" content="article">',
+        ('property="og:type" content="article">\n<meta property="article:published_time" content="{}">\n'
+         '<meta property="article:modified_time" content="{}">\n<meta property="article:author" content="https://amirmotefaker.ir">\n'
+         '<meta property="article:section" content="شبکه‌سازی و توسعهٔ B2B">\n<meta property="article:tag" content="{}">'
+         ).format(a['pub'].isoformat(), a['pub'].isoformat(), ', '.join(x[1] for x in a['tags'])))
+    open(os.path.join(D, a['slug'] + '.html'), 'w', encoding='utf-8').write(html)
+    ART_FILES.append(a['slug'] + '.html')
+    print(f'  {a["slug"]}.html: {len(html)//1024} KB · TOC {len(toc)} sections')
+
+# ---------- 404 ----------
+err = page('۴۰۴ — صفحه یافت نشد | هم‌افزا', 'صفحهٔ موردنظر یافت نشد.', '404.html', P2.ERR404_BODY, 'website', '')
+err = err.replace('name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"',
+                  'name="robots" content="noindex"')
+open(f'{D}/404.html', 'w', encoding='utf-8').write(err)
+print('  404.html built')
+
+# ---------- sitemap ----------
+urls = ['index.html', 'why.html', 'features.html', 'chapters.html', 'events.html', 'academy.html',
+        'knowledge.html', 'guide.html', 'business.html', 'marketing.html', 'join.html',
+        'about.html', 'contact.html', 'privacy.html', 'terms.html'] + ART_FILES
+pri = {'index.html': '1.0', 'why.html': '0.9', 'join.html': '0.9', 'business.html': '0.9', 'marketing.html': '0.8',
+       'chapters.html': '0.9', 'academy.html': '0.8', 'guide.html': '0.9'}
+byfile = {a['slug'] + '.html': a for a in R.ARTICLES}
+items = []
+for u in urls:
+    loc = SITE + ('/' if u == 'index.html' else '/' + u)
+    lm = byfile[u]['pub'].strftime('%Y-%m-%d') if u in byfile else NOW.strftime('%Y-%m-%d')
+    items.append(f'  <url><loc>{loc}</loc><lastmod>{lm}</lastmod><changefreq>weekly</changefreq><priority>{pri.get(u, "0.7")}</priority></url>')
+sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(items) + '\n</urlset>'
+open(f'{D}/sitemap.xml', 'w', encoding='utf-8').write(sitemap)
+open(f'{D}/rss.xml', 'w', encoding='utf-8').write(R.rss(NOW))
+print('  sitemap.xml:', len(urls), 'urls · rss.xml:', len(published), 'items')
+
+# ---------- llms.txt: dynamic article index ----------
+llm = open(f'{D}/llms.txt', encoding='utf-8').read() if os.path.exists(f'{D}/llms.txt') else ''
+art_lines = []
+for a in sorted(R.ARTICLES, key=lambda x: x['pub']):
+    st = 'منتشرشده' if a['pub'] <= NOW else 'زمان‌بندی‌شده'
+    art_lines.append(f"- [/{a['slug']}]({SITE}/{a['slug']}.html): {a['title_fa']} ({st} — {AL.fa_date(a['pub'])})")
+marker = '## مقالات پایگاه دانش'
+block = marker + '\n' + '\n'.join(art_lines) + '\n\n## صفحات'
+if marker in llm:
+    i2 = llm.index(marker); j2 = llm.index('\n## ', i2 + len(marker))
+    llm = llm[:i2] + block + llm[j2 + 1:]
+else:
+    llm = llm.replace('+ [/article-1](https://businesslink.ir/article-1.html): سری مقالات هفتگی شبکه‌سازی B2B',
+                      '+ مقالات پایگاه دانش (انتشار خودکار: شنبه/دوشنبه/چهارشنبه ساعت ۰۸:۰۰ تهران)')
+    llm = llm.rstrip() + '\n\n' + block + '\n'
+open(f'{D}/llms.txt', 'w', encoding='utf-8').write(llm)
+print('  llms.txt: article index updated,', len(art_lines), 'articles')
+
+# ---------- robots (keep AI-crawler-friendly version) ----------
+open(f'{D}/robots.txt', 'w').write('''# هم‌افزا (HamAfza) — BusinessLink.ir
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: anthropic-ai
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+User-agent: meta-externalagent
+Allow: /
+User-agent: cohere-ai
+Allow: /
+User-agent: YouBot
+Allow: /
+
+Sitemap: https://businesslink.ir/sitemap.xml
+''')
+print('  robots.txt OK')
+
+# ---------- patch admin.html: BL mark + favicon ----------
+adm_path = f'{D}/admin.html'
+adm = open(adm_path, encoding='utf-8').read()
+BL_INLINE = '<svg width="{w}" height="{w}" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="11"><path d="M19 18 V82" stroke="#fff"/><path d="M19 18 H48 A16 16 0 0 1 48 50" stroke="#fff"/><path d="M19 82 H52 A16 16 0 0 0 52 50" stroke="#fff"/><path d="M78 18 V82 H94" stroke="#fff"/><path d="M19 50 H78" stroke="#2DD4A8"/></g></svg>'
+pat = re.compile(r'<svg width="(?P<w>\d+)" height="\d+" viewBox="0 0 (?:24|64) 64"[^>]*>.*?</svg>', re.S)
+adm, n = pat.subn(lambda m: BL_INLINE.format(w=m.group('w')), adm)
+print('  admin.html: replaced', n, 'logo marks with BL')
+open(adm_path, 'w', encoding='utf-8').write(adm)
+
+# ---------- sanity checks ----------
+print('=== sanity ===')
+for fn, *_ in PAGES + [(f,) for f in ART_FILES]:
+    s = open(os.path.join(D, fn), encoding='utf-8').read()
+    assert s.count('<html') == 1 and '</html>' in s, fn
+    assert 'data-en' in s, fn + ' missing data-en'
+    assert 'amirmotefaker.ir' in s, fn + ' missing author link'
+    # no unescaped broken attrs
+    assert 'data-en="Founder — <a' not in s  # broken attr check (contact's plain "Founder's website" is fine)
+print('all pages OK: html structure + data-en + author link present')
