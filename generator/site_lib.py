@@ -18,6 +18,13 @@ CSS = '''
   --txt:#101B2D; --muted:#43536E; --dim:#5E6E88;
   --accText:#23808C;
 }
+[data-theme="light"] td.yes{color:#0E9F6E}
+[data-theme="light"] td.no{color:#C43D42}
+[data-theme="light"] .cmp .yes{color:#0E9F6E}
+[data-theme="light"] .kb-soon-badge{color:#85ced1}
+[data-theme="light"] .quiz label span{color:var(--txt)}
+[data-theme="light"] .art-chip-soft{background:var(--surface2);color:var(--txt)}
+
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:Vazirmatn,system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.85;overflow-x:hidden}
@@ -248,7 +255,7 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 .rt-editorial{color:var(--muted);font-size:.88rem;margin-bottom:10px}
 .rt-editorial b{color:var(--accText);font-size:1.1rem}
 .rt-stars{display:flex;justify-content:center;gap:6px;margin-bottom:8px;direction:ltr}
-.rt-star{background:none;border:0;font-size:1.9rem;color:rgba(255,255,255,.18);cursor:pointer;transition:.15s;padding:0 2px;line-height:1}
+.rt-star{background:none;border:0;font-size:1.9rem;color:var(--line2);cursor:pointer;transition:.15s;padding:0 2px;line-height:1}
 .rt-star.lit,.rt-star:hover{color:#F8B84F;transform:scale(1.12)}
 .rt-msg{color:var(--dim);font-size:.82rem}
 .rt-msg.ok{color:var(--accText);font-weight:700}
@@ -288,7 +295,8 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 .kb-card p{color:var(--muted) !important;font-size:.9rem !important;line-height:1.9 !important;text-align:start !important;margin:0}
 .kb-card-tags{display:flex;gap:6px;flex-wrap:wrap}
 .kb-card-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
-.kb-rate{color:#F8B84F;font-size:.82rem;font-weight:700}
+.kb-rate{color:#C98A1B;font-size:.82rem;font-weight:700}
+[data-theme="light"] .kb-rate{color:#A97612}
 .kb-more{color:var(--accText);font-weight:800;font-size:.85rem}
 .kb-card-soon{border-style:dashed;opacity:.96}
 .kb-soon-badge{position:absolute;top:14px;inset-inline-start:14px;background:rgba(7,11,20,.85);border:1px solid var(--line);color:var(--accText);font-weight:800;font-size:.82rem;border-radius:999px;padding:6px 14px;backdrop-filter:blur(6px)}
@@ -350,38 +358,61 @@ html[dir="ltr"] .price .pbadge{transform:translateX(-50%)}
 .nav-links.open{display:flex}
 .burger{display:block}
 .nav-cta .btn{display:none}}
-/* ---- v2.8: Business Model Canvas (graphical 9-block board) ---- */
-.bmc{display:grid;grid-template-columns:repeat(10,1fr);gap:12px;margin:34px 0 10px}
-.bmc-blk{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 18px;position:relative;overflow:hidden;transition:.25s cubic-bezier(.2,.7,.3,1)}
-.bmc-blk:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(0,0,0,.35);border-color:var(--bc,#85ced1)}
-.bmc-blk::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--bc,#85ced1)}
-.bmc-num{position:absolute;inset-inline-end:14px;top:10px;font-size:2.6rem;font-weight:800;opacity:.07;line-height:1}
-.bmc-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.bmc-h i{font-style:normal;font-size:1.35rem;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--bc,#85ced1) 16%,transparent);flex:none}
-.bmc-h b{font-size:.98rem;line-height:1.35}
-.bmc-h small{display:block;font-weight:600;color:var(--muted);font-size:.72rem}
-.bmc-blk ul{list-style:none;padding:0;margin:0}
-.bmc-blk li{padding:7px 0 7px 0;font-size:.88rem;color:var(--muted);line-height:1.7;border-bottom:1px dashed var(--line);display:flex;gap:8px}
-.bmc-blk li:last-child{border-bottom:0}
-.bmc-blk li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--bc,#85ced1);flex:none;margin-top:9px;transform:rotate(45deg)}
-.bmc-kp{--bc:#85ced1;grid-column:span 2;grid-row:span 2}
-.bmc-ka{--bc:#4FA8F8;grid-column:span 2}
-.bmc-vp{--bc:#2DD4A8;grid-column:span 2;grid-row:span 2;background:linear-gradient(160deg,color-mix(in srgb,#2DD4A8 10%,var(--surface)),var(--surface))}
-.bmc-cr{--bc:#8B7CF8;grid-column:span 2}
-.bmc-cs{--bc:#F6B352;grid-column:span 2;grid-row:span 2}
-.bmc-kr{--bc:#E58BA6;grid-column:span 2}
-.bmc-ch{--bc:#6FD3E0;grid-column:span 2}
-.bmc-cost{--bc:#E5626E;grid-column:span 5}
-.bmc-rev{--bc:#43D9A3;grid-column:span 5;background:linear-gradient(160deg,color-mix(in srgb,#43D9A3 9%,var(--surface)),var(--surface))}
-.bmc-vp li{color:var(--txt);font-weight:600}
+/* ---- v2.9: Business Model Canvas — classic Osterwalder poster board ---- */
+.bmc-poster{background:var(--surface);border:2px solid var(--bmc-edge,var(--line));border-radius:20px;padding:clamp(14px,2.5vw,26px);margin:34px 0 10px;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+[data-theme="light"] .bmc-poster{box-shadow:0 24px 70px rgba(30,42,60,.12)}
+.bmc-band{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:4px 6px 18px}
+.bmc-band h2{font-size:clamp(1.3rem,3.2vw,1.9rem);font-weight:900;letter-spacing:-.01em;margin:0}
+.bmc-meta{display:flex;gap:10px;flex-wrap:wrap}
+.bmc-meta div{background:var(--bg2,#0d1420);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:120px}
+.bmc-meta span{display:block;font-size:.68rem;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.bmc-meta b{font-size:.82rem}
+.bmc-canvas{display:grid;grid-template-columns:repeat(10,1fr);gap:10px}
+.bmc-b{background:var(--bmc-bg,var(--bg2,#0d1420));border:1.6px solid var(--line);border-radius:14px;padding:16px 15px;position:relative;overflow:hidden;transition:.25s cubic-bezier(.2,.7,.3,1)}
+.bmc-b:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.30);border-color:var(--bc,#85ced1)}
+.bmc-b::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--bc,#85ced1)}
+.bmc-top{display:flex;align-items:center;gap:10px}
+.bmc-ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--bc,#85ced1) 16%,transparent);color:var(--bc,#85ced1);flex:none}
+.bmc-top b{font-size:.95rem;line-height:1.35}
+.bmc-n{margin-inline-start:auto;font-size:1.5rem;font-weight:900;opacity:.14;line-height:1}
+.bmc-q{font-size:.74rem;font-weight:600;color:var(--muted);line-height:1.75;margin:10px 0 8px;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.bmc-b ul{list-style:none;padding:0;margin:0}
+.bmc-b li{padding:6px 0;font-size:.85rem;color:var(--muted);line-height:1.7;border-bottom:1px dashed var(--line);display:flex;gap:8px}
+.bmc-b li:last-child{border-bottom:0}
+.bmc-b li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--bc,#85ced1);flex:none;margin-top:9px;transform:rotate(45deg)}
+.bmc-b b,.bmc-vp li{color:var(--txt)}
+.bmc-kp{--bc:#85ced1;grid-column:1/3;grid-row:1/3}
+.bmc-ka{--bc:#4FA8F8;grid-column:3/5;grid-row:1}
+.bmc-kr{--bc:#E58BA6;grid-column:3/5;grid-row:2}
+.bmc-vp{--bc:#2DD4A8;grid-column:5/7;grid-row:1/3;background:linear-gradient(160deg,color-mix(in srgb,#2DD4A8 10%,var(--bmc-bg,var(--bg2,#0d1420))),var(--bmc-bg,var(--bg2,#0d1420)))}
+.bmc-cr{--bc:#8B7CF8;grid-column:7/9;grid-row:1}
+.bmc-ch{--bc:#6FD3E0;grid-column:7/9;grid-row:2}
+.bmc-cs{--bc:#F6B352;grid-column:9/11;grid-row:1/3}
+.bmc-cost{--bc:#E5626E;grid-column:1/6;grid-row:3}
+.bmc-rev{--bc:#43D9A3;grid-column:6/11;grid-row:3;background:linear-gradient(160deg,color-mix(in srgb,#43D9A3 9%,var(--bmc-bg,var(--bg2,#0d1420))),var(--bmc-bg,var(--bg2,#0d1420)))}
+.bmc-legend{display:flex;gap:8px 22px;flex-wrap:wrap;margin:16px 2px 8px;font-size:.82rem;color:var(--muted)}
+.bmc-legend .lg{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.lg-l{background:#85ced1}.lg-c{background:#2DD4A8}.lg-r{background:#F6B352}.lg-b{background:linear-gradient(90deg,#E5626E 50%,#43D9A3 50%)}
 @media(max-width:960px){
-.bmc{grid-template-columns:1fr 1fr}
-.bmc-blk{grid-column:span 2!important;grid-row:auto!important}
+.bmc-canvas{grid-template-columns:1fr 1fr}
+.bmc-b{grid-column:auto!important;grid-row:auto!important}
+.bmc-ka,.bmc-kr,.bmc-cr,.bmc-ch{grid-column:span 1}
 }
 @media(max-width:640px){
-.bmc{grid-template-columns:1fr}
-.bmc-blk{grid-column:span 1!important}
+.bmc-canvas{grid-template-columns:1fr}
+.bmc-b{grid-column:1!important}
+.bmc-meta div{min-width:calc(50% - 5px)}
 }
+/* ---- v2.9: killer stats band (why page) ---- */
+.kill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 10px}
+@media(max-width:900px){.kill-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.kill-grid{grid-template-columns:1fr}}
+.kill{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 16px;position:relative;overflow:hidden}
+.kill::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#2DD4A8,#4FA8F8)}
+.kill b{display:block;font-size:clamp(1.9rem,4.5vw,2.7rem);font-weight:900;line-height:1.1;background:linear-gradient(120deg,#2DD4A8,#85ced1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kill span{display:block;margin-top:8px;font-size:.8rem;color:var(--muted);line-height:1.8}
+.kill-chart{width:100%;max-width:560px;margin:8px auto 4px;color:var(--txt)}
+@media(max-width:540px){.kill-chart{display:none}}
 /* pitch quote block */
 .pitch-quote{background:var(--surface);border:1px solid var(--line);border-inline-start:5px solid #2DD4A8;border-radius:16px;padding:26px 28px;font-size:1.02rem;line-height:2;color:var(--txt)}
 '''
@@ -533,7 +564,7 @@ def head(title_fa, desc_fa, path, ogtype='website', extra_jsonld=''):
 <meta name="twitter:description" content="{desc_fa}">
 <meta name="twitter:image" content="{SITE}/og-image.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-<link rel="stylesheet" href="/assets/style.css?v=2.7">
+<link rel="stylesheet" href="/assets/style.css?v=2.9">
 {extra_jsonld}'''
 
 ORG_JSONLD = '''<script type="application/ld+json">
@@ -692,7 +723,7 @@ def page(title_fa, desc_fa, path, body, ogtype='website', extra_jsonld=''):
 {body}
 </main>
 {footer()}
-<script src="/assets/app.js?v=2.7" defer></script>
+<script src="/assets/app.js?v=2.9" defer></script>
 <noscript><style>.reveal{{opacity:1;transform:none}}</style></noscript>
 </body>
 </html>'''

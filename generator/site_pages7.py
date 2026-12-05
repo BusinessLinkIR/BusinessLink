@@ -4,7 +4,7 @@
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from datetime import datetime
-from article_lib import TEHRAN
+from article_lib import TEHRAN, TAG_TAX
 
 # ---------------- computed chart data (printed at build) ----------------
 def _charts():
@@ -93,13 +93,13 @@ def body_02():
 <h2 class="art-h2" data-en="5 · Your decision list">۵ · فهرست تصمیم‌های شما</h2>
 <p data-en="Audit last year's marketing spend and ask three questions: How many customers came from a person? What did the ad channel cost per acquired customer, including the ones that never bought? And what would happen if you reinvested one third of the ad budget into a weekly referral chapter — seats, meetings, follow-ups? For most SMEs the third question is the cheapest growth they can buy.">بودجهٔ بازاریابی سال گذشته را ممیزی کنید و سه سؤال بپرسید: چند مشتری «از طریق یک آدم» آمد؟ هر مشتریِ کانال تبلیغاتی چقدر آب خورد، با احتساب سرنخ‌هایی که هرگز نخریدند؟ و اگر یک‌سوم بودجهٔ تبلیغات را به فصل هفتگی ارجاع سرمایه‌گذاری کنید چه می‌شود؟ برای اکثر SMEها پاسخ سؤال سوم، ارزان‌ترین رشد قابل خرید است.</p>
 </div></section>'''
-    return dict(slug='article-2', pub=dt, read=9, editorial='۴٫۷',
+    return dict(slug='referral-economics', old='article-2', special=('مقالهٔ ۰۲', 'Article 02'), pub=dt, read=9, editorial='۴٫۷',
         title_fa='اقتصاد ارجاع: چرا مشتریِ معرفی‌شده از مشتریِ تبلیغاتی طلاست؟',
         title_en='Referral economics: why a referred customer beats an ad customer',
         desc_fa='۹۲٪ اعتماد به توصیهٔ آدم‌ها، ۱۶–۲۵٪ ارزش عمر بیشتر مشتری معرفی‌شده (HBR) و ۸۴٪ شروع خرید B2B با ارجاع — با نمودار و مدل عددی فصل ۲۵ نفره هم‌افزا.',
         desc_en="92% trust word-of-mouth, referred customers are 16–25% more valuable (HBR), 84% of B2B buying starts with a referral — with charts and the math of a 25-member referral chapter.",
         img='/assets/img/ref-econ.jpg',
-        tags=[('اقتصاد ارجاع','Referral Economics','referral-economics'),('بازاریابی B2B','B2B Marketing','b2b-marketing'),('ارزش عمر مشتری','Customer LTV','customer-ltv'),('شبکه‌سازی','Networking','networking')],
+        tags=[TAG_TAX['referral-economics'], TAG_TAX['referral-marketing'], TAG_TAX['customer-lifetime-value'], TAG_TAX['b2b-sales'], TAG_TAX['word-of-mouth']],
         faq=[
             ('آیا مشتریِ معرفی‌شده واقعاً ارزش بیشتری دارد؟','Is a referred customer really more valuable?',
              'بله؛ مطالعهٔ هاروارد بیزینس ریویو (۲۰۱۱) روی بیش از ۱۰ هزار مشتری بانکی نشان داد مشتریان ارجاعی حدود ۱۶٪ ارزش عمر بالاتر و نرخ ریزش کمتری دارند، چون از قبل اعتماد و تناسب دارند.','Yes. The 2011 Harvard Business Review study of 10,000+ bank customers found referred customers carry about 16% higher lifetime value and lower churn, because they arrive pre-trusted and pre-fit.'),
@@ -181,13 +181,13 @@ def body_03():
 <h2 class="art-h2" data-en="5 · Checklist for your next 1-2-1">۵ · چک‌لیست ۱-۲-۱ بعدی شما</h2>
 <p data-en="Book the meeting with an agenda line («GAINS exchange, 60 minutes»), bring your own GAINS answers in writing, ask more than you talk, agree on one specific follow-up date, and log the exchange in your chapter's referral ledger the same day. Repeat monthly and the chapter stops being a meeting and becomes a market.">جلسه را با یک خط دستور کار ثبت کنید («تبادل GAINS، ۶۰ دقیقه»)، پاسخ‌های GAINS خودتان را مکتوب ببرید، بیشتر بپرسید تا حرف بزنید، یک تاریخ مشخص برای پیگیری توافق کنید و همان روز تبادل را در دفتر ارجاع فصل ثبت کنید. ماهی تکرار کنید و فصل از «جلسه» به «بازار» تبدیل می‌شود.</p>
 </div></section>'''
-    return dict(slug='article-3', pub=dt, read=8, editorial='۴٫۸',
+    return dict(slug='gains-profiling', old='article-3', special=('مقالهٔ ۰۳', 'Article 03'), pub=dt, read=8, editorial='۴٫۸',
         title_fa='پروفایل GAINS: فرمول ۶۰ دقیقه‌ای که هر گفتگو را به خط تولید تبدیل می‌کند',
         title_en="The GAINS profile: the 60-minute formula that turns a coffee into a pipeline",
         desc_fa='راهنمای عملی گفتگوی ۱-۲-۱ با پروفایل GAINS (اهداف، دستاوردها، علایق، شبکه‌ها، مهارت‌ها)، تقسیم دقیق ۶۰ دقیقه، نقشهٔ بده-بگیر و مدل مرکب ۱۲ گفتگو در سال.',
         desc_en="A practical 1-2-1 guide: the GAINS profile (Goals, Achievements, Interests, Networks, Skills), the exact 60-minute split, the give-get map and the compounding model of 12 conversations a year.",
         img='/assets/img/gains-cafe.jpg',
-        tags=[('گفتگوی ۱-۲-۱','1-2-1 Meetings','1-2-1'),('پروفایل GAINS','GAINS Profile','gains-profile'),('شبکه‌سازی','Networking','networking'),('فروش B2B','B2B Sales','b2b-sales')],
+        tags=[TAG_TAX['gains-profiling'], TAG_TAX['one-on-one'], TAG_TAX['b2b-sales'], TAG_TAX['follow-up'], TAG_TAX['business-trust']],
         faq=[
             ('پروفایل GAINS چیست؟','What is the GAINS profile?',
              'ابزاری پنج‌بخشی برای شناخت طرف مقابل در گفتگوی دو نفره: اهداف (Goals)، دستاوردها (Achievements)، علایق (Interests)، شبکه‌ها (Networks) و مهارت‌ها (Skills). حاصلش، بازارِ مستندِ هر عضو است.','A five-part questionnaire for one-on-one meetings: Goals, Achievements, Interests, Networks, Skills. The output is a documented market profile of each member.'),
@@ -267,13 +267,13 @@ def body_04():
 <h2 class="art-h2" data-en="4 · Bilingual by design">۴ · دوزبانه به‌صورت پیش‌فرض</h2>
 <p data-en="Iranian SMEs sell beyond the border: exports, contractors, diaspora customers. A bilingual personal brand (Persian authoritative, English for reach) doubles your findability and makes you introducible in international chapters as well. HamAfza itself is bilingual for exactly this reason — the same standard applies to its members' profiles.">SMEهای ایرانی مرز را هم می‌فروشند: صادرات، پیمانکاری، مشتریان خارج از کشور. برند شخصی دوزبانه (فارسی ملاک، انگلیسی برای دسترسی) دیده‌شدنتان را دو برابر می‌کند و شما را در فصل‌های بین‌المللی هم «قابل معرفی» می‌کند. هم‌افزا برای همین دوزبانه است — همان استاندارد برای پروفایل اعضا هم لازم است.</p>
 </div></section>'''
-    return dict(slug='article-4', pub=dt, read=8, editorial='۴٫۶',
+    return dict(slug='personal-branding', old='article-4', special=('مقالهٔ ۰۴', 'Article 04'), pub=dt, read=8, editorial='۴٫۶',
         title_fa='برند شخصی مدیر: از ناشناس بودن تا مرجعِ صنعت‌تان',
         title_en="The manager's personal brand: from invisible to industry authority",
         desc_fa='چرا مدیرِ ناشناس گران فروش می‌کند؛ الگوی محتوایی ۴۰-۲۵-۲۰-۱۵، نقشهٔ ۹۰ روزه و استاندارد دوزبانه برای قابل‌معرفی شدن در فصل‌های ارجاع.',
         desc_en="Why invisible managers sell expensive; the 40-25-20-15 content mix, a 90-day map and the bilingual standard that makes you easy to introduce in referral chapters.",
         img='/assets/img/personal-brand.jpg',
-        tags=[('برند شخصی','Personal Brand','personal-brand'),('لینکدین','LinkedIn','linkedin'),('محتوای حرفه‌ای','Content Strategy','content-strategy'),('شبکه‌سازی','Networking','networking')],
+        tags=[TAG_TAX['personal-branding'], TAG_TAX['thought-leadership'], TAG_TAX['referral-marketing'], TAG_TAX['b2b-sales'], TAG_TAX['structured-networking']],
         faq=[
             ('چرا مدیر SME به برند شخصی نیاز دارد؟','Why does an SME owner need a personal brand?',
              'در بازار کم‌اعتماد، خریدار دنبال «اقتدار» است؛ برند شخصی پاسخ نظام‌مند به «چرا تو؟» است و معرفی‌شدن شما در شبکه‌های ارجاع را آسان‌تر و دقیق‌تر می‌کند.','In a low-trust market buyers shortcut to authority; a personal brand systematically answers «why you» and makes you easier and safer to introduce in referral networks.'),

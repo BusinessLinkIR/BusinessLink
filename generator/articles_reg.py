@@ -11,17 +11,18 @@ import site_pages6 as P6
 import site_pages7 as P7
 
 SITE_URL = 'https://businesslink.ir'
+TAG_TAX = AL.TAG_TAX  # standard taxonomy lives in article_lib
 
 ARTICLES = [
     dict(
-        slug='article-1', pub=datetime(2026, 11, 22, 8, 0, tzinfo=TEHRAN),
+        slug='structured-networking', old='article-1', pub=datetime(2026, 11, 22, 8, 0, tzinfo=TEHRAN),
         read=10, editorial='۴٫۷', img='/assets/img/net-connect.jpg',
         special=None,
         title_fa='چرا شبکه‌سازی ساختارمند از تنها کار کردن قوی‌تر است',
         title_en="Why structured networking beats working alone",
         desc_fa='اعتماد قرضی، ماشین GAINS، چراغ‌های فرصت و اثر مرکب — راهنمای کاربردی شبکه‌سازی ساختارمند برای SMEهای ایرانی، همراه با نمودار و خلاصهٔ مدیریتی.',
         desc_en="Borrowed trust, the GAINS machine, referral lights and the compounding effect — a practical structured-networking guide for Iranian SMEs, with charts and a manager's TL;DR.",
-        tags=[('شبکه‌سازی ساختارمند','Structured Networking','structured-networking'),('فروش B2B','B2B Sales','b2b-sales'),('گفتگوی ۱-۲-۱','1-2-1 Meetings','1-2-1')],
+        tags=[TAG_TAX['structured-networking'], TAG_TAX['referral-economics'], TAG_TAX['b2b-sales'], TAG_TAX['business-trust'], TAG_TAX['word-of-mouth']],
         faq=[
             ('چرا شبکه‌سازی ساختارمند بهتر از تبلیغات است؟','Why is structured networking better than ads?',
              'ارجاع، اعتماد را از یک طرف به طرف دیگر منتقل می‌کند و ۹۲٪ مردم به توصیهٔ آدم‌ها بیشتر از تبلیغ اعتماد دارند؛ ساختار (ریتم هفتگی، صندلی انحصاری، دفتر ارجاع) این جریان را تکرارپذیر می‌کند.','A referral transfers trust, and 92% of people trust word-of-mouth over ads; structure (weekly rhythm, exclusive seats, a referral ledger) makes that flow repeatable.'),
@@ -36,14 +37,14 @@ ARTICLES = [
         hero_sub_en="The first HamAfza Knowledge Base article — with a manager's TL;DR, charts and an infographic. Why a referral chapter converts opportunities better than any ad budget.",
         body=lambda: P6.ARTICLE1_BODY),
     dict(
-        slug='buffett', pub=datetime(2026, 12, 2, 9, 0, tzinfo=TEHRAN),
+        slug='warren-buffett-trust', old='buffett', pub=datetime(2026, 12, 2, 9, 0, tzinfo=TEHRAN),
         read=12, editorial='۴٫۹', img='/assets/img/buffett-hero.jpg',
         special=('ویژهٔ پایگاه دانش', 'Special · Knowledge Base'),
         title_fa='وارن بافیت (۱۹۳۰–۲۰۲۶): مردی که ثابت کرد اعتماد از سرمایه هم سود مرکب می‌خورد',
         title_en="Warren Buffett (1930–2026): the man who proved trust compounds better than capital",
         desc_fa='درگذشت اوراکل اوماها در ۱ دسامبر ۲۰۲۶ در ۹۶ سالگی — مروری جامع بر زندگی، اعداد برکشایر هاتاوی (بازده ~۲۰٪ سالانه، ۱ تریلیون دلار)، پنج اصل سرمایه‌گذاری و هفت درس شبکه‌سازی برای کارآفرینان ایرانی.',
         desc_en="The Oracle of Omaha passed away on December 1, 2026, aged 96 — a comprehensive look at his life, Berkshire's numbers (~20% annualized, $1T), five investment principles and seven networking lessons for Iranian entrepreneurs.",
-        tags=[('وارن بافیت','Warren Buffett','warren-buffett'),('سرمایه‌گذاری','Investing','investing'),('اعتماد','Trust','trust'),('رهبری','Leadership','leadership')],
+        tags=[TAG_TAX['warren-buffett'], TAG_TAX['investing'], TAG_TAX['business-trust'], TAG_TAX['leadership'], TAG_TAX['referral-economics']],
         faq=[
             ('وارن بافیت چه زمانی و چگونه درگذشت؟','When and how did Warren Buffett die?',
              'برکشایر هاتاوی سه‌شنبه ۱ دسامبر ۲۰۲۶ اعلام کرد که بافیت، رئیس افتخاری شرکت، در ۹۶ سالگی «آرام و در صلح» درگذشته است.','Berkshire Hathaway announced on Tuesday, December 1, 2026, that Buffett — its Chairman Emeritus — had passed away peacefully at the age of 96.'),
@@ -61,7 +62,7 @@ ARTICLES = [
 ]
 
 def _split_header(body):
-    m = re.match(r'\s*(<header class="art-hero".*?</header>)', body, re.S)
+    m = re.match(r'\s*(<header class="art-hero[^"]*".*?</header>)', body, re.S)
     if not m:
         return None, body
     return m.group(1), body[m.end():]
@@ -166,8 +167,9 @@ def knowledge_body(now):
     cards = []
     for i, a in enumerate(published):
         jy = AL.fa_date(a['pub'], False); en_d = AL.en_date(a['pub'], False)
-        chips_meta = (f'<span class="art-chip art-chip-soft" data-en="🗓 {en_d} — {a["pub"].strftime("%H:%M")}">🗓 {jy} — ساعت {a["pub"].strftime("%H:%M")}</span>'
-                      f'<span class="art-chip art-chip-soft" data-en="📖 {a["read"]} min">📖 {a["read"]} دقیقه</span>'
+        hh = a['pub'].strftime('%H:%M'); hh_fa = AL._fa_num(hh)
+        chips_meta = (f'<span class="art-chip art-chip-soft" data-en="🗓 {en_d} — {hh}">🗓 {jy} — ساعت {hh_fa}</span>'
+                      f'<span class="art-chip art-chip-soft" data-en="📖 {a["read"]} min">📖 {AL._fa_num(a["read"])} دقیقه</span>'
                       f'<span class="art-chip art-chip-soft" data-en="✍ Amir Motefaker">✍ امیر متفکر</span>')
         tagchips = ''.join(f'<span class="art-tag" data-tag="{t[2]}" data-en="#{t[1]}">#{t[0]}</span>' for t in a['tags'])
         feat = ' kb-feat-big' if i == 0 else ''

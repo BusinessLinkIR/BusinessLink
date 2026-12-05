@@ -162,15 +162,80 @@ KNOWLEDGE_BODY = f'''
 '''
 
 # =============== JOIN ===============
-JOIN_BODY = f'''
+
+JOIN_BODY = '''
+<style>
+/* ---- v2.9 membership: pricing + wizard ---- */
+.tier-note{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid #43D9A3;border-radius:14px;padding:14px 18px;margin:18px 0 6px;font-size:.88rem;color:var(--muted);line-height:1.9}
+.tier-note b{color:var(--txt)}
+.pfee{display:flex;gap:12px;align-items:center;background:linear-gradient(120deg,color-mix(in srgb,#43D9A3 12%,var(--surface)),var(--surface));border:1px solid color-mix(in srgb,#43D9A3 45%,var(--line));border-radius:16px;padding:16px 20px;margin-top:22px;flex-wrap:wrap}
+.pfee .ic{font-size:1.6rem}
+.pfee b{font-size:.95rem}
+.pfee p{margin:4px 0 0;font-size:.85rem;color:var(--muted);line-height:1.8;flex:1;min-width:240px}
+.cmp{width:100%;border-collapse:collapse;margin-top:26px;font-size:.87rem}
+.cmp th,.cmp td{border:1px solid var(--line);padding:10px 12px;text-align:center;line-height:1.7}
+.cmp th{background:var(--surface2);font-weight:800}
+.cmp td:first-child{text-align:start;font-weight:700}
+.cmp .yes{color:#43D9A3;font-weight:900}
+.cmp .no{color:var(--muted);opacity:.6}
+.cmp-wrap{overflow-x:auto}
+/* wizard */
+.wiz{max-width:760px;margin:34px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,34px);position:relative;overflow:hidden}
+.wiz::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#2DD4A8,#4FA8F8,#8B7CF8)}
+.wiz-head{text-align:center;margin-bottom:8px}
+.wiz-head h3{font-size:1.25rem;font-weight:900}
+.wiz-head p{color:var(--muted);font-size:.88rem;margin-top:6px}
+.wiz-track{display:flex;align-items:center;justify-content:space-between;margin:22px 0 6px}
+.wiz-tstep{display:flex;flex-direction:column;align-items:center;gap:7px;flex:1;position:relative}
+.wiz-tstep:not(:last-child)::after{content:"";position:absolute;inset-inline-start:calc(50% + 26px);top:20px;height:3px;width:calc(100% - 52px);background:var(--line);border-radius:2px;transition:.4s}
+.wiz-tstep.done:not(:last-child)::after{background:#2DD4A8}
+.wiz-dot{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.05rem;background:var(--surface2);border:2px solid var(--line);transition:.3s;z-index:1}
+.wiz-tstep.on .wiz-dot{border-color:#2DD4A8;background:color-mix(in srgb,#2DD4A8 18%,var(--surface2));transform:scale(1.12);box-shadow:0 0 0 5px color-mix(in srgb,#2DD4A8 12%,transparent)}
+.wiz-tstep.done .wiz-dot{border-color:#2DD4A8;background:color-mix(in srgb,#2DD4A8 30%,var(--surface2))}
+.wiz-tstep span{font-size:.72rem;font-weight:700;color:var(--muted)}
+.wiz-tstep.on span{color:var(--txt)}
+.wiz-fill{height:4px;border-radius:2px;background:linear-gradient(90deg,#2DD4A8,#4FA8F8);width:0;transition:.5s cubic-bezier(.2,.7,.3,1);margin-top:6px}
+.wiz-pane{display:none;animation:wfade .35s ease}
+.wiz-pane.on{display:block}
+@keyframes wfade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wiz-pane h4{font-size:1.02rem;font-weight:800;margin:16px 0 4px}
+.wiz-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.wiz-grid{grid-template-columns:1fr}}
+.wiz-grid label{font-size:.8rem;font-weight:700;color:var(--muted);display:block;margin:0 0 6px}
+.wiz-grid input,.wiz-grid select,.wiz-grid textarea{width:100%;background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--txt);font-family:inherit;font-size:.9rem;transition:border-color .2s}
+.wiz-grid input:focus,.wiz-grid select:focus,.wiz-grid textarea:focus{outline:none;border-color:#2DD4A8}
+.wiz-grid textarea{min-height:84px;resize:vertical}
+.wiz-grid .full{grid-column:1/-1}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap}
+.chip-btn{background:var(--surface2);border:1.5px solid var(--line);border-radius:999px;padding:8px 15px;font-size:.83rem;font-weight:700;cursor:pointer;color:var(--muted);transition:.2s;font-family:inherit}
+.chip-btn.on{border-color:#2DD4A8;background:color-mix(in srgb,#2DD4A8 16%,var(--surface2));color:var(--txt)}
+.tier-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.tier-pick{grid-template-columns:1fr}}
+.tier-opt{position:relative;border:1.6px solid var(--line);border-radius:14px;padding:13px 15px;cursor:pointer;transition:.2s;background:var(--surface2)}
+.tier-opt:hover{border-color:#85ced1}
+.tier-opt.on{border-color:#2DD4A8;background:color-mix(in srgb,#2DD4A8 10%,var(--surface2))}
+.tier-opt b{font-size:.9rem;display:block}
+.tier-opt span{font-size:.75rem;color:var(--muted)}
+.tier-opt input{position:absolute;opacity:0;pointer-events:none}
+.wiz-ok{display:flex;gap:9px;align-items:flex-start;font-size:.8rem;color:var(--muted);line-height:1.8;margin-top:14px;cursor:pointer}
+.wiz-ok input{accent-color:#2DD4A8;width:17px;height:17px;margin-top:3px;flex:none}
+.wiz-summary{background:var(--surface2);border:1px dashed var(--line);border-radius:12px;padding:13px 16px;font-size:.82rem;line-height:2;color:var(--muted);margin-top:14px;white-space:pre-wrap}
+.wiz-nav{display:flex;gap:10px;justify-content:space-between;margin-top:24px}
+.wiz-err{color:#E5626E;font-size:.82rem;margin-top:10px;display:none}
+.wiz-done{text-align:center;padding:30px 10px;display:none}
+.wiz-done .big{font-size:2.6rem}
+.wiz-done h4{font-size:1.15rem;font-weight:900;margin:10px 0 6px}
+.wiz-done p{color:var(--muted);font-size:.9rem;line-height:2}
+</style>
+
 <header class="page-head"><div class="container">
 <span class="kicker reveal" data-en="MEMBERSHIP">عضویت</span>
 <h1 class="reveal" data-en-html="Choose your <span class='grad-txt'>seat</span>">صندلی خود را <span class="grad-txt">انتخاب کنید</span></h1>
-<p class="hero-sub reveal" data-en="The first cohort is capped at 100 founding members. During the pilot, matchmaking is free for founders — after that, professional subscriptions activate.">ظرفیت نسل اول ۱۰۰ عضو مؤسس است. در دورهٔ پایلوت، تطبیق برای مؤسس‌ها رایگان است — بعد از آن، اشتراک حرفه‌ای فعال می‌شود.</p>
+<p class="hero-sub reveal" data-en="Transparent pricing from the business plan: three subscription tiers plus a success fee — you pay the real money when deals actually close. First cohort capped at 100 founding members.">قیمت‌گذاری شفاف از دل بیزینس پلن: سه سطح اشتراک + کارمزد موفقیت — پول اصلی را وقتی می‌دهید که معامله واقعاً بسته شود. ظرفیت نسل اول، ۱۰۰ عضو مؤسس است.</p>
 </div></header>
 
 <section><div class="container">
-<div class="grid g3">
+<div class="grid g4">
   <div class="price featured reveal">
     <div class="pbadge" data-en="MOST POPULAR — LIMITED">محبوب‌ترین — ظرفیت محدود</div>
     <h3 data-en="Founding Member">عضو مؤسس</h3>
@@ -183,40 +248,245 @@ JOIN_BODY = f'''
       <li data-en="Direct role in shaping culture &amp; standards">نقش مستقیم در شکل‌گیری فرهنگ و استانداردها</li>
       <li data-en="Founding-member badge, forever">نشانِ عضو مؤسس، برای همیشه</li>
     </ul>
-    <a class="btn btn-primary" style="width:100%;justify-content:center" href="contact.html" data-en="Request founding seat →">درخواست صندلی مؤسس ←</a>
+    <a class="btn btn-primary" style="width:100%;justify-content:center" href="#wiz" data-en="Apply for the founding seat →">درخواست صندلی مؤسس ←</a>
   </div>
   <div class="price reveal">
-    <h3 data-en="Professional">حرفه‌ای</h3>
-    <div class="amount" data-en="From month 6 — announced later">از ماه ششم — بعداً اعلام می‌شود</div>
-    <div class="per" data-en="For established B2B businesses">برای کسب‌وکارهای جاافتادهٔ B2B</div>
+    <h3 data-en="Start">شروع</h3>
+    <div class="amount">۴<small data-en="M toman / month"> میلیون تومان / ماه</small></div>
+    <div class="per" data-en="Enter the room: the weekly ritual">ورود به اتاق: آیین هفتگی</div>
     <ul>
-      <li data-en="Everything in Founding">همهٔ امکانات مؤسس</li>
-      <li data-en="Priority matchmaking queue">اولویت در صف تطبیق</li>
-      <li data-en="Official verification badge">نشان اعتبارسنجی رسمی</li>
-      <li data-en="Guest seats at events for your team">صندلی مهمان رویدادها برای تیم شما</li>
+      <li data-en="Seat in your city chapter">صندلی در فصل شهر شما</li>
+      <li data-en="Weekly referral meetings">جلسات هفتگی ارجاع</li>
+      <li data-en="Verified profile in the member directory">پروفایل اعتبارسنجی‌شده در دایرکتوری</li>
+      <li data-en="Members-only Telegram group">گروه تلگرامی اختصاصی اعضا</li>
+      <li data-en="All monthly events">همهٔ رویدادهای ماهانه</li>
+    </ul>
+    <a class="btn btn-ghost" style="width:100%;justify-content:center" href="#wiz" data-en="Apply →">ثبت درخواست ←</a>
+  </div>
+  <div class="price featured reveal">
+    <div class="pbadge" data-en="RECOMMENDED">پیشنهاد ما</div>
+    <h3 data-en="Grow">رشد</h3>
+    <div class="amount">۸<small data-en="M toman / month"> میلیون تومان / ماه</small></div>
+    <div class="per" data-en="The plan's baseline scenario — full matching engine">سناریوی پایهٔ بیزینس پلن — موتور کامل تطبیق</div>
+    <ul>
+      <li data-en="Everything in Start">همهٔ امکانات شروع</li>
+      <li data-en="Smart matching by algorithm + Hamivar team">تطبیق هوشمند: الگوریتم + تیم همیار</li>
+      <li data-en="One structured 1-2-1 per month, matched for you">یک گفتگوی تک‌به‌تک ساختارمند در ماه</li>
+      <li data-en="Quarterly opportunity-progress reports">گزارش دوره‌ای پیشرفت فرصت‌ها</li>
       <li data-en="Academy access for 2 people">دسترسی آکادمی برای ۲ نفر</li>
     </ul>
-    <a class="btn btn-ghost" style="width:100%;justify-content:center" href="contact.html" data-en="Join the waitlist →">عضویت در لیست انتظار ←</a>
+    <a class="btn btn-primary" style="width:100%;justify-content:center" href="#wiz" data-en="Apply →">ثبت درخواست ←</a>
   </div>
   <div class="price reveal">
-    <h3 data-en="Corporate">سازمانی</h3>
-    <div class="amount" data-en="Custom">سفارشی</div>
-    <div class="per" data-en="For brands, holdigs &amp; distributors">برای برندها، هلدینگ‌ها و توزیع‌کنندگان</div>
+    <h3 data-en="Lead">پیشرو</h3>
+    <div class="amount">۱۲<small data-en="M toman / month"> میلیون تومان / ماه</small></div>
+    <div class="per" data-en="Maximum visibility and support">بیشترین دیده‌شدن و پشتیبانی</div>
     <ul>
-      <li data-en="Multiple seats across industries">چند صندلی در صنایع مختلف</li>
+      <li data-en="Everything in Grow">همهٔ امکانات رشد</li>
+      <li data-en="Priority in the matching queue">اولویت در صف تطبیق</li>
+      <li data-en="Dedicated account manager">مدیر حساب اختصاصی</li>
+      <li data-en="Featured profile + event speaking slot">پروفایل ویژه + جایگاه ارائه در رویداد</li>
       <li data-en="Private industry sessions">نشست‌های خصوصی صنایع</li>
-      <li data-en="Dedicated matchmaking manager">مدیر تطبیق اختصاصی</li>
-      <li data-en="Sponsorship of fireside chats">حامیِ گفتگوهای تخصصی</li>
-      <li data-en="Custom analytics on your network">تحلیل اختصاصی شبکهٔ شما</li>
     </ul>
-    <a class="btn btn-ghost" style="width:100%;justify-content:center" href="contact.html" data-en="Talk to us →">صحبت با ما ←</a>
+    <a class="btn btn-ghost" style="width:100%;justify-content:center" href="#wiz" data-en="Apply →">ثبت درخواست ←</a>
   </div>
 </div>
+
+<div class="pfee reveal">
+<div class="ic">🤝</div>
+<div style="flex:1;min-width:260px">
+<b data-en="Success fee — the fair part of the model">کارمزد موفقیت — بخش عادلانهٔ مدل</b>
+<p data-en="On top of the subscription, 1% to 3% of each closed deal (depending on the level of matchmaking support) — aligned with the financial model of the business plan (scenario: ~40M toman success fee per contract). No deal, no fee.">در کنار اشتراک، ۱ تا ۳ درصد از هر قراردادی که از مسیر هم‌افزا بسته شود (بسته به سطح حمایت در تطبیق) — منطبق با مدل مالی بیزینس پلن (سناریو: حدود ۴۰ میلیون تومان کارمزد برای هر قرارداد). معامله نشد، کارمزدی هم نیست.</p>
+</div>
+</div>
+
+<div class="tier-note reveal">
+<div>💡</div>
+<p><b>اعداد، سناریوی بیزینس پلن هستند:</b> حق عضویت سه سطح برای پوشش هزینه‌های ثابت طراحی شده و مبلغ نهایی هر سطح پس از مصاحبهٔ اعتبارسنجی و متناسب با ظرفیت کسب‌وکار شما قطعی می‌شود. برای شرکت‌ها و هلدینگ‌ها، <a class="author-link" href="contact.html">صندلی سازمانی</a> (~۳۰۰ میلیون تومان در سال، سناریو) هم موجود است.</p>
+</div>
+
+<div class="cmp-wrap reveal" style="margin-top:10px">
+<table class="cmp">
+<thead><tr><th data-en="Feature">امکانات</th><th data-en="Founding">مؤسس</th><th data-en="Start">شروع</th><th data-en="Grow">رشد</th><th data-en="Lead">پیشرو</th></tr></thead>
+<tbody>
+<tr><td data-en="Industry-exclusive seat">صندلی انحصاری صنعت</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td></tr>
+<tr><td data-en="Weekly referral meetings">جلسات هفتگی ارجاع</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td></tr>
+<tr><td data-en="Verified member profile">پروفایل اعتبارسنجی‌شده</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td></tr>
+<tr><td data-en="Smart matching (algorithm + Hamivar)">تطبیق هوشمند (الگوریتم + همیار)</td><td class="yes">✔</td><td class="no">—</td><td class="yes">✔</td><td class="yes">✔</td></tr>
+<tr><td data-en="Monthly matched 1-2-1">تک‌به‌تک ماهانهٔ تطبیق‌شده</td><td class="no">—</td><td class="no">—</td><td class="yes">✔</td><td class="yes">✔</td></tr>
+<tr><td data-en="Opportunity-progress reports">گزارش پیشرفت فرصت‌ها</td><td class="no">—</td><td class="no">—</td><td class="yes">✔</td><td class="yes">✔</td></tr>
+<tr><td data-en="Dedicated account manager">مدیر حساب اختصاصی</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes">✔</td></tr>
+<tr><td data-en="Featured profile &amp; speaking slot">پروفایل ویژه + ارائه در رویداد</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes">✔</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section class="alt" id="wiz-sec"><div class="container">
+<span class="eyebrow reveal" data-en="MEMBERSHIP APPLICATION — 4 STEPS">درخواست عضویت — ۴ گام</span>
+<h2 class="sec-title reveal" data-en="A form that <span class='grad-txt'>actually knows you</span>">فرمی که واقعاً <span class="grad-txt">شما را می‌شناسد</span></h2>
+<p class="sec-sub reveal" data-en="Four short steps, about three minutes. Your answers go straight into your GAINS profile — so the first matched introduction is already waiting when you are approved.">چهار گام کوتاه، حدود سه دقیقه. پاسخ‌های شما مستقیم وارد پروفایل GAINS تان می‌شود — تا وقتی تأیید شدید، اولین معرفیِ تطبیق‌شده همین‌طور منتظرتان باشد.
+
+<div class="wiz reveal" id="wiz">
+<div class="wiz-head">
+<h3 data-en="🚀 Membership application">🚀 فرم درخواست عضویت</h3>
+<p data-en="Draft is saved automatically on this device.">پیش‌نویس شما به‌صورت خودکار روی همین دستگاه ذخیره می‌شود.</p>
+</div>
+<div class="wiz-track" id="wizTrack">
+<div class="wiz-tstep on"><div class="wiz-dot">👤</div><span data-en="You">شما</span></div>
+<div class="wiz-tstep"><div class="wiz-dot">🏢</div><span data-en="Business">کسب‌وکار</span></div>
+<div class="wiz-tstep"><div class="wiz-dot">🎯</div><span data-en="Goal">هدف</span></div>
+<div class="wiz-tstep"><div class="wiz-dot">⭐</div><span data-en="Tier">سطح عضویت</span></div>
+</div>
+<div class="wiz-fill" id="wizFill"></div>
+
+<form id="wizForm" autocomplete="on">
+<div class="wiz-pane on" data-s="1">
+<h4 data-en="Step 1 — Who are you?">گام ۱ — شما چه کسی هستید؟</h4>
+<div class="wiz-grid">
+<div><label data-en="Full name *">نام و نام خانوادگی *</label><input id="wName" type="text" placeholder="مثلاً: رضا محمدی" data-en-ph="e.g. Reza Mohammadi"></div>
+<div><label data-en="Your role *">نقش شما *</label><select id="wRole"><option value="">انتخاب کنید</option><option>صاحب کسب‌وکار</option><option>مدیر فروش و توسعهٔ بازار</option><option>مدیر ارشد سازمان</option><option>کارشناس ارشد</option><option>سایر</option></select></div>
+<div><label data-en="City *">شهر *</label><input id="wCity" type="text" placeholder="مثلاً: تهران" data-en-ph="e.g. Tehran"></div>
+<div><label data-en="Mobile number *">شمارهٔ موبایل *</label><input id="wPhone" type="tel" inputmode="tel" placeholder="۰۹۱۲ ۳۴۵ ۶۷۸۹" data-en-ph="0912 345 6789" dir="ltr" style="text-align:end"></div>
+<div class="full"><label data-en="Best time to call">بهترین زمان برای تماس</label><select id="wCallTime"><option value="">فرقی نمی‌کند</option><option>صبح (۹ تا ۱۲)</option><option>ظهر (۱۲ تا ۱۵)</option><option>عصر (۱۵ تا ۱۹)</option></select></div>
+</div>
+</div>
+
+<div class="wiz-pane" data-s="2">
+<h4 data-en="Step 2 — Your business">گام ۲ — کسب‌وکار شما</h4>
+<div class="wiz-grid">
+<div><label data-en="Company name *">نام شرکت / کسب‌وکار *</label><input id="wBiz" type="text" placeholder="مثلاً: فولاد گستر پارس" data-en-ph="e.g. Foolad Gostar Pars"></div>
+<div><label data-en="Industry *">صنعت *</label><select id="wInd"><option value="">انتخاب کنید</option><option>تولید و صنعت</option><option>پیمانکاری و ساختمان</option><option>فولاد و فلزات</option><option>پلاستیک و بسته‌بندی</option><option>شیمیایی و روسازی</option><option>غذایی و کشاورزی</option><option>پوشاک و نساجی</option><option>فناوری اطلاعات و نرم‌افزار</option><option>تبلیغات و برندینگ</option><option>لجستیک و حمل‌ونقل</option><option>واردات و صادرات</option><option>تجهیزات پزشکی</option><option>مالی و سرمایه‌گذاری</option><option>خدمات مهندسی</option><option>انرژی و برق</option><option>آموزش</option><option>سایر</option></select></div>
+<div><label data-en="Years active">سال شروع فعالیت</label><input id="wYears" type="text" inputmode="numeric" placeholder="مثلاً: ۱۳۹۷" data-en-ph="e.g. 1397"></div>
+<div><label data-en="Team size">اندازهٔ تیم</label><select id="wTeam"><option value="">انتخاب کنید</option><option>۱ تا ۵ نفر</option><option>۶ تا ۲۰ نفر</option><option>۲۱ تا ۵۰ نفر</option><option>بیش از ۵۰ نفر</option></select></div>
+<div class="full"><label data-en="Website / Instagram (optional)">وب‌سایت یا اینستاگرام (اختیاری)</label><input id="wWeb" type="text" placeholder="مثلاً: company.ir" data-en-ph="e.g. company.ir" dir="ltr" style="text-align:end"></div>
+</div>
+</div>
+
+<div class="wiz-pane" data-s="3">
+<h4 data-en="Step 3 — Your goal and your give-get map">گام ۳ — هدف شما و نقشهٔ بده‌بگیر</h4>
+<div class="wiz-grid">
+<div class="full"><label data-en="Your 90-day business goal *">هدف ۹۰ روزهٔ کسب‌وکار شما *</label><textarea id="wGoal" placeholder="مثلاً: یافتن ۲ توزیع‌کنندهٔ فعال در بازار اصفهان برای محصول جدید" data-en-ph="e.g. Finding 2 active distributors in Isfahan for our new product"></textarea></div>
+<div class="full"><label data-en="Which introductions move this goal forward? *">چه معرفی‌هایی این هدف را جلو می‌برند؟ *</label>
+<div class="chip-row" id="wNeeds">
+<button type="button" class="chip-btn" data-v="مشتری / خریدار جدید" data-en="New customer / buyer">مشتری / خریدار جدید</button>
+<button type="button" class="chip-btn" data-v="توزیع‌کننده یا نمایندگی" data-en="Distributor / agency">توزیع‌کننده یا نمایندگی</button>
+<button type="button" class="chip-btn" data-v="تأمین‌کننده" data-en="Supplier">تأمین‌کننده</button>
+<button type="button" class="chip-btn" data-v="شریک فنی" data-en="Technical partner">شریک فنی</button>
+<button type="button" class="chip-btn" data-v="سرمایه‌گذار" data-en="Investor">سرمایه‌گذار</button>
+<button type="button" class="chip-btn" data-v="منتور / مشاور" data-en="Mentor / advisor">منتور / مشاور</button>
+</div></div>
+<div class="full"><label data-en="What can you give to the network? (optional)">چه چیزی می‌توانید به شبکه بدهید؟ (اختیاری)</label><textarea id="wGive" placeholder="مثلاً: دسترسی به زنجیرهٔ تأمین فولاد، مشاورهٔ صادرات، سالن برگزاری رویداد…" data-en-ph="e.g. Access to a steel supply chain, export advice, an event venue…"></textarea></div>
+</div>
+</div>
+
+<div class="wiz-pane" data-s="4">
+<h4 data-en="Step 4 — Your tier and weekly seat">گام ۴ — سطح عضویت و صندلی هفتگی</h4>
+<div class="tier-pick" id="wTier">
+<label class="tier-opt"><input type="radio" name="tier" value="عضو مؤسس (پایلوت)" checked><b>مؤسس — رایگان در پایلوت</b><span data-en="If your industry seat is free — review required">اگر صندلی صنعت شما آزاد باشد — نیازمند بررسی</span></label>
+<label class="tier-opt"><input type="radio" name="tier" value="شروع (۴ میلیون تومان/ماه)"><b>شروع — ۴ میلیون تومان/ماه</b><span data-en="The weekly ritual + verified profile">آیین هفتگی + پروفایل اعتبارسنجی‌شده</span></label>
+<label class="tier-opt"><input type="radio" name="tier" value="رشد (۸ میلیون تومان/ماه)"><b>رشد — ۸ میلیون تومان/ماه</b><span data-en="Full matching engine — recommended">موتور کامل تطبیق — پیشنهاد ما</span></label>
+<label class="tier-opt"><input type="radio" name="tier" value="پیشرو (۱۲ میلیون تومان/ماه)"><b>پیشرو — ۱۲ میلیون تومان/ماه</b><span data-en="Maximum visibility and support">بیشترین دیده‌شدن و پشتیبانی</span></label>
+</div>
+<div class="wiz-grid" style="margin-top:12px">
+<div><label data-en="Preferred weekly meeting day">روز ترجیحی جلسهٔ هفتگی</label><select id="wDay"><option value="">انتخاب کنید</option><option>شنبه</option><option>دوشنبه</option><option>سه‌شنبه</option><option>چهارشنبه</option></select></div>
+<div><label data-en="Preferred meeting time">ساعت ترجیحی جلسه</label><select id="wTime"><option value="">انتخاب کنید</option><option>۸:۰۰ تا ۹:۳۰ صبح</option><option>عصر (طبق اعلام فصل)</option></select></div>
+</div>
+<label class="wiz-ok"><input type="checkbox" id="wAgree"><span data-en="I agree to identity verification, one guest visit before approval and the confidentiality rules — and I understand the success fee applies to deals closed through HamAfza.">با اعتبارسنجی هویت، حضور مهمان در یک جلسه قبل از تأیید و قواعد رازداری موافقم؛ و می‌دانم کارمزد موفقیت فقط به قراردادهایی تعلق می‌گیرد که از مسیر هم‌افزا بسته شوند.</span></label>
+<div class="wiz-summary" id="wSummary" style="display:none"></div>
+</div>
+
+<div class="wiz-err" id="wErr"></div>
+<div class="wiz-nav">
+<button type="button" class="btn btn-ghost" id="wPrev" style="visibility:hidden" data-en="← Back">گام قبلی ←</button>
+<button type="button" class="btn btn-primary" id="wNext" data-en="Next step →">گام بعدی →</button>
+</div>
+<div class="wiz-done" id="wDone">
+<div class="big">🎉</div>
+<h4 data-en="Your application is ready!">درخواست شما آماده است!</h4>
+<p data-en="Your answers are packaged below — send them via WhatsApp or Telegram and we will call you within two business days.">پاسخ‌های شما بسته‌بندی شده است — با واتساپ یا تلگرام بفرستید؛ حداکثر تا دو روز کاری با شما تماس می‌گیریم.</p>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">
+<button type="button" class="btn btn-primary" onclick="wizSend('wa')" data-en="Send via WhatsApp">ارسال با واتساپ</button>
+<button type="button" class="btn btn-ghost" onclick="wizSend('tg')" data-en="Send via Telegram">ارسال با تلگرام</button>
+</div>
+</div>
+</form>
+</div>
+
 <div class="card reveal" style="margin-top:26px">
   <h3 data-en="How membership review works">روال بررسی درخواست عضویت</h3>
   <p style="color:var(--muted);font-size:.93rem" data-en="1) Submit the form → 2) A 20-minute call with our team → 3) Visit one chapter meeting as a guest → 4) Review by the founding board (identity, track record, industry seat availability) → 5) Onboarding + GAINS workshop. The whole process takes about a week.">۱) ارسال فرم ← ۲) تماس ۲۰ دقیقه‌ای با تیم ← ۳) حضور مهمان در یک جلسهٔ فصل ← ۴) بررسی توسط هیئت مؤسسین (هویت، سابقه، ظرفیت صندلی صنعت) ← ۵) راه‌اندازی + کارگاه GAINS. کل فرایند حدود یک هفته طول می‌کشد.</p>
 </div>
 </div></section>
+
+<script>
+(function(){
+  var S=4, cur=1, F=document.getElementById('wizForm');
+  var panes=F.querySelectorAll('.wiz-pane'), steps=document.querySelectorAll('#wizTrack .wiz-tstep');
+  var fill=document.getElementById('wizFill'), prev=document.getElementById('wPrev'),
+      next=document.getElementById('wNext'), err=document.getElementById('wErr'), done=document.getElementById('wDone');
+  var FIELDS=['wName','wRole','wCity','wPhone','wBiz','wInd','wYears','wTeam','wWeb','wGoal','wGive','wDay','wTime'];
+  function save(){ var d={}; FIELDS.forEach(function(id){d[id]=document.getElementById(id).value});
+    d.needs=[].map.call(document.querySelectorAll('#wNeeds .chip-btn.on'),function(b){return b.dataset.v});
+    d.tier=(document.querySelector('#wTier input:checked')||{}).value||''; d.agree=document.getElementById('wAgree').checked;
+    try{localStorage.setItem('blWiz',JSON.stringify(d))}catch(e){} }
+  function load(){ try{ var d=JSON.parse(localStorage.getItem('blWiz')||'0'); if(!d)return;
+    FIELDS.forEach(function(id){ if(d[id])document.getElementById(id).value=d[id] });
+    (d.needs||[]).forEach(function(v){ document.querySelector('#wNeeds [data-v="'+v+'"]')?.classList.add('on') });
+    if(d.tier){ var r=document.querySelector('#wTier input[value="'+d.tier+'"]'); if(r)r.checked=true }
+    if(d.agree)document.getElementById('wAgree').checked=true;
+  }catch(e){} }
+  document.querySelectorAll('#wNeeds .chip-btn').forEach(function(b){ b.addEventListener('click',function(){ b.classList.toggle('on'); save() }) });
+  document.querySelectorAll('#wTier input').forEach(function(r){ r.addEventListener('change',function(){
+    document.querySelectorAll('#wTier .tier-opt').forEach(function(o){o.classList.toggle('on',o.querySelector('input').checked)}); save() }) });
+  FIELDS.forEach(function(id){ document.getElementById(id).addEventListener('change',save) });
+  document.getElementById('wAgree').addEventListener('change',save);
+  function show(n){ cur=n;
+    panes.forEach(function(p){p.classList.toggle('on',+p.dataset.s===n)});
+    steps.forEach(function(st,i){ st.classList.toggle('on',i===n-1); st.classList.toggle('done',i<n-1) });
+    fill.style.width=(n/S*100)+'%';
+    prev.style.visibility=n===1?'hidden':'visible';
+    next.style.display=n===S?'none':'inline-flex';
+    if(n===S){ buildSummary(); document.getElementById('wSummary').style.display='block' }
+    err.style.display='none';
+    var t=document.getElementById('wiz'); if(n>1&&t.getBoundingClientRect().top<0) t.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function val(id){ return document.getElementById(id).value.trim() }
+  function need(msg){ err.textContent=msg; err.style.display='block'; return false }
+  function validate(n){
+    if(n===1){ if(!val('wName'))return need('لطفاً نام و نام خانوادگی را بنویسید.');
+      if(!val('wRole'))return need('نقش شما در کسب‌وکار را انتخاب کنید.');
+      if(!val('wCity'))return need('شهر خود را بنویسید.');
+  if(!(function(){var ph=val('wPhone').replace(/[^0-9]/g,'');return (ph.length===11&&ph[0]==='0'&&ph[1]==='9')||(ph.length===10&&ph[0]==='9')})())return need('شمارهٔ موبایل معتبر نیست (مثلاً 09123456789).'); }
+    if(n===2){ if(!val('wBiz'))return need('نام کسب‌وکار را بنویسید.');
+      if(!val('wInd'))return need('صنعت کسب‌وکار را انتخاب کنید.'); }
+    if(n===3){ if(!val('wGoal'))return need('هدف ۹۰ روزهٔ خود را بنویسید — حتی یک جمله کافی است.');
+      if(!document.querySelector('#wNeeds .chip-btn.on'))return need('حداقل یک نوع معرفی موردنیاز را انتخاب کنید.'); }
+    if(n===4){ if(!document.getElementById('wAgree').checked)return need('برای ثبت درخواست، تایید قوانین لازم است.'); }
+    return true;
+  }
+  function buildSummary(){
+    var needs=[].map.call(document.querySelectorAll('#wNeeds .chip-btn.on'),function(b){return b.dataset.v}).join('، ');
+    var s='👤 '+val('wName')+' — '+val('wRole')+'\n📍 '+val('wCity')+' · '+val('wPhone')+(val('wCallTime')?' · تماس: '+val('wCallTime'):'')+
+      '\n🏢 '+val('wBiz')+' · '+val('wInd')+(val('wYears')?' · از سال '+val('wYears'):'')+(val('wTeam')?' · '+val('wTeam'):'')+(val('wWeb')?' · '+val('wWeb'):'')+
+      '\n🎯 هدف ۹۰ روزه: '+val('wGoal')+'\n🤝 نیاز: '+(needs||'—')+(val('wGive')?'\n🎁 بدهی به شبکه: '+val('wGive'):'')+
+      '\n⭐ سطح: '+(document.querySelector('#wTier input:checked')||{}).value+(val('wDay')?' · '+val('wDay')+(val('wTime')?' '+val('wTime'):''):'');
+    document.getElementById('wSummary').textContent=s;
+  }
+  window.wizSend=function(ch){
+    var msg='درخواست عضویت هم‌افزا\n\n'+document.getElementById('wSummary').textContent;
+    var url=ch==='wa'?('https://wa.me/989127893644?text='+encodeURIComponent(msg)):('https://t.me/AmirMotefaker');
+    window.open(url,'_blank','noopener');
+    done.style.display='none';
+  };
+  prev.addEventListener('click',function(){ if(cur>1)show(cur-1) });
+  next.addEventListener('click',function(){ if(!validate(cur))return; save(); if(cur<S)show(cur+1); else{ done.style.display='block'; err.style.display='none'; document.querySelector('#wiz-nav') } });
+  document.getElementById('wizForm').addEventListener('submit',function(e){e.preventDefault()});
+  load(); show(1);
+})();
+</script>
+
+
 '''
 
 # =============== ABOUT ===============
@@ -259,7 +529,7 @@ ABOUT_BODY = f'''
 
 <section><div class="container">
 <div class="card reveal" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
-  <div class="ab-avatar" style="width:84px;height:84px;font-size:1.9rem;border-radius:20px">ام</div>
+  <img src="/assets/img/amir-320.png" alt="امیر متفکر، بنیان‌گذار هم‌افزا" style="width:84px;height:84px;border-radius:20px;object-fit:cover;flex:none" loading="lazy">
   <div style="flex:1;min-width:260px">
     <h3 data-en-html="Founder — <a class='author-link' href='https://amirmotefaker.ir' target='_blank' rel='noopener'>Amir Motefaker</a>">بنیان‌گذار — <a class="author-link" href="https://amirmotefaker.ir" target="_blank" rel="noopener">امیر متفکر</a></h3>
     <p style="color:var(--muted);font-size:.93rem" data-en="Business-development practitioner and builder of structured B2B networks. Amir leads HamAfza's first cohort, writes the weekly knowledge-base articles and hosts the expert fireside chats.">فعال حوزهٔ توسعهٔ کسب‌وکار و سازندهٔ شبکه‌های ساختارمند B2B. امیر رهبری نسل اول هم‌افزا، نگارش مقالات هفتگی پایگاه دانش و میزبانی گفتگوهای تخصصی را بر عهده دارد. ارتباط مستقیم: <a class="author-link" href="https://amirmotefaker.ir" target="_blank" rel="noopener">amirmotefaker.ir</a></p>

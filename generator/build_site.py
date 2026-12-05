@@ -153,15 +153,34 @@ for a in R.ARTICLES:
     t = a['title_fa'] + ' — پایگاه دانش هم‌افزا | BusinessLink.ir'
     jl = R.article_jsonld(a) + '\n' + R.breadcrumb_jsonld(a) + '\n' + R.faq_jsonld(a) + '\n' + ORG_JSONLD
     html = page(t, a['desc_fa'], a['slug'] + '.html', full, 'article', jl)
+    tag_meta = '\n'.join(
+        f'<meta property="article:tag" content="{en}">\n<meta property="article:tag" content="{fa}">'
+        for fa, en, _ in a['tags'])
     html = html.replace('property="og:type" content="article">',
         ('property="og:type" content="article">\n<meta property="article:published_time" content="{}">\n'
          '<meta property="article:modified_time" content="{}">\n<meta property="article:author" content="https://amirmotefaker.ir">\n'
-         '<meta property="article:section" content="شبکه‌سازی و توسعهٔ B2B">\n<meta property="article:tag" content="{}">'
-         ).format(a['pub'].isoformat(), a['pub'].isoformat(), ', '.join(x[1] for x in a['tags'])))
+         '<meta property="article:section" content="شبکه‌سازی و توسعهٔ B2B">\n{tag_meta}'
+         ).format(a['pub'].isoformat(), a['pub'].isoformat(), tag_meta=tag_meta))
     html = fa_sanitize(html)
     open(os.path.join(D, a['slug'] + '.html'), 'w', encoding='utf-8').write(html)
     ART_FILES.append(a['slug'] + '.html')
     print(f'  {a["slug"]}.html: {len(html)//1024} KB · TOC {len(toc)} sections')
+
+# ---------- 301 redirects: old slugs → SEO slugs (CF Pages _redirects + fallback stubs) ----------
+oldmap = {a['old']: a['slug'] for a in R.ARTICLES if a.get('old') and a['pub'] <= NOW}
+red_lines = []
+for old, new in oldmap.items():
+    red_lines.append(f'/{old}\t/{new}.html\t301')
+    red_lines.append(f'/{old}.html\t/{new}.html\t301')
+    stub = ('<!doctype html>\n<html lang="fa" dir="rtl">\n<head>\n<meta charset="utf-8">\n'
+            f'<meta http-equiv="refresh" content="0; url=/{new}.html">\n'
+            f'<link rel="canonical" href="{SITE}/{new}.html">\n<meta name="robots" content="noindex">\n'
+            f'<title>انتقال به {new} | هم‌افزا</title>\n</head>\n<body>\n'
+            f'<p style="font-family:sans-serif">این مقاله به آدرس جدید منتقل شده است: <a href="/{new}.html">{new}.html</a></p>\n'
+            '<script>location.replace("/' + new + '.html")</script>\n</body>\n</html>')
+    open(os.path.join(D, old + '.html'), 'w', encoding='utf-8').write(stub)
+open(f'{D}/_redirects', 'w', encoding='utf-8').write('\n'.join(red_lines) + '\n')
+print(f'  redirects: {len(oldmap)} old slugs → new (301)')
 
 # ---------- 404 ----------
 err = fa_sanitize(page('۴۰۴ — صفحه یافت نشد | هم‌افزا', 'صفحهٔ موردنظر یافت نشد.', '404.html', P2.ERR404_BODY, 'website', ''))

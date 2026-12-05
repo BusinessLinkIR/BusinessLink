@@ -36,7 +36,7 @@ def g2j(gy, gm, gd):
 
 def fa_date(dt, show_time=True):
     jy, jm, jd = g2j(dt.year, dt.month, dt.day)
-    s = f'{FA_WD[dt.weekday()]}، {jd} {FA_MONTHS[jm-1]} {jy}'
+    s = f'{FA_WD[dt.weekday()]}، {_fa_num(jd)} {FA_MONTHS[jm-1]} {_fa_num(jy)}'
     if show_time: s += f' — ساعت {_fa_num(dt.strftime("%H:%M"))}'
     return s
 
@@ -49,11 +49,31 @@ def lat_num(s):
     """Persian digits → Latin digits (for English-mode attributes)."""
     return str(s).translate(str.maketrans('۰۱۲۳۴۵۶۷۸۹٫٪', '0123456789.%'))
 
+# --- standard professional tag taxonomy (controlled vocabulary, used by all articles) ---
+# slug -> (fa, en, slug). Every article tag must come from this set.
+TAG_TAX = {s: (fa, en, s) for s, (fa, en) in {
+    'structured-networking': ('شبکه‌سازی ساختارمند', 'Structured Networking'),
+    'referral-economics': ('اقتصاد ارجاع', 'Referral Economics'),
+    'b2b-sales': ('فروش B2B', 'B2B Sales'),
+    'referral-marketing': ('بازاریابی ارجاعی', 'Referral Marketing'),
+    'customer-lifetime-value': ('ارزش طول عمر مشتری', 'Customer Lifetime Value'),
+    'business-trust': ('اعتماد تجاری', 'Business Trust'),
+    'gains-profiling': ('پروفایل GAINS', 'GAINS Profiling'),
+    'one-on-one': ('گفتگوی تک‌به‌تک', 'One-to-One Meetings'),
+    'personal-branding': ('برند شخصی', 'Personal Branding'),
+    'word-of-mouth': ('دهان‌به‌دهان', 'Word of Mouth'),
+    'follow-up': ('پیگیری حرفه‌ای', 'Professional Follow-up'),
+    'warren-buffett': ('وارن بافیت', 'Warren Buffett'),
+    'investing': ('سرمایه‌گذاری', 'Investing'),
+    'leadership': ('رهبری', 'Leadership'),
+    'thought-leadership': ('مرجعیت صنعتی', 'Thought Leadership'),
+}.items()}
+
 def meta_chips(dt, read_min, special=None):
     chips = []
     if special: chips.append(f'<span class="art-chip" data-en="{special[1]}">{special[0]}</span>')
     chips.append(f'<span class="art-chip art-chip-soft" data-en="🗓 {en_date(dt)}">🗓 {fa_date(dt)}</span>')
-    chips.append(f'<span class="art-chip art-chip-soft" data-en="📖 {read_min} min read">📖 {read_min} دقیقه مطالعه</span>')
+    chips.append(f'<span class="art-chip art-chip-soft" data-en="📖 {read_min} min read">📖 {_fa_num(read_min)} دقیقه مطالعه</span>')
     return f'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">{"".join(chips)}</div>'
 
 def art_hero(img, title_fa, title_en, sub_fa, sub_en, chips_html, alt_fa):
@@ -95,7 +115,7 @@ def rating_widget(slug, editorial):
 
 def author_box():
     return '''<div class="art-author reveal">
-<img src="/logo/logo-tile.svg" alt="لوگوی هم‌افزا" width="64" height="64" loading="lazy">
+<img src="/assets/img/amir-320.png" alt="امیر متفکر، بنیان‌گذار هم‌افزا" width="64" height="64" loading="lazy" style="border-radius:50%;object-fit:cover;aspect-ratio:1">
 <div>
 <h3><span data-en="Written by">نویسنده:</span> <a class="author-link" href="https://amirmotefaker.ir" target="_blank" rel="noopener">امیر متفکر</a></h3>
 <p data-en="Founder of HamAfza (BusinessLink.ir) — building Iran's professional networking organization, one trusted introduction at a time. All articles of the Knowledge Base are written by him.">بنیان‌گذار هم‌افزا (BusinessLink.ir) — سازندهٔ سازمان شبکه‌سازی حرفه‌ای ایران، قدم‌به‌قدم با یک معرفی مورد اعتماد. تمام مقالات پایگاه دانش به قلم اوست.</p>

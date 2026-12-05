@@ -219,12 +219,36 @@ WHY_BODY = '''
   <div class="hs-shade" style="background:linear-gradient(to top,rgba(4,10,18,.97) 0%,rgba(4,10,18,.6) 48%,rgba(7,11,20,.2) 100%)"></div>
   <div class="container">
     <span class="kicker reveal" data-en="WHY HAMAFZA">چرا هم‌افزا؟</span>
-    <h1 class="reveal" data-en-html="Because <span class='grad-txt'>1 + 1 &gt; 2</span> — when the connection is engineered">چون <span class="grad-txt">۱ + ۱ &gt; ۲</span> — وقتی ارتباط مهندسی شده باشد</h1>
+    <h1 class="reveal" data-en-html="Because <span class='grad-txt'>1 + 1 &gt; 2</span> — when the connection is engineered">چون <span class="grad-txt" dir="ltr">۱ + ۱ &gt; ۲</span> — وقتی ارتباط مهندسی شده باشد</h1>
     <p class="hero-sub reveal" style="max-width:760px" data-en="Synergy is not a slogan. It is what happens when the right people sit in the same room — with structure, trust and follow-up. Scroll, test and compare.">هم‌افزایی شعار نیست. نتیجهٔ نشستن آدم‌های درست در یک اتاق است — با ساختار، اعتماد و پیگیری. اسکرول کنید، تست کنید، مقایسه کنید.</p>
     <div class="hero-cta reveal"><a class="btn btn-primary" href="#quiz" data-en="🧪 Test your current network">🧪 شبکهٔ فعلی‌تان را تست کنید</a><a class="btn btn-ghost" href="#compare" data-en="Skip to the honest comparison">برو به مقایسهٔ صادقانه</a></div>
   </div>
   <a class="art-scroll-hint" href="#proof" aria-label="ادامه"><span></span></a>
 </header>
+<section class="alt" style="padding:44px 0">
+  <div class="container center">
+    <span class="eyebrow reveal" data-en="FOUR NUMBERS THAT END THE DEBATE">چهار عددی که بحث را تمام می‌کنند</span>
+    <h2 class="sec-title reveal" data-en="Referral is not a feeling — <span class='grad-txt'>it is arithmetic</span>">ارجاع یک «حس» نیست — <span class="grad-txt">یک حساب ساده است</span></h2>
+    <div class="kill-grid">
+      <div class="kill reveal"><b>۹۲٪</b><span data-en="Trust people place in a friend's recommendation — more than any ad (Nielsen)">اعتماد مردم به توصیهٔ یک آشنا — بیشتر از هر تبلیغ (Nielsen)</span></div>
+      <div class="kill reveal"><b>۸۴٪</b><span data-en="Of B2B buying decisions start with a referral (LinkedIn)">از تصمیم‌های خرید B2B با یک ارجاع شروع می‌شود (LinkedIn)</span></div>
+      <div class="kill reveal"><b>+۱۶٪</b><span data-en="Higher lifetime value of referred customers (Harvard Business Review, 10,000+ customers)">ارزش عمر بیشتر مشتریِ معرفی‌شده (HBR، بیش از ۱۰ هزار مشتری)</span></div>
+      <div class="kill reveal"><b>۳۰۰</b><span data-en="Documented trust exchanges a 25-member chapter builds in one year — the HamAfza math">تبادل مستند اعتمادِ یک فصل ۲۵ نفره در یک سال — حساب هم‌افزا</span></div>
+    </div>
+    <svg class="kill-chart reveal" viewBox="0 0 640 250" role="img" aria-label="نمودار ارزش عمر مشتری معرفی‌شده در برابر تبلیغاتی">
+<text x="320" y="26" font-size="15" font-weight="800" text-anchor="middle" fill="currentColor" opacity=".9">ارزش عمر مشتری (پایه: مشتری تبلیغاتی = ۱۰۰)</text>
+<line x1="90" y1="185" x2="590" y2="185" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
+<rect x="150" y="135" width="150" height="50" rx="10" fill="#8B7CF8" opacity=".9"/>
+<text x="225" y="122" font-size="16" font-weight="800" text-anchor="middle" fill="#8B7CF8">۱۰۰</text>
+<text x="225" y="212" font-size="13.5" text-anchor="middle" fill="currentColor" opacity=".75">مشتریِ تبلیغاتی</text>
+<rect x="390" y="95" width="150" height="90" rx="10" fill="#2DD4A8"/>
+<text x="465" y="82" font-size="16" font-weight="800" text-anchor="middle" fill="#2DD4A8">۱۱۶ تا ۱۲۵</text>
+<text x="465" y="212" font-size="13.5" text-anchor="middle" fill="currentColor" opacity=".75">مشتریِ معرفی‌شده</text>
+<text x="320" y="242" font-size="12" text-anchor="middle" fill="currentColor" opacity=".55">مطالعهٔ هاروارد بیزینس ریویو، ۲۰۱۱ — بیش از ۱۰ هزار مشتری</text>
+</svg>
+    <p class="reveal" style="color:var(--dim);font-size:.8rem" data-en="Sources: Nielsen global trust survey · LinkedIn B2B buying report · Schmitt, Skiera &amp; Van den Bulte, Harvard Business Review 2011. All three are independent studies — not our claims.">منبع‌ها: نظرسنجی اعتماد Nielsen، گزارش خرید B2B لینکدین، مطالعهٔ ۲۰۱۱ هاروارد بیزینس ریویو (اشمیت، اسکیرا و فان دن بولته). هر سه مطالعهٔ مستقل‌اند — نه ادعای ما.</p>
+  </div>
+</section>
 <div id="proof"></div>
 
 <section>
@@ -245,7 +269,7 @@ WHY_BODY = '''
 <section class="alt">
   <div class="container center">
     <span class="eyebrow reveal" data-en="THE SYNERGY FORMULA">فرمول هم‌افزایی</span>
-    <h2 class="sec-title reveal" data-en="<span class='grad-txt'>1 + 1 &gt; 2</span>, engineered">مهندسی‌شدهٔ <span class="grad-txt">۱ + ۱ &gt; ۲</span></h2>
+    <h2 class="sec-title reveal" data-en="<span class='grad-txt'>1 + 1 &gt; 2</span>, engineered">مهندسی‌شدهٔ <span class="grad-txt" dir="ltr">۱ + ۱ &gt; ۲</span></h2>
     <div class="syn-grid reveal">
       <div class="syn-node">🏢<span data-en="Your business">کسب‌وکار شما</span></div>
       <div class="syn-op">+</div>
@@ -363,10 +387,14 @@ WHY_BODY = '''
 
 <script>
 function quizScore(){
-  var n=document.querySelectorAll('.qk:checked').length;
-  var out=document.getElementById('quizOut');
-  out.textContent=n+'/5';
-  out.style.color=n>=4?'var(--acc)':n>=3?'var(--amber)':'#E5626E';
+  var n=document.querySelectorAll('.qk:checked').length, out=document.getElementById('quizOut'), box=document.getElementById('quizBox');
+  var msg, col;
+  if(n<=1){msg='۰ از ۵ — شبکه‌تان شانس است، نه سیستم. دقیقاً همین شکاف است که هم‌افزا برای بستنش ساخته شده.'; col='#E5626E'}
+  else if(n<=2){msg='۲ از ۵ — شما بخشی از راه را رفته‌اید؛ ریتم هفتگی و پیگیری مالکیت‌دار جا مانده است.'; col='#F6B352'}
+  else if(n<=3){msg='۳ از ۵ — شبکهٔ شما نیمه‌فعال است؛ با ساختار درست، همین شبکه چند برابر می‌شود.'; col='#4FA8F8'}
+  else if(n===4){msg='۴ از ۵ — بسیار خوب! فقط یک قطعه از سیستم کم است.'; col='#85ced1'}
+  else {msg='۵ از ۵ — شبکهٔ شما سیستم است! شما کاندیدای طلایی صندلی مؤسس هم‌افزا هستید.'; col='#2DD4A8'}
+  out.innerHTML='<span style="color:'+col+'">'+n+' / ۵ — '+msg+'</span>';
 }
 </script>
 '''

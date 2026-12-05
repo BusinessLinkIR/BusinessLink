@@ -119,17 +119,61 @@ ACADEMY_BODY = f'''
 </section>
 '''
 
-GUIDE_BODY = f'''
-<header class="page-head"><div class="container">
+GUIDE_BODY = '''
+<style>
+/* ---- v2.9 guide ---- */
+.gains-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:26px 0 6px}
+@media(max-width:960px){.gains-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.gains-grid{grid-template-columns:1fr 1fr}}
+.gains{background:var(--surface);border:1.6px solid var(--line);border-radius:14px;padding:16px 13px;text-align:center;position:relative;overflow:hidden;transition:.25s}
+.gains:hover{transform:translateY(-4px);border-color:#2DD4A8;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.gains .gi{font-size:1.5rem}
+.gains b{display:block;margin:8px 0 3px;font-size:.92rem}
+.gains small{color:var(--muted);font-size:.72rem;line-height:1.7;display:block}
+.lights{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 6px}
+@media(max-width:760px){.lights{grid-template-columns:1fr}}
+.light-card{border-radius:16px;padding:18px;border:1.6px solid var(--line);background:var(--surface);position:relative;overflow:hidden}
+.light-card .dot{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;margin-bottom:10px}
+.light-card h4{font-size:.95rem;font-weight:800;margin-bottom:6px}
+.light-card p{color:var(--muted);font-size:.82rem;line-height:1.8}
+.lc-r .dot{background:#E5626E}.lc-y .dot{background:#F6B352}.lc-g .dot{background:#2DD4A8}
+.lc-r{border-inline-start:4px solid #E5626E}.lc-y{border-inline-start:4px solid #F6B352}.lc-g{border-inline-start:4px solid #2DD4A8}
+.tl{position:relative;margin:26px 0;padding-inline-start:34px}
+.tl::before{content:"";position:absolute;inset-inline-start:12px;top:8px;bottom:8px;width:3px;background:linear-gradient(180deg,#2DD4A8,#4FA8F8,#8B7CF8,#F6B352);border-radius:3px}
+.tl-item{position:relative;padding:10px 0 22px}
+.tl-item::before{content:"";position:absolute;inset-inline-start:-29px;top:16px;width:15px;height:15px;border-radius:50%;background:var(--surface2);border:3.5px solid #2DD4A8;box-shadow:0 0 0 4px color-mix(in srgb,#2DD4A8 12%,transparent)}
+.tl-item b{font-size:.95rem}
+.tl-item p{color:var(--muted);font-size:.86rem;line-height:1.9;margin-top:5px}
+.tl-day{display:inline-block;background:color-mix(in srgb,#2DD4A8 16%,var(--surface2));color:var(--txt);border-radius:999px;padding:3px 12px;font-size:.74rem;font-weight:800;margin-bottom:7px}
+.mist{display:grid;gap:10px;margin:24px 0;counter-reset:mist}
+.mist-item{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 18px;align-items:flex-start}
+.mist-item::before{counter-increment:mist;content:counter(mist,decimal);font-weight:900;font-size:1.25rem;color:#E5626E;opacity:.85;flex:none;width:34px;height:34px;background:color-mix(in srgb,#E5626E 13%,var(--surface2));border-radius:10px;display:flex;align-items:center;justify-content:center}
+.mist-item div b{font-size:.92rem}
+.mist-item div p{color:var(--muted);font-size:.82rem;line-height:1.8;margin-top:4px}
+.agenda{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:24px 0}
+@media(max-width:900px){.agenda{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:540px){.agenda{grid-template-columns:repeat(2,1fr)}}
+.ag-step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center;position:relative}
+.ag-step b{display:block;font-size:1.05rem;color:#2DD4A8}
+.ag-step span{font-size:.74rem;color:var(--muted);line-height:1.6;display:block;margin-top:4px}
+</style>
+
+<header class="page-head hero-full" style="background-image:url('/assets/img/guide-hero.jpg')"><div class="container">
 <span class="kicker reveal" data-en="THE COMPLETE GUIDE — 2026">راهنمای کامل — ۱۴۰۵</span>
 <h1 class="reveal" data-en-html="B2B Networking in Iran: <span class='grad-txt'>the complete practical guide</span>">شبکه‌سازی B2B در ایران: <span class="grad-txt">راهنمای کامل و عملی</span></h1>
-<p class="hero-sub reveal" data-en="Everything a founder, sales manager or freelancer needs: why referrals beat cold outreach, how the tools compare, the GAINS method, the 4-touch follow-up cycle — and a checklist you can run this week.">هر آنچه یک بنیان‌گذار، مدیر فروش یا فریلنسر لازم دارد: چرا ارجاع از سرد تماس قوی‌تر است، مقایسهٔ ابزارها، روش GAINS، چرخهٔ پیگیری ۴ تماس — و یک چک‌لیست برای همین هفته.</p>
+<p class="hero-sub reveal" data-en="Everything a founder, sales manager or freelancer needs: why referrals beat cold outreach, the GAINS method, the 60-minute 1-2-1, need lights, the 4-touch follow-up cycle, seven deadly mistakes — and a checklist you can run this week.">هر آنچه یک بنیان‌گذار، مدیر فروش یا فریلنسر لازم دارد: چرا ارجاع از سرد تماس قوی‌تر است، روش GAINS، گفتگوی ۶۰ دقیقه‌ای، چراغ‌های فرصت، چرخهٔ پیگیری ۴ تماس، هفت اشتباه مرگبار — و چک‌لیستی برای همین هفته.</p>
+<div class="hero-cta reveal"><a class="btn btn-primary" href="#g-guide" data-en="Start from the beginning →">از ابتدا شروع کنید ←</a><a class="btn btn-ghost" href="#g-checklist" data-en="I know the theory — checklist please">نظریه را بلدم — چک‌لیست بده</a></div>
 </div></header>
 
-<section><div class="container" style="max-width:880px">
+<section id="g-guide"><div class="container" style="max-width:900px">
 <span class="eyebrow reveal" data-en="01 · WHY REFERRALS WIN">۰۱ · چرا ارجاع برنده است</span>
 <h2 class="sec-title reveal" data-en="Warm introductions close <span class='grad-txt'>many times more deals</span>">معرفی گرم، <span class="grad-txt">چندین برابر</span> قرارداد می‌بندد</h2>
-<p class="reveal" style="color:var(--muted);text-align:justify" data-en="Across networking ecosystems worldwide, a large share of B2B business flows through referrals — BNI members alone reported 17.8M referrals and $26.7B of member-generated business in recent years. In Iran the pattern is even stronger: buyers trust a shared acquaintance far more than an ad or a cold DM. The problem was never the value of referrals — it was that nobody systematized them for the Iranian market.">در اکوسیستم‌های شبکه‌سازی جهان، سهم بزرگی از کسب‌وکار B2B از مسیر ارجاع جریان می‌یابد — اعضای BNI به‌تنهایی در سال‌های اخیر ۱۷٫۸ میلیون ارجاع و ۲۶٫۷ میلیارد دلار کسب‌وکار اعضا را گزارش کرده‌اند. در ایران این الگو قوی‌تر است: خریدار به یک آشناي مشترک خیلی بیشتر از تبلیغ یا دایرکت سرد اعتماد می‌کند. مشکل هرگز ارزش ارجاع نبود — مشکل این بود که کسی آن را برای بازار ایران نظام‌مند نکرده بود.</p>
+<p class="reveal" style="color:var(--muted);text-align:justify" data-en="Across networking ecosystems worldwide, a large share of B2B business flows through referrals — BNI members alone reported 17.8M referrals and $26.7B of member-generated business in recent years. In Iran the pattern is even stronger: buyers trust a shared acquaintance far more than an ad or a cold DM. The problem was never the value of referrals — it was that nobody systematized them for the Iranian market.">در اکوسیستم‌های شبکه‌سازی جهان، سهم بزرگی از کسب‌وکار B2B از مسیر ارجاع جریان می‌یابد — اعضای BNI به‌تنهایی در سال‌های اخیر ۱۷٫۸ میلیون ارجاع و ۲۶٫۷ میلیارد دلار کسب‌وکار اعضا را گزارش کرده‌اند. در ایران این الگو قوی‌تر است: خریدار به یک آشنای مشترک خیلی بیشتر از تبلیغ یا دایرکت سرد اعتماد می‌کند. مشکل هرگز ارزش ارجاع نبود — مشکل این بود که کسی آن را برای بازار ایران نظام‌مند نکرده بود.</p>
+<div class="stats reveal" style="margin-top:22px">
+<div class="stat"><b>۹۲٪</b><span data-en="Trust a friend's recommendation over any ad">اعتماد به توصیهٔ آشنا، بیش از هر تبلیغ</span></div>
+<div class="stat"><b>۸۴٪</b><span data-en="B2B purchases start with a referral">خریدهای B2B با ارجاع شروع می‌شود</span></div>
+<div class="stat"><b>+۱۶٪</b><span data-en="Lifetime value of a referred customer">ارزش عمر مشتریِ معرفی‌شده</span></div>
+</div>
 
 <span class="eyebrow reveal" data-en="02 · TOOL COMPARISON" style="display:block;margin-top:44px">۰۲ · مقایسهٔ ابزارها</span>
 <h2 class="sec-title reveal" data-en="Telegram, LinkedIn, events — <span class='grad-txt'>or a real organization?</span>">تلگرام، لینکدین، رویداد — <span class="grad-txt">یا یک سازمان واقعی؟</span></h2>
@@ -142,27 +186,69 @@ GUIDE_BODY = f'''
 <tr><td><b>هم‌افزا</b></td><td class="yes">✓✓</td><td class="yes">✓✓✓</td><td class="yes">✓✓✓</td><td data-en="Weekly referral engine">موتور هفتگی ارجاع</td></tr>
 </table>
 </div>
+<p class="reveal" style="color:var(--muted);font-size:.88rem;margin-top:14px" data-en="Rule of thumb: use all of them — but never rely on a channel you do not own a rhythm inside. Telegram and LinkedIn are meeting places; a chapter is a system.">قاعده: از همه استفاده کنید — اما هیچ‌وقت روی کانالی که «ریتم» داخلش ندارید حساب باز نکنید. تلگرام و لینکدین «محل ملاقات‌اند»؛ فصل، «سیستم» است.</p>
 
 <span class="eyebrow reveal" data-en="03 · THE GAINS METHOD" style="display:block;margin-top:44px">۰۳ · روش GAINS</span>
 <h2 class="sec-title reveal" data-en="A profile that lets <span class='grad-txt'>others sell for you</span>">پروفایلی که به <span class="grad-txt">دیگران اجازهٔ فروش از طرف شما</span> می‌دهد</h2>
-<p class="reveal" style="color:var(--muted);text-align:justify" data-en="GAINS = Goals, Accomplishments, Interests, Network, Skills. A member with a complete one-page GAINS can be represented accurately by every other member — that is the difference between a business card and a referral engine. Write your goals as numbers, list recent wins, be specific about who you want to meet.">GAINS = اهداف، دستاوردها، علایق، شبکه، مهارت‌ها. عضوی با پروفایل GAINS کاملِ یک‌صفحه‌ای را می‌توان دقیقاً توسط هر عضو دیگری معرفی کرد — این همان تفاوتِ کارت ویزیت با موتور ارجاع است. اهداف را عددی بنویسید، بردهای اخیر را فهرست کنید و دقیق بگویید می‌خواهید چه کسی را ببینید.</p>
+<p class="reveal" style="color:var(--muted);text-align:justify" data-en="GAINS = Goals, Accomplishments, Interests, Networks, Skills. A member with a complete one-page GAINS can be represented accurately by every other member — that is the difference between a business card and a referral engine. Fill the five fields below for yourself; this is the same profile the HamAfza matching engine runs on.">GAINS = اهداف، دستاوردها، علایق، شبکه‌ها، مهارت‌ها. عضوی با پروفایل GAINS کاملِ یک‌صفحه‌ای را می‌توان دقیقاً توسط هر عضو دیگری معرفی کرد — این همان تفاوتِ کارت ویزیت با موتور ارجاع است. پنج فیلد زیر را برای خودتان پر کنید؛ همین پروفایل، ورودی موتور تطبیق هم‌افزا هم هست.</p>
+<div class="gains-grid reveal">
+<div class="gains"><span class="gi">🎯</span><b data-en="Goals">اهداف</b><small data-en="Numeric: “2 distributors in Isfahan by Mehr”">عددی: «۲ توزیع‌کننده در اصفهان تا مهر»</small></div>
+<div class="gains"><span class="gi">🏆</span><b data-en="Accomplishments">دستاوردها</b><small data-en="Recent wins others can quote">بردهای اخیری که دیگران می‌توانند نقل کنند</small></div>
+<div class="gains"><span class="gi">💡</span><b data-en="Interests">علایق</b><small data-en="Human glue: what you enjoy talking about">چسب انسانی: از گفتن دربارهٔ چه چیزی لذت می‌برید</small></div>
+<div class="gains"><span class="gi">🕸️</span><b data-en="Networks">شبکه‌ها</b><small data-en="Associations, chambers, alumni, groups">انجمن‌ها، اتاق بازرگانی، دانشگاه، گروه‌ها</small></div>
+<div class="gains"><span class="gi">🧰</span><b data-en="Skills">مهارت‌ها</b><small data-en="What you can teach or give the chapter">چه چیزی می‌توانید به فصل آموزش یا هدیه بدهید</small></div>
+</div>
 
-<span class="eyebrow reveal" data-en="04 · THE 4-TOUCH FOLLOW-UP" style="display:block;margin-top:44px">۰۴ · پیگیری ۴ تماس</span>
+<span class="eyebrow reveal" data-en="04 · THE 60-MINUTE 1-2-1" style="display:block;margin-top:44px">۰۴ · گفتگوی تک‌به‌تک ۶۰ دقیقه‌ای</span>
+<h2 class="sec-title reveal" data-en="The exact split that turns a coffee <span class='grad-txt'>into a pipeline</span>">همین تقسیم دقیق است که یک قهوه را <span class="grad-txt">به خط تولید تبدیل می‌کند</span></h2>
+<div class="agenda reveal">
+<div class="ag-step"><b>۵′</b><span data-en="Warm-up — human first">گرم‌کردن — اول آدم</span></div>
+<div class="ag-step"><b>۱۰′</b><span data-en="Your goals + needs, numeric">اهداف و نیازهای شما، عددی</span></div>
+<div class="ag-step"><b>۱۰′</b><span data-en="Their goals + needs, numeric">اهداف و نیازهای او، عددی</span></div>
+<div class="ag-step"><b>۱۰′</b><span data-en="GAINS exchange — fill both profiles">تبادل GAINS — پرکردن هر دو پروفایل</span></div>
+<div class="ag-step"><b>۱۰′</b><span data-en="Give-get map: “who can I introduce you to?”">نقشهٔ بده‌بگیر: «چه کسی را به تو معرفی کنم؟»</span></div>
+<div class="ag-step"><b>۵′</b><span data-en="Close: one commitment + calendar">جمع‌بندی: یک تعهد + تقویم</span></div>
+</div>
+<p class="reveal" style="color:var(--muted);font-size:.88rem" data-en="The golden rule: whoever holds the meeting asks the first numeric question. The point is not coffee — it is leaving with one documented, dated commitment for both sides.">قاعدهٔ طلایی: هر که «میزبان» جلسه است، اولین سؤال عددی را او می‌پرسد. ماجرا قهوه نیست — خروجی، یک تعهد مستند و تاریخ‌دار برای هر دو طرف است.</p>
+
+<span class="eyebrow reveal" data-en="05 · OPPORTUNITY LIGHTS" style="display:block;margin-top:44px">۰۵ · چراغ‌های فرصت</span>
+<h2 class="sec-title reveal" data-en="Declare your market temperature <span class='grad-txt'>every week</span>">دمای بازار خود را <span class="grad-txt">هر هفته اعلام کنید</span></h2>
+<p class="reveal" style="color:var(--muted);text-align:justify" data-en="Before every weekly meeting, each member announces one color. That single habit is what kills referral misfires: nobody sends a hot lead to a member who is underwater this month, and nobody forgets a member who just opened a new market.">قبل از هر جلسهٔ هفتگی، هر عضو یک رنگ اعلام می‌کند. همین یک عادت است که «ارجاع سوخته» را از بین می‌برد: کسی سرنخ داغ را به عضوی که این ماه زیر آب است نمی‌فرستد و کسی عضوی را که تازه بازاری باز کرده فراموش نمی‌کند.</p>
+<div class="lights reveal">
+<div class="light-card lc-r"><span class="dot">●</span><h4 data-en="Red — not now">قرمز — فعلاً نه</h4><p data-en="Capacity is full or the market is closed. Explicitly say what you are busy with — this protects your reputation and the chapter's time.">ظرفیت پر است یا بازار بسته. بگویید مشغول چه هستید — این اعتبار شما و وقت فصل را حفظ می‌کند.</p></div>
+<div class="light-card lc-y"><span class="dot">●</span><h4 data-en="Yellow — with care">زرد — با احتیاط</h4><p data-en="Open only to specific, prepared opportunities. Name the exact type of contact you accept.">فقط به فرصت‌های مشخص و آماده‌شده باز است. نوع دقیق تماسی را که می‌پذیرید اعلام کنید.</p></div>
+<div class="light-card lc-g"><span class="dot">●</span><h4 data-en="Green — open to contact">سبز — آمادهٔ تماس</h4><p data-en="Hunting mode: announce exactly what you want this week — numbers make referrals precise.">حالت شکار: دقیق بگویید این هفته چه می‌خواهید — عدد، ارجاع را دقیق می‌کند.</p></div>
+</div>
+
+<span class="eyebrow reveal" data-en="06 · THE 4-TOUCH FOLLOW-UP" style="display:block;margin-top:44px">۰۶ · پیگیری ۴ تماس</span>
 <h2 class="sec-title reveal" data-en="The cycle that turns introductions <span class='grad-txt'>into contracts</span>">چرخه‌ای که معرفی‌ها را <span class="grad-txt">به قرارداد تبدیل می‌کند</span></h2>
-<ul class="reveal" style="color:var(--muted);padding-inline-start:20px;display:grid;gap:8px;margin-top:18px">
-<li data-en="Day 1 — mutual introduction with consent and a clear meeting goal.">روز ۱ — معرفی متقابل با رضایت دو طرف و هدف مشخص جلسه.</li>
-<li data-en="Day 7 — first meeting; record the other side's real needs.">روز ۷ — جلسهٔ اول؛ ثبت نیازهای واقعی طرف مقابل.</li>
-<li data-en="Day 14 — concrete proposal or referral to the right third party.">روز ۱۴ — پیشنهاد مشخص یا ارجاع به طرف سوم مناسب.</li>
-<li data-en="Day 30 — close the loop: contract, partnership, or a recorded lesson.">روز ۳۰ — بستن حلقه: قرارداد، شراکت یا یک درس ثبت‌شده.</li>
-</ul>
+<div class="tl reveal">
+<div class="tl-item"><span class="tl-day" data-en="Day 1">روز ۱</span><b data-en="Mutual introduction — with consent and a clear meeting goal">معرفی متقابل — با رضایت دو طرف و هدف مشخص جلسه</b><p data-en="The referrer writes a three-line bridge message: who you are, why this contact, one concrete reason to reply. Consent first — a referral without consent is debt, not capital.">معرف یک پیام سه‌خطی پل می‌نویسد: شما که هستید، چرا این تماس، یک دلیل مشخص برای پاسخ دادن. اول رضایت — ارجاعِ بدون رضایت، بدهی است نه سرمایه.</p></div>
+<div class="tl-item"><span class="tl-day" data-en="Day 7">روز ۷</span><b data-en="First meeting — record the other side's real needs">جلسهٔ اول — ثبت نیازهای واقعی طرف مقابل</b><p data-en="Run the 60-minute 1-2-1 from section 04. Listen more than you talk; write the needs down as numbers while they are still warm.">همان گفتگوی ۶۰ دقیقه‌ای بخش ۰۴ را اجرا کنید. بیشتر بشنوید تا حرف بزنید؛ نیازها را همان لحظه عددی بنویسید.</p></div>
+<div class="tl-item"><span class="tl-day" data-en="Day 14">روز ۱۴</span><b data-en="Concrete proposal — or a warm referral to the right third party">پیشنهاد مشخص — یا ارجاع گرم به طرف سوم مناسب</b><p data-en="Either a scoped offer or an honest “I am not the right one — but this member of my network is”. Both outcomes create trust; silence does not.">یا یک پیشنهاد با محدودهٔ مشخص، یا یک «من دقیق‌ترین نیستم — اما این عضو شبکه‌ام هست». هر دو اعتماد می‌سازند؛ سکوت نه.</p></div>
+<div class="tl-item"><span class="tl-day" data-en="Day 30">روز ۳۰</span><b data-en="Close the loop — contract, partnership, or a recorded lesson">بستن حلقه — قرارداد، شراکت یا یک درس ثبت‌شده</b><p data-en="Report the outcome back to the referrer. This single message is what makes people refer you again: closed loops compound.">نتیجه را به معرّف گزارش کنید. همین یک پیام است که باعث می‌شود دوباره شما را معرفی کنند: حلقه‌های بسته، مرکب می‌شوند.</p></div>
+</div>
 
-<span class="eyebrow reveal" data-en="05 · THIS WEEK'S CHECKLIST" style="display:block;margin-top:44px">۰۵ · چک‌لیست همین هفته</span>
+<span class="eyebrow reveal" data-en="07 · SEVEN DEADLY MISTAKES" style="display:block;margin-top:44px">۰۷ · هفت اشتباه مرگبار</span>
+<h2 class="sec-title reveal" data-en="What quietly kills <span class='grad-txt'>most networking careers</span>">چه چیزی بی‌سر‌و‌صدا <span class="grad-txt">اکثر شبکه‌سازی‌ها را می‌کشد</span></h2>
+<div class="mist reveal">
+<div class="mist-item"><div><b data-en="Selling in the first meeting">فروش در همان جلسهٔ اول</b><p data-en="A 1-2-1 is for understanding, not pitching. The deal comes in week 4, not minute 4.">تک‌به‌تک برای فهمیدن است، نه ارائه. معامله هفتهٔ چهارم اتفاق می‌افتد، نه دقیقهٔ چهارم.</p></div></div>
+<div class="mist-item"><div><b data-en="Keeping your need in your head">نگه‌داشتن نیاز در ذهن</b><p data-en="If nobody can repeat your need as a number, nobody can sell for you.">اگر هیچ‌کس نتواند نیاز شما را به‌صورت عدد تکرار کند، هیچ‌کس نمی‌تواند از طرف شما بفروشد.</p></div></div>
+<div class="mist-item"><div><b data-en="Collecting cards instead of conversations">جمع‌آوری کارت به‌جای گفتگو</b><p data-en="500 contacts without rhythm is noise. 20 people you meet weekly is an engine.">۵۰۰ مخاطب بدون ریتم، نویز است. ۲۰ آدمی که هر هفته می‌بینید، موتور است.</p></div></div>
+<div class="mist-item"><div><b data-en="Referring without consent">ارجاع بدون رضایت</b><p data-en="Sharing someone's number without asking is how trust dies in one message.">دادن شمارهٔ کسی بدون اجازه، همان یک پیام است که اعتماد را می‌کشد.</p></div></div>
+<div class="mist-item"><div><b data-en="Letting follow-up die">مرگ پیگیری</b><p data-en="80% of introductions die between day 1 and day 7 — exactly because nobody owns the touch.">۸۰٪ معرفی‌ها بین روز ۱ و ۷ می‌میرند — دقیقاً چون هیچ‌کس مالک تماس نیست.</p></div></div>
+<div class="mist-item"><div><b data-en="Only taking, never giving">فقط گرفتن، هرگز دادن</b><p data-en="Givers gain is not a slogan: the members with the most referrals given are the ones with the most received.">دهندگان برندگان‌اند، شعار نیست: اعضایی که بیشترین ارجاع را داده‌اند، بیشترین را می‌گیرند.</p></div></div>
+<div class="mist-item"><div><b data-en="Going where your competitor sits">رفتن جایی که رقیب شما نشسته</b><p data-en="In mixed groups you guard your words. In an industry-exclusive seat you can finally be fully honest.">در گروه‌های مخلوط حرف‌تان را نگه می‌دارید. در صندلی انحصاری صنعت، بالاخره می‌توانید کاملاً صادق باشید.</p></div></div>
+</div>
+
+<span class="eyebrow reveal" id="g-checklist" data-en="08 · THIS WEEK'S CHECKLIST" style="display:block;margin-top:44px">۰۸ · چک‌لیست همین هفته</span>
 <div class="card reveal" style="text-align:start;margin-top:18px">
 <ul style="list-style:none;display:grid;gap:10px;color:var(--muted);font-size:.93rem">
 <li>☑ <span data-en="Write your business need as a number (range, capacity, deadline).">نیاز کسب‌وکار خود را عددی بنویسید (بازه، ظرفیت، مهلت).</span></li>
 <li>☑ <span data-en="Summarize your GAINS on one page.">GAINS خود را در یک صفحه خلاصه کنید.</span></li>
 <li>☑ <span data-en="Find 3 people in your network who could sell on your behalf.">۳ نفر از شبکه‌تان را پیدا کنید که از طرف شما بفروشند.</span></li>
 <li>☑ <span data-en="Put 4 follow-up touches in the calendar for every upcoming introduction.">برای هر معرفیِ پیشِ‌رو، ۴ تماس پیگیری در تقویم بگذارید.</span></li>
+<li>☑ <span data-en="Declare your market temperature (red / yellow / green) to your network.">دمای بازار خود (قرمز / زرد / سبز) را به شبکه اعلام کنید.</span></li>
 </ul>
 <a class="btn btn-primary" href="join.html" style="margin-top:18px" data-en="Or let HamAfza run this for you →">یا بگذارید هم‌افزا این را برای شما اجرا کند ←</a>
 </div>
@@ -171,7 +257,13 @@ GUIDE_BODY = f'''
 <div class="faq reveal" style="text-align:start;margin-top:16px">
 <details><summary data-en="What is B2B networking in simple words?">شبکه‌سازی B2B به زبان ساده چیست؟</summary><p data-en="Building a structured system of trusted business relationships that regularly bring you clients, partners and resources — instead of waiting for luck.">ساختن یک سیستم ساختارمند از روابط کسب‌وکاریِ قابل‌اعتماد که مرتب مشتری، شریک و منبع برایتان می‌آورد — به‌جای منتظر ماندن برای شانس.</p></details>
 <details><summary data-en="Does structured networking work in Iran?">آیا شبکه‌سازی ساختارمند در ایران جواب می‌دهد؟</summary><p data-en="The referral model is proven in 78 countries by BNI over 40 years. Iran has the culture (dowr-ha, anjoman-ha) but never had the structure — that is exactly what HamAfza builds.">مدل ارجاع در ۷۸ کشور و طی ۴۰ سال توسط BNI اثبات شده است. ایران فرهنگش را دارد (دورها، انجمن‌ها) اما ساختارش را نداشت — هم‌افزا دقیقاً همین را می‌سازد.</p></details>
-<details><summary data-en="How is HamAfza different from Telegram groups?">هم‌افزا چه فرقی با گروه‌های تلگرامی دارد؟</summary><p data-en="Verification, exclusive industry seats, weekly structured meetings, need lights, 1-2-1s and an owned follow-up cycle — everything groups don't have.">اعتبارسنجی، صندلی انحصاری صنعت، جلسات هفتگی ساختارمند، نور نیاز، گفتگوهای ۱-۲-۱ و چرخهٔ پیگیری مالکیت‌دار — همهٔ چیزهایی که گروه‌ها ندارند.</p></details>
+<details><summary data-en="How long until the first real result?">اولین نتیجهٔ واقعی کی می‌آید؟</summary><p data-en="Give it 90 days: the first month builds profiles and trust, the second brings first introductions, the third brings the first documented deal or partnership. Anyone promising faster is selling noise.">۹۰ روز بدهید: ماه اول ساختن پروفایل و اعتماد است، ماه دوم اولین معرفی‌ها، ماه سوم اولین قرارداد یا شراکت مستند. هر کس سریع‌تر وعده داد، نویز می‌فروشد.</p></details>
+<details><summary data-en="How is HamAfza different from Telegram groups?">هم‌افزا چه فرقی با گروه‌های تلگرامی دارد؟</summary><p data-en="Verification, exclusive industry seats, weekly structured meetings, need lights, 1-2-1s and an owned follow-up cycle — everything groups don't have.">اعتبارسنجی، صندلی انحصاری صنعت، جلسات هفتگی ساختارمند، نور نیاز، گفتگوهای تک‌به‌تک و چرخهٔ پیگیری مالکیت‌دار — همهٔ چیزهایی که گروه‌ها ندارند.</p></details>
+</div>
+
+<div class="hero-cta reveal" style="margin-top:40px">
+<a class="btn btn-primary" href="join.html" data-en="Apply for membership →">درخواست عضویت ←</a>
+<a class="btn btn-ghost" href="why.html" data-en="🧪 Test your network first">🧪 اول شبکه‌ام را تست کن</a>
 </div>
 </div></section>
 '''
