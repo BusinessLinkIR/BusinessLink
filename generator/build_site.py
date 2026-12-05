@@ -5,12 +5,14 @@ import os, sys, json, re, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 D = os.environ.get('SITE_OUT', '/home/z/my-project/download')
 from site_lib import CSS, JS, ORG_JSONLD, page, SITE
+from fa_text import fa_sanitize, latin_audit
 import site_pages as P1
 import site_pages2 as P2
 import site_pages3 as P3
 import site_pages4 as P4
 import site_pages5 as P5
 import site_pages6 as P6
+import site_pages8 as P8
 from datetime import datetime
 import articles_reg as R
 import article_lib as AL
@@ -106,6 +108,10 @@ PAGES = [
      'شبکه‌سازی B2B در ایران — راهنمای کامل و عملی ۱۴۰۵ — BusinessLink.ir',
      'راهنمای کامل شبکه‌سازی B2B ایران: چرا ارجاع از سرد تماس قوی‌تر است، مقایسهٔ تلگرام/لینکدین/رویداد، روش پروفایل GAINS، چرخهٔ پیگیری ۴ تماس و چک‌لیست عملی همین هفته.',
      P4.GUIDE_BODY, 'article', breadcrumb('guide.html', 'راهنمای شبکه‌سازی', 'Guide') + '\n' + ORG_JSONLD),
+    ('canvas.html',
+     'بوم مدل کسب‌وکار هم‌افزا — نُه بلوک در یک نگاه — BusinessLink.ir',
+     'بوم مدل کسب‌وکار گرافیکی هم‌افزا: شرکای کلیدی، فعالیت‌ها، ارزش پیشنهادی، مشتریان، کانال‌ها، منابع، هزینه‌ها و جریان‌های درآمدی — در یک صفحهٔ تصویری.',
+     P8.CANVAS_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('canvas.html', 'بوم مدل کسب‌وکار', 'Business Model Canvas')),
     ('business.html',
      'بیزینس پلن هم‌افزا — فرصت سرمایه‌گذاری اولیه — BusinessLink.ir',
      'پیچ دک آنلاین هم‌افزا برای سرمایه‌گذاران: مسئله، راه‌حل، بازار، مدل درآمدی، اهداف، رقابت، پیش‌بینی مالی سه‌ساله، تیم و درخواست سرمایه — با اعداد شفاف.',
@@ -130,7 +136,7 @@ PAGES = [
 
 print('=== building pages ===')
 for fn, t, d, body, og, jl in PAGES:
-    html = page(t, d, fn, body, og, jl)
+    html = fa_sanitize(page(t, d, fn, body, og, jl))
     open(os.path.join(D, fn), 'w', encoding='utf-8').write(html)
     print(f'  {fn}: {len(html)//1024} KB')
 
@@ -152,12 +158,13 @@ for a in R.ARTICLES:
          '<meta property="article:modified_time" content="{}">\n<meta property="article:author" content="https://amirmotefaker.ir">\n'
          '<meta property="article:section" content="شبکه‌سازی و توسعهٔ B2B">\n<meta property="article:tag" content="{}">'
          ).format(a['pub'].isoformat(), a['pub'].isoformat(), ', '.join(x[1] for x in a['tags'])))
+    html = fa_sanitize(html)
     open(os.path.join(D, a['slug'] + '.html'), 'w', encoding='utf-8').write(html)
     ART_FILES.append(a['slug'] + '.html')
     print(f'  {a["slug"]}.html: {len(html)//1024} KB · TOC {len(toc)} sections')
 
 # ---------- 404 ----------
-err = page('۴۰۴ — صفحه یافت نشد | هم‌افزا', 'صفحهٔ موردنظر یافت نشد.', '404.html', P2.ERR404_BODY, 'website', '')
+err = fa_sanitize(page('۴۰۴ — صفحه یافت نشد | هم‌افزا', 'صفحهٔ موردنظر یافت نشد.', '404.html', P2.ERR404_BODY, 'website', ''))
 err = err.replace('name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"',
                   'name="robots" content="noindex"')
 open(f'{D}/404.html', 'w', encoding='utf-8').write(err)
@@ -165,7 +172,7 @@ print('  404.html built')
 
 # ---------- sitemap ----------
 urls = ['index.html', 'why.html', 'features.html', 'chapters.html', 'events.html', 'academy.html',
-        'knowledge.html', 'guide.html', 'business.html', 'marketing.html', 'join.html',
+        'knowledge.html', 'guide.html', 'canvas.html', 'business.html', 'marketing.html', 'join.html',
         'about.html', 'contact.html', 'privacy.html', 'terms.html'] + ART_FILES
 pri = {'index.html': '1.0', 'why.html': '0.9', 'join.html': '0.9', 'business.html': '0.9', 'marketing.html': '0.8',
        'chapters.html': '0.9', 'academy.html': '0.8', 'guide.html': '0.9'}
@@ -178,6 +185,16 @@ for u in urls:
 sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(items) + '\n</urlset>'
 open(f'{D}/sitemap.xml', 'w', encoding='utf-8').write(sitemap)
 open(f'{D}/rss.xml', 'w', encoding='utf-8').write(R.rss(NOW))
+
+# dash-free rule also applies to feed / llms.txt text (URLs contain no dashes)
+for txt_fn in ('rss.xml', 'llms.txt'):
+    p = os.path.join(D, txt_fn)
+    if os.path.exists(p):
+        t = open(p, encoding='utf-8').read()
+        for a, b in (('۱-۲-۱', 'تک‌به‌تک'), ('1-2-1', 'تک‌به‌تک'), ('۴۰-۲۵-۲۰-۱۵', '۴۰ به ۲۵ به ۲۰ به ۱۵'),
+                     ('بده-بگیر', 'بده و بگیر'), ('—', '،'), ('–', '،'), ('--', '،')):
+            t = t.replace(a, b)
+        open(p, 'w', encoding='utf-8').write(t)
 print('  sitemap.xml:', len(urls), 'urls · rss.xml:', len(published), 'items')
 
 # ---------- llms.txt: dynamic article index ----------
@@ -239,11 +256,20 @@ print('  robots.txt OK')
 
 # ---------- patch admin.html: BL mark + favicon ----------
 adm_path = f'{D}/admin.html'
+if not os.path.exists(adm_path):
+    # CI: admin.html is a committed repo file — take it from the generator's parent dir
+    _src_adm = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'admin.html')
+    if os.path.exists(_src_adm):
+        shutil.copy(_src_adm, adm_path)
 adm = open(adm_path, encoding='utf-8').read()
+# empty-value placeholders in the CRM tables/selects: «—» → Persian words
+adm = adm.replace("||'—'", "||'نامشخص'").replace('||"—"', '||"نامشخص"')
+adm = adm.replace('<option value="">—</option>', '<option value="">انتخاب کنید</option>')
 BL_INLINE = '<svg width="{w}" height="{w}" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="11"><path d="M19 18 V82" stroke="#fff"/><path d="M19 18 H48 A16 16 0 0 1 48 50" stroke="#fff"/><path d="M19 82 H52 A16 16 0 0 0 52 50" stroke="#fff"/><path d="M78 18 V82 H94" stroke="#fff"/><path d="M19 50 H78" stroke="#2DD4A8"/></g></svg>'
 pat = re.compile(r'<svg width="(?P<w>\d+)" height="\d+" viewBox="0 0 (?:24|64) 64"[^>]*>.*?</svg>', re.S)
 adm, n = pat.subn(lambda m: BL_INLINE.format(w=m.group('w')), adm)
 print('  admin.html: replaced', n, 'logo marks with BL')
+adm = fa_sanitize(adm)          # visible fa text: Persian digits + no dashes
 open(adm_path, 'w', encoding='utf-8').write(adm)
 
 # ---------- sanity checks ----------
@@ -256,3 +282,11 @@ for fn, *_ in PAGES + [(f,) for f in ART_FILES]:
     # no unescaped broken attrs
     assert 'data-en="Founder — <a' not in s  # broken attr check (contact's plain "Founder's website" is fine)
 print('all pages OK: html structure + data-en + author link present')
+print('=== latin audit (visible Persian text) ===')
+import json as _json
+for fn, *_ in PAGES + [(f,) for f in ART_FILES]:
+    html = open(os.path.join(D, fn), encoding='utf-8').read()
+    la = latin_audit(html)
+    if la:
+        print(f'  {fn}: ' + _json.dumps({k: v[:80] for k, v in sorted(la.items())[:12]}, ensure_ascii=False))
+print('audit done')

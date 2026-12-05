@@ -83,7 +83,8 @@ def _inject_toc(body):
 
 def process_article(a, published):
     """Returns final body html (without header) + hero html + toc items."""
-    _, raw = _split_header(a['body']())
+    b = a['body']
+    _, raw = _split_header(b() if callable(b) else b)
     body, items = _inject_toc(raw)
     # appendix: FAQ + tags + rating + author + share + related + pager
     idx = published.index(a)
@@ -99,8 +100,9 @@ def process_article(a, published):
         body = re.sub(r'<div class="art-pager">.*?\n</div></section>', appendix + '</div></section>', body, flags=re.S)
     else:
         body = body.replace('</div></section>', appendix + '</div></section>')
-    chips = AL.meta_chips(a['pub'], a['read'], a['special'])
-    hero = AL.art_hero(a['img'], a['title_fa'], a['title_en'], a['hero_sub_fa'], a['hero_sub_en'], chips, a['title_fa'])
+    chips = AL.meta_chips(a['pub'], a['read'], a.get('special'))
+    hero = AL.art_hero(a['img'], a['title_fa'], a['title_en'],
+                       a.get('hero_sub_fa', a['desc_fa']), a.get('hero_sub_en', a['desc_en']), chips, a['title_fa'])
     return hero, body, items
 
 def related_cards(a, pool, n=3):
@@ -122,8 +124,8 @@ def faq_jsonld(a):
         '{\"@type\":\"Question\",\"name\":\"%s\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"%s\"}}'
         % (q_en, re.sub('<[^>]+>', '', a_en).replace('"', '\\"'))
         for q_fa, q_en, a_fa, a_en in a['faq'])
-    return ('{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"inLanguage\":\"en\",'
-            '\"mainEntity\":[' + ent + ']}')
+    return ('<script type="application/ld+json">\n{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"inLanguage\":\"en\",'
+            '\"mainEntity\":[' + ent + ']}\n</script>')
 
 def article_jsonld(a):
     kw = ', '.join(t[1] for t in a['tags'])
@@ -176,17 +178,17 @@ def knowledge_body(now):
 <h3 data-en="{a['title_en']}">{a['title_fa']}</h3>
 <p data-en="{a['desc_en']}">{a['desc_fa']}</p>
 <div class="kb-card-tags">{tagchips}</div>
-<div class="kb-card-meta"><span class="kb-rate" data-en="⭐ Editorial {a['editorial']}/5">⭐ امتیاز تحریریه {a['editorial']}/۵</span><span class="kb-more" data-en="Read the full article →">خواندن مقالهٔ کامل ←</span></div>
+<div class="kb-card-meta"><span class="kb-rate" data-en="⭐ Editorial {AL.lat_num(a['editorial'])}/5">⭐ امتیاز تحریریه {a['editorial']}/۵</span><span class="kb-more" data-en="Read the full article →">خواندن مقالهٔ کامل ←</span></div>
 </div></a>''')
     teasers = []
     for a in upcoming:
         teasers.append(f'''<div class="kb-card kb-card-soon reveal">
-<div class="kb-card-img kb-soon-img"><span data-en="⏳ Publishing soon">⏳ به‌زودی</span></div>
+<div class="kb-card-img"><img src="{a['img']}" alt="{a['title_fa']}" loading="lazy"><span class="kb-soon-badge" data-en="⏳ Publishing soon">⏳ به‌زودی</span></div>
 <div class="kb-card-body">
-<div class="kb-card-chips"><span class="art-chip art-chip-soft" data-en="🗓 {AL.en_date(a['pub'])}">🗓 {AL.fa_date(a['pub'])}</span><span class="art-chip art-chip-soft" data-en="✍ Amir Motefaker">✍ امیر متفکر</span></div>
+<div class="kb-publish-line" data-en="⏰ Auto-publishing: {AL.en_date(a['pub'])}">⏰ انتشار خودکار: {AL.fa_date(a['pub'])}</div>
 <h3 data-en="{a['title_en']}">{a['title_fa']}</h3>
-<p data-en="This article publishes automatically at 08:00 Tehran time on the day shown above.">این مقاله به‌صورت خودکار در ساعت ۰۸:۰۰ صبحِ روز بالا منتشر می‌شود.</p>
-<div class="kb-card-meta"><span class="kb-rate" data-en="Autopublishing · Sat/Mon/Wed 08:00">انتشار خودکار · شنبه/دوشنبه/چهارشنبه ۸ صبح</span></div>
+<p data-en="{a['desc_en']}">{a['desc_fa']}</p>
+<div class="kb-card-meta"><span class="kb-rate" data-en="✍ Amir Motefaker · Sat/Mon/Wed 08:00">✍ امیر متفکر · شنبه/دوشنبه/چهارشنبه ۸ صبح</span></div>
 </div></div>''')
     next_pub = min([a['pub'] for a in upcoming], default=None)
     cadence = ('<p class="kb-cadence reveal" data-en="📅 New article every Saturday, Monday and Wednesday at 08:00 Tehran — publishing is automated.">📅 هر شنبه، دوشنبه و چهارشنبه ساعت ۰۸:۰۰ صبح یک مقالهٔ جدید — انتشار کاملاً خودکار.</p>'

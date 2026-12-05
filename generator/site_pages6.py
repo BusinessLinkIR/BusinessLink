@@ -35,7 +35,7 @@ BUFFETT_BODY = '''
 
 <figure class="art-fig reveal">
 <img src="/assets/img/buffett-arena.jpg" alt="سالن اجلاس سالانه سهامداران برکشایر هاتاوی" loading="lazy">
-<figcaption data-en="Berkshire's annual meeting — 'Woodstock for capitalists' — drew tens of thousands of shareholders to Omaha every year. اژدهای سرمایه‌گذاری جهان، هر سال به اوماها سفر می‌کردند.">اجلاس سالانهٔ برکشایر — «وودستاک سرمایه‌داران» — هر سال ده‌ها هزار سهامدار را به اوماها می‌کشاند.</figcaption>
+<figcaption data-en="Berkshire's annual meeting — 'Woodstock for capitalists' — drew tens of thousands of shareholders to Omaha every year.">اجلاس سالانهٔ برکشایر — «وودستاک سرمایه‌داران» — هر سال ده‌ها هزار سهامدار را به اوماها می‌کشاند.</figcaption>
 </figure>
 
 <h2 class="art-h2" data-en="2 · From a paper route to a $1 trillion company">۲ · از پخش روزنامه تا شرکتِ ۱ تریلیون دلاری</h2>
@@ -45,9 +45,9 @@ BUFFETT_BODY = '''
 <div class="art-info"><b>۹۶</b><span data-en="Years — Aug 30, 1930 to Dec 1, 2026">سال — ۳۰ اوت ۱۹۳۰ تا ۱ دسامبر ۲۰۲۶</span></div>
 <div class="art-info"><b>~۶۰</b><span data-en="Years leading Berkshire (1965–2025)">سال رهبری برکشایر (۱۹۶۵–۲۰۲۵)</span></div>
 <div class="art-info"><b>~۲۰٪</b><span data-en="Annualized return 1965–2024 — about 2× the S&amp;P 500">بازده سالانهٔ ۱۹۶۵–۲۰۲۴ — حدود ۲ برابر S&amp;P 500</span></div>
-<div class="art-info"><b>$1T</b><span data-en="Berkshire market cap milestone crossed in 2024">مرزِ ارزش بازار برکشایر — عبور در ۲۰۲۴</span></div>
+<div class="art-info"><b>۱ تریلیون دلار</b><span data-en="Berkshire market cap milestone crossed in 2024">مرزِ ارزش بازار برکشایر — عبور در ۲۰۲۴</span></div>
 <div class="art-info"><b>$60B+</b><span data-en="Pledged and donated to philanthropy, mostly via the Giving Pledge era">بخشش و تعهد به امور خیریه</span></div>
-<div class="art-info"><b>~۳۹۰K</b><span data-en="Employees across Berkshire subsidiaries worldwide">کارمند در شرکت‌های تابعهٔ برکشایر</span></div>
+<div class="art-info"><b>حدود ۳۹۰ هزار</b><span data-en="Employees across Berkshire subsidiaries worldwide">کارمند در شرکت‌های تابعهٔ برکشایر</span></div>
 </div>
 
 <h2 class="art-h2" data-en="3 · The numbers behind the legend">۳ · اعدادِ پشتِ افسانه</h2>

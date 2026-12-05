@@ -66,6 +66,7 @@ section{padding:clamp(44px,7vw,84px) 0}
 .grid{display:grid;gap:20px}
 .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .g4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.25s}
 .card:hover{transform:translateY(-4px);border-color:rgba(133,206,209,.4)}
@@ -246,7 +247,7 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 .art-rate h3{font-size:1.02rem;margin-bottom:8px}
 .rt-editorial{color:var(--muted);font-size:.88rem;margin-bottom:10px}
 .rt-editorial b{color:var(--accText);font-size:1.1rem}
-.rt-stars{display:flex;justify-content:center;gap:6px;margin-bottom:8px}
+.rt-stars{display:flex;justify-content:center;gap:6px;margin-bottom:8px;direction:ltr}
 .rt-star{background:none;border:0;font-size:1.9rem;color:rgba(255,255,255,.18);cursor:pointer;transition:.15s;padding:0 2px;line-height:1}
 .rt-star.lit,.rt-star:hover{color:#F8B84F;transform:scale(1.12)}
 .rt-msg{color:var(--dim);font-size:.82rem}
@@ -289,8 +290,10 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 .kb-card-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
 .kb-rate{color:#F8B84F;font-size:.82rem;font-weight:700}
 .kb-more{color:var(--accText);font-weight:800;font-size:.85rem}
-.kb-card-soon{border-style:dashed;opacity:.92}
-.kb-soon-img{display:grid;place-items:center;color:var(--dim);font-weight:800;font-size:1rem;border-bottom:1px solid var(--line)}
+.kb-card-soon{border-style:dashed;opacity:.96}
+.kb-soon-badge{position:absolute;top:14px;inset-inline-start:14px;background:rgba(7,11,20,.85);border:1px solid var(--line);color:var(--accText);font-weight:800;font-size:.82rem;border-radius:999px;padding:6px 14px;backdrop-filter:blur(6px)}
+.kb-card-img{position:relative}
+.kb-publish-line{display:flex;align-items:center;gap:8px;background:rgba(79,168,248,.09);border:1px solid rgba(79,168,248,.35);color:var(--accText);font-weight:800;font-size:.9rem;border-radius:12px;padding:9px 14px}
 .foot-bottom{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);padding-top:22px;color:var(--dim);font-size:.82rem}
 .foot-bottom .col{display:flex;flex-direction:column;gap:8px}
 /* ---------- misc ---------- */
@@ -298,6 +301,13 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 .reveal.on{opacity:1;transform:none}
 .page-head{padding:clamp(48px,8vw,90px) 0 clamp(28px,5vw,50px);text-align:center;position:relative;overflow:hidden}
 .page-head::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 240px at 50% 0%,rgba(133,206,209,.1),transparent 65%);pointer-events:none}
+/* v2.7: full-screen image hero for every dedicated page */
+.page-head.hero-full{height:100svh;min-height:560px;display:flex;align-items:flex-end;justify-content:center;background-size:cover;background-position:center;padding:0}
+.page-head.hero-full::before{background:linear-gradient(to top,rgba(7,11,20,.94) 0%,rgba(7,11,20,.55) 45%,rgba(7,11,20,.28) 100%)}
+.page-head.hero-full::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,11,20,.4),transparent 40%);pointer-events:none}
+.page-head.hero-full .container{position:relative;z-index:2;padding-bottom:clamp(40px,7vw,72px)}
+.page-head.hero-full h1{font-size:clamp(1.7rem,4.6vw,3rem);text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.page-head.hero-full .hero-sub,.page-head.hero-full .kicker{text-shadow:0 1px 14px rgba(0,0,0,.6)}
 .tag{display:inline-block;font-size:.78rem;font-weight:700;padding:5px 14px;border-radius:100px;background:var(--surface2);border:1px solid var(--line);color:var(--muted);margin:4px}
 .timeline{position:relative;padding-inline-start:26px}
 .timeline::before{content:"";position:absolute;inset-inline-start:7px;top:6px;bottom:6px;width:2px;background:var(--grad)}
@@ -340,6 +350,40 @@ html[dir="ltr"] .price .pbadge{transform:translateX(-50%)}
 .nav-links.open{display:flex}
 .burger{display:block}
 .nav-cta .btn{display:none}}
+/* ---- v2.8: Business Model Canvas (graphical 9-block board) ---- */
+.bmc{display:grid;grid-template-columns:repeat(10,1fr);gap:12px;margin:34px 0 10px}
+.bmc-blk{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 18px;position:relative;overflow:hidden;transition:.25s cubic-bezier(.2,.7,.3,1)}
+.bmc-blk:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(0,0,0,.35);border-color:var(--bc,#85ced1)}
+.bmc-blk::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--bc,#85ced1)}
+.bmc-num{position:absolute;inset-inline-end:14px;top:10px;font-size:2.6rem;font-weight:800;opacity:.07;line-height:1}
+.bmc-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.bmc-h i{font-style:normal;font-size:1.35rem;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--bc,#85ced1) 16%,transparent);flex:none}
+.bmc-h b{font-size:.98rem;line-height:1.35}
+.bmc-h small{display:block;font-weight:600;color:var(--muted);font-size:.72rem}
+.bmc-blk ul{list-style:none;padding:0;margin:0}
+.bmc-blk li{padding:7px 0 7px 0;font-size:.88rem;color:var(--muted);line-height:1.7;border-bottom:1px dashed var(--line);display:flex;gap:8px}
+.bmc-blk li:last-child{border-bottom:0}
+.bmc-blk li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--bc,#85ced1);flex:none;margin-top:9px;transform:rotate(45deg)}
+.bmc-kp{--bc:#85ced1;grid-column:span 2;grid-row:span 2}
+.bmc-ka{--bc:#4FA8F8;grid-column:span 2}
+.bmc-vp{--bc:#2DD4A8;grid-column:span 2;grid-row:span 2;background:linear-gradient(160deg,color-mix(in srgb,#2DD4A8 10%,var(--surface)),var(--surface))}
+.bmc-cr{--bc:#8B7CF8;grid-column:span 2}
+.bmc-cs{--bc:#F6B352;grid-column:span 2;grid-row:span 2}
+.bmc-kr{--bc:#E58BA6;grid-column:span 2}
+.bmc-ch{--bc:#6FD3E0;grid-column:span 2}
+.bmc-cost{--bc:#E5626E;grid-column:span 5}
+.bmc-rev{--bc:#43D9A3;grid-column:span 5;background:linear-gradient(160deg,color-mix(in srgb,#43D9A3 9%,var(--surface)),var(--surface))}
+.bmc-vp li{color:var(--txt);font-weight:600}
+@media(max-width:960px){
+.bmc{grid-template-columns:1fr 1fr}
+.bmc-blk{grid-column:span 2!important;grid-row:auto!important}
+}
+@media(max-width:640px){
+.bmc{grid-template-columns:1fr}
+.bmc-blk{grid-column:span 1!important}
+}
+/* pitch quote block */
+.pitch-quote{background:var(--surface);border:1px solid var(--line);border-inline-start:5px solid #2DD4A8;border-radius:16px;padding:26px 28px;font-size:1.02rem;line-height:2;color:var(--txt)}
 '''
 
 JS = '''
@@ -397,10 +441,21 @@ JS = '''
     var stars=w.querySelectorAll('.rt-star'),msg=w.querySelector('.rt-msg');
     function paint(v){stars.forEach(function(st,k){st.classList.toggle('lit',k<v)})}
     var saved=parseInt(localStorage.getItem(key)||'0',10);
-    if(saved){paint(saved);msg.textContent='امتیاز ثبت‌شدهٔ شما: '+saved+' از ۵ ✓ — سپاس!';msg.classList.add('ok')}
-    stars.forEach(function(st){st.addEventListener('click',function(){
-      var v=+st.getAttribute('data-v');localStorage.setItem(key,v);paint(v);
-      msg.textContent='ثبت شد ✓ — امتیاز شما: '+v+' از ۵. سپاس!';msg.classList.add('ok');});});
+    function showSaved(){
+      paint(saved);
+      if(saved){msg.textContent='امتیاز ثبت‌شدهٔ شما: '+saved+' از ۵ ✓ — سپاس!';msg.classList.add('ok')}
+      else{msg.textContent='روی ستاره‌ها بزنید؛ امتیاز شما در همین دستگاه ذخیره می‌شود.';msg.classList.remove('ok')}}
+    showSaved();
+    stars.forEach(function(st){
+      var v=+st.getAttribute('data-v');
+      st.addEventListener('mouseenter',function(){      /* hover preview: light every star up to this one */
+        paint(v);
+        msg.textContent=(saved===v?'انتخاب شما: ':'پیش‌نمایش: ')+v+' از ۵ — برای ثبت کلیک کنید';
+        msg.classList.remove('ok');});
+      st.addEventListener('click',function(){
+        saved=v;localStorage.setItem(key,v);paint(v);
+        msg.textContent='ثبت شد ✓ — امتیاز شما: '+v+' از ۵. سپاس!';msg.classList.add('ok');});});
+    w.addEventListener('mouseleave',showSaved);
   });
   /* copy link */
   var cp=document.querySelector('.sh-copy');
@@ -478,7 +533,7 @@ def head(title_fa, desc_fa, path, ogtype='website', extra_jsonld=''):
 <meta name="twitter:description" content="{desc_fa}">
 <meta name="twitter:image" content="{SITE}/og-image.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-<link rel="stylesheet" href="/assets/style.css?v=2.4">
+<link rel="stylesheet" href="/assets/style.css?v=2.7">
 {extra_jsonld}'''
 
 ORG_JSONLD = '''<script type="application/ld+json">
@@ -515,6 +570,7 @@ NAV_GROUPS = [
                             ('academy.html', 'آکادمی', 'Academy')]),
     ('منابع', 'Resources', [('knowledge.html', 'پایگاه دانش', 'Knowledge'),
                              ('guide.html', 'راهنمای شبکه‌سازی', 'Networking Guide'),
+                             ('canvas.html', 'بوم مدل کسب‌وکار', 'Business Model Canvas'),
                              ('business.html', 'بیزینس پلن', 'Business Plan'),
                              ('marketing.html', 'مارکتینگ پلن', 'Marketing Plan')]),
     (None, 'join.html', 'عضویت', 'Join'),
@@ -603,7 +659,28 @@ function newsOK(e){{e.preventDefault();
 </footer>'''
 
 
+# full-screen hero image per dedicated page (v2.7 — all images our own, watermarked)
+PAGE_HERO = {
+    'about.html': 'hero-about.jpg',
+    'join.html': 'hero-join.jpg',
+    'contact.html': 'hero-contact.jpg',
+    'features.html': 'hero-features.jpg',
+    'events.html': 'hero-events.jpg',
+    'business.html': 'hero-business.jpg',
+    'marketing.html': 'hero-marketing.jpg',
+    'chapters.html': 'hero-chapters.jpg',
+    'academy.html': 'hero-academy.jpg',
+    'guide.html': 'hero-guide.jpg',
+    'privacy.html': 'hero-privacy.jpg',
+    'terms.html': 'hero-terms.jpg',
+    'knowledge.html': 'hero-knowledge.jpg',
+}
+
 def page(title_fa, desc_fa, path, body, ogtype='website', extra_jsonld=''):
+    hero = PAGE_HERO.get(path)
+    if hero and body.lstrip().startswith('<header class="page-head">'):
+        body = body.replace('<header class="page-head">',
+            f'<header class="page-head hero-full" style="background-image:url(\'/assets/img/{hero}\')">', 1)
     return f'''<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -615,7 +692,7 @@ def page(title_fa, desc_fa, path, body, ogtype='website', extra_jsonld=''):
 {body}
 </main>
 {footer()}
-<script src="/assets/app.js?v=2.4" defer></script>
+<script src="/assets/app.js?v=2.7" defer></script>
 <noscript><style>.reveal{{opacity:1;transform:none}}</style></noscript>
 </body>
 </html>'''

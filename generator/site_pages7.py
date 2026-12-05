@@ -64,7 +64,7 @@ def body_02():
 <rect x="390" y="170" width="140" height="80" rx="10" fill="#85ced1"/>
 <text x="460" y="158" font-size="16" font-weight="800" text-anchor="middle" fill="#85ced1">۱۱۶–۱۲۵</text>
 <text x="460" y="274" font-size="13.5" text-anchor="middle" opacity=".8">مشتریِ معرفی‌شده</text>
-<text x="320" y="305" font-size="12.5" text-anchor="middle" opacity=".55">HBR 2011 · Schmitt, Skiera &amp; Van den Bulte · n&gt;10,000 — +۱۶٪ ارزش و نرخ ریزش کمتر</text>
+<text x="320" y="305" font-size="12.5" text-anchor="middle" opacity=".55">مطالعهٔ هاروارد بیزینس ریویو، ۲۰۱۱ — بیش از ۱۰ هزار مشتری: +۱۶٪ ارزش و نرخ ریزش کمتر</text>
 </svg>
 </figure>
 

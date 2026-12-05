@@ -45,6 +45,10 @@ def en_date(dt, show_time=True):
     if show_time: s += f' — {dt.strftime("%H:%M")} Tehran'
     return s
 
+def lat_num(s):
+    """Persian digits → Latin digits (for English-mode attributes)."""
+    return str(s).translate(str.maketrans('۰۱۲۳۴۵۶۷۸۹٫٪', '0123456789.%'))
+
 def meta_chips(dt, read_min, special=None):
     chips = []
     if special: chips.append(f'<span class="art-chip" data-en="{special[1]}">{special[0]}</span>')
@@ -80,10 +84,11 @@ def tags_block(tags):
     return f'''<div class="art-tags-wrap"><h3 data-en="🏷 Tags">🏷 برچسب‌ها</h3><div class="art-tags">{chips}</div></div>'''
 
 def rating_widget(slug, editorial):
+    editorial_lat = lat_num(editorial)
     stars = ''.join(f'<button class="rt-star" data-v="{i}" aria-label="امتیاز {i} از ۵">★</button>' for i in range(1, 6))
     return f'''<div class="art-rate reveal" data-article="{slug}">
 <h3 data-en="⭐ Rate this article">⭐ به این مقاله امتیاز بدهید</h3>
-<div class="rt-editorial" data-en="Editorial score: {editorial} / 5">امتیاز تحریریه: <b>{editorial}</b> / ۵</div>
+<div class="rt-editorial" data-en="Editorial score: {editorial_lat} / 5">امتیاز تحریریه: <b>{editorial}</b> / ۵</div>
 <div class="rt-stars">{stars}</div>
 <div class="rt-msg" data-en="Click the stars to rate — stored on your device.">روی ستاره‌ها بزنید؛ امتیاز شما در همین دستگاه ذخیره می‌شود.</div>
 </div>'''
@@ -98,14 +103,20 @@ def author_box():
 
 def share_row(title_fa, title_en, slug):
     u = 'https://businesslink.ir'
+    icons = {
+        'Telegram': '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.5-.2L7.7 13.2l-4.4-1.4c-1-.3-1-1 .2-1.4l17.2-6.6c.8-.3 1.5.2 1.2 1.8z"/></svg>',
+        'LinkedIn': '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.31h4.52V23H.24V8.31zM8.34 8.31h4.33v2h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.5v-7.1c0-1.7-.03-3.88-2.37-3.88-2.37 0-2.73 1.85-2.73 3.76V23h-4.5V8.31z"/></svg>',
+        'X': '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.2l7.3-8.3L1.1 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z"/></svg>',
+        'WhatsApp': '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.2.2-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4 0-.5.1-.7l.4-.5c.1-.2.1-.3.2-.5s0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11 11 0 0 0 4.9 4.6c1.9.8 2.7.9 3.7.7.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z"/></svg>',
+    }
     links = [
-        ('Telegram', f'https://t.me/share/url?url={u}/{slug}&text={title_fa} ', '✈️'),
-        ('LinkedIn', f'https://www.linkedin.com/sharing/share-offsite/?url={u}/{slug}', 'in'),
-        ('X', f'https://twitter.com/intent/tweet?url={u}/{slug}&text={title_fa}', '𝕏'),
-        ('WhatsApp', f'https://api.whatsapp.com/send?text={title_fa}%20{u}/{slug}', '💬'),
+        ('تلگرام', 'Telegram', f'https://t.me/share/url?url={u}/{slug}&text={title_fa} '),
+        ('لینکدین', 'LinkedIn', f'https://www.linkedin.com/sharing/share-offsite/?url={u}/{slug}'),
+        ('ایکس', 'X', f'https://twitter.com/intent/tweet?url={u}/{slug}&text={title_fa}'),
+        ('واتساپ', 'WhatsApp', f'https://api.whatsapp.com/send?text={title_fa}%20{u}/{slug}'),
     ]
-    btns = ''.join(f'<a class="sh-btn" href="{href}" target="_blank" rel="noopener" aria-label="{name}" data-net="{name}">{ic}</a>'
-                   for name, href, ic in links)
+    btns = ''.join(f'<a class="sh-btn" href="{href}" target="_blank" rel="noopener" aria-label="{fa_name}" data-net="{net}">{icons[net]}</a>'
+                   for fa_name, net, href in links)
     btns += '<button class="sh-btn sh-copy" type="button" aria-label="کپی لینک" data-en-title="Copy article link">🔗</button>'
     return f'''<div class="art-share reveal"><span data-en="{title_en}">{title_fa}</span>{btns}</div>'''
 

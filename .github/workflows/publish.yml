@@ -1,0 +1,46 @@
+name: Scheduled article publishing (Sat/Mon/Wed 08:00 Tehran)
+
+on:
+  schedule:
+    # 04:35 UTC = 08:05 Tehran — 5 minutes after each publication slot
+    - cron: '35 4 * * *'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build site (generator decides what is due)
+        env:
+          SITE_OUT: ${{ github.workspace }}/site-out
+        run: python generator/build_site.py
+      - name: Sync built pages into repo root
+        run: |
+          cd site-out
+          # deploy everything the generator produced, except directories that live only in the repo
+          find . -type f | while read -r f; do
+            case "$f" in
+              ./assets/fonts/*) continue ;;
+            esac
+            mkdir -p "../$(dirname "$f")"
+            cp "$f" "../$f"
+          done
+      - name: Commit and push (triggers deploy.yml)
+        run: |
+          git config user.name  "Amir Motefaker"
+          git config user.email "hi@amirmotefaker.ir"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing new due today — no commit."
+          else
+            git commit -m "auto: publish scheduled articles ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi

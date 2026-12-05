@@ -25,10 +25,20 @@ INDEX_FAQ = [
      'The first cohort is capped at 100 founding members, prioritizing B2B service businesses of 10-50 people in Tehran, Isfahan and Fars.'),
 ]
 
+EN_QUESTIONS = {
+    'چرا برای چیزی که': 'Why pay for something Telegram groups offer for free?',
+    'اعضای هم‌افزا چگونه': 'How are HamAfza members verified?',
+    'مدل درآمدی هم‌افزا': "How does HamAfza's revenue model work?",
+    'چه زمانی باید': 'When will I see my first real outcome?',
+    'آیا اطلاعات کسب‌وکار': 'Is my business information kept confidential?',
+    'شرط عضویت در نسل اول': 'What does it take to join the first cohort?',
+}
+
 def faq_html():
     items = []
     for q, a, en_a in INDEX_FAQ:
-        items.append(f'''<details class="reveal"><summary><span data-en="{q}">{q}</span> <span class="chev">＋</span></summary>
+        en_q = next((v for k, v in EN_QUESTIONS.items() if q.startswith(k)), q)
+        items.append(f'''<details class="reveal"><summary><span data-en="{en_q}">{q}</span> <span class="chev">＋</span></summary>
 <div class="ans" data-en="{en_a}">{a}</div></details>''')
     return ''.join(items)
 
@@ -64,6 +74,19 @@ INDEX_BODY = f'''
     <button class="hs-dot" aria-label="اسلاید ۴"></button>
   </div>
 </header>
+
+<section id="video">
+  <div class="container center">
+    <span class="eyebrow reveal" data-en="30-SECOND INTRO">معرفی در ۳۰ ثانیه</span>
+    <h2 class="sec-title reveal" data-en="HamAfza <span class='grad-txt'>in one look</span>">هم‌افزا در <span class="grad-txt">یک نگاه</span></h2>
+    <p class="sec-sub reveal" data-en="Thirty seconds to understand what we are building: exclusive seats, weekly referral ritual, warm introductions, follow-up until a real outcome.">سی ثانیه برای فهمیدن آنچه می‌سازیم: صندلی انحصاری، آیین هفتگی ارجاع، معرفی گرم و پیگیری تا نتیجهٔ واقعی.</p>
+    <video class="reveal" controls preload="metadata" playsinline poster="/assets/img/hamafza-video-poster.jpg" style="width:100%;max-width:940px;aspect-ratio:16/9;border-radius:20px;border:1px solid var(--line);display:block;margin:26px auto 10px;background:#0A1622">
+      <source src="/assets/video/hamafza-intro.mp4" type="video/mp4">
+      مرورگر شما پخش ویدئو را پشتیبانی نمی‌کند.
+    </video>
+    <p class="reveal" style="color:var(--dim);font-size:.82rem" data-en="HamAfza intro video — 30 seconds, Persian.">ویدئوی معرفی هم‌افزا — ۳۰ ثانیه، فارسی.</p>
+  </div>
+</section>
 
 <section class="alt" id="who">
   <div class="container center">
@@ -192,12 +215,17 @@ INDEX_BODY = f'''
 
 # =============== WHY ===============
 WHY_BODY = '''
-<header class="page-head"><div class="container">
-<span class="kicker reveal" data-en="WHY HAMAFZA">چرا هم‌افزا؟</span>
-<h1 class="reveal" data-en-html="Because <span class='grad-txt'>1 + 1 &gt; 2</span> — when the connection is engineered">چون <span class="grad-txt">۱ + ۱ &gt; ۲</span> — وقتی ارتباط مهندسی شده باشد</h1>
-<p class="hero-sub reveal" data-en="Synergy is not a slogan. It is what happens when the right people sit in the same room — with structure, trust and follow-up. Scroll, test and compare.">هم‌افزایی شعار نیست. نتیجهٔ نشستن آدم‌های درست در یک اتاق است — با ساختار، اعتماد و پیگیری. اسکرول کنید، تست کنید، مقایسه کنید.</p>
-<div class="hero-cta reveal"><a class="btn btn-primary" href="#quiz" data-en="🧪 Test your current network">🧪 شبکهٔ فعلی‌تان را تست کنید</a><a class="btn btn-ghost" href="#compare" data-en="Skip to the honest comparison">برو به مقایسهٔ صادقانه</a></div>
-</div></header>
+<header class="art-hero art-hero-full" style="background-image:url('/assets/img/why-hero.jpg')">
+  <div class="hs-shade" style="background:linear-gradient(to top,rgba(4,10,18,.97) 0%,rgba(4,10,18,.6) 48%,rgba(7,11,20,.2) 100%)"></div>
+  <div class="container">
+    <span class="kicker reveal" data-en="WHY HAMAFZA">چرا هم‌افزا؟</span>
+    <h1 class="reveal" data-en-html="Because <span class='grad-txt'>1 + 1 &gt; 2</span> — when the connection is engineered">چون <span class="grad-txt">۱ + ۱ &gt; ۲</span> — وقتی ارتباط مهندسی شده باشد</h1>
+    <p class="hero-sub reveal" style="max-width:760px" data-en="Synergy is not a slogan. It is what happens when the right people sit in the same room — with structure, trust and follow-up. Scroll, test and compare.">هم‌افزایی شعار نیست. نتیجهٔ نشستن آدم‌های درست در یک اتاق است — با ساختار، اعتماد و پیگیری. اسکرول کنید، تست کنید، مقایسه کنید.</p>
+    <div class="hero-cta reveal"><a class="btn btn-primary" href="#quiz" data-en="🧪 Test your current network">🧪 شبکهٔ فعلی‌تان را تست کنید</a><a class="btn btn-ghost" href="#compare" data-en="Skip to the honest comparison">برو به مقایسهٔ صادقانه</a></div>
+  </div>
+  <a class="art-scroll-hint" href="#proof" aria-label="ادامه"><span></span></a>
+</header>
+<div id="proof"></div>
 
 <section>
   <div class="container center">
@@ -205,10 +233,10 @@ WHY_BODY = '''
     <h2 class="sec-title reveal" data-en="This model already works — <span class='grad-txt'>in 78 countries</span>">این مدل همین حالا کار می‌کند — <span class="grad-txt">در ۷۸ کشور</span></h2>
     <p class="sec-sub reveal" data-en="BNI — the closest global model to HamAfza — has spent 40 years proving that structured weekly referral meetings create serious business. These are the numbers we benchmark against, not numbers we invented:">BNI — نزدیک‌ترین مدل جهانی به هم‌افزا — چهل سال ثابت کرده که جلسات هفتگی ساختارمند ارجاع، کسب‌وکار جدی می‌سازد. این اعداد ما را برای بنچمارک، نه اعدادی که ساخته باشیم:</p>
     <div class="stats">
-      <div class="stat reveal"><b>۳۵۵K+</b><span data-en="BNI members worldwide (bni.com, 2026)">عضو BNI در جهان (bni.com، ۲۰۲۶)</span></div>
+      <div class="stat reveal"><b>۳۵۵ هزار+</b><span data-en="BNI members worldwide (bni.com, 2026)">عضو BNI در جهان (bni.com، ۲۰۲۶)</span></div>
       <div class="stat reveal"><b>۱۱٬۸۰۰+</b><span data-en="Weekly chapters">فصل هفتگی</span></div>
-      <div class="stat reveal"><b>۱۷٫۸M</b><span data-en="Member referrals reported">ارجاع گزارش‌شدهٔ اعضا</span></div>
-      <div class="stat reveal"><b>۲۶٫۷B$</b><span data-en="Member-generated business">کسب‌وکار تولیدی اعضا</span></div>
+      <div class="stat reveal"><b>۱۷٫۸ میلیون</b><span data-en="Member referrals reported">ارجاع گزارش‌شدهٔ اعضا</span></div>
+      <div class="stat reveal"><b>۲۶٫۷ میلیارد دلار</b><span data-en="Member-generated business">کسب‌وکار تولیدی اعضا</span></div>
     </div>
     <p class="reveal" style="color:var(--dim);font-size:.8rem" data-en="Source: bni.com homepage statistics, self-reported by members. Iran — with all its trading culture — still has no equivalent. We are building it.">منبع: آمار صفحهٔ اصلی bni.com، خوداظهاری اعضا. ایران — با همهٔ فرهنگ تجاری‌اش — هنوز معادلش را ندارد. ما در حال ساختنش هستیم.</p>
   </div>
@@ -288,6 +316,27 @@ WHY_BODY = '''
           <a class="btn btn-primary" href="chapters.html" data-en="See the chapters →">فصل‌ها را ببینید ←</a>
           <a class="btn btn-ghost" href="guide.html" data-en="Read the full networking guide">راهنمای کامل شبکه‌سازی</a>
         </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="container center">
+    <span class="eyebrow reveal" data-en="HOW YOU JOIN">چطور عضو می‌شوید؟</span>
+    <h2 class="sec-title reveal" data-en="Four steps — <span class='grad-txt'>no pressure</span>">چهار قدم — <span class="grad-txt">بدون هیچ فشاری</span></h2>
+    <p class="sec-sub reveal" data-en="The same low-pressure path the world's largest referral organization uses, localized for Iran: experience first, decide later.">همان مسیر کم‌فشارِ بزرگ‌ترین سازمان ارجاع جهان، بومی‌شده برای ایران: اول تجربه، بعد تصمیم.</p>
+    <div class="grid g4" style="text-align:start;margin-top:30px">
+      <div class="card reveal"><div class="ic">۱</div><h3 data-en="Visit a chapter for free">بازدید رایگان از یک فصل</h3><p data-en="Join one weekly session as a guest — up to two times — and see the referrals happen live. You decide with your own eyes.">به‌عنوان مهمان در یک جلسهٔ هفتگی حاضر شوید — تا دو بار — و ارجاع‌ها را زنده ببینید. با چشم خودتان تصمیم می‌گیرید.</p></div>
+      <div class="card reveal"><div class="ic">۲</div><h3 data-en="Get validated">اعتبارسنجی شوید</h3><p data-en="Identity, license and track record — a short interview with the membership committee keeps the table trustworthy.">هویت، پروانه و سابقه — یک مصاحبهٔ کوتاه با کمیتهٔ عضویت، میز را قابل‌اعتماد نگه می‌دارد.</p></div>
+      <div class="card reveal"><div class="ic">۳</div><h3 data-en="Own your industry seat">صندلی صنعت‌تان را بگیرید</h3><p data-en="One member per industry. Once you sit, your competitor waits outside — that seat is your growth engine.">از هر صنعت یک عضو. وقتی نشستید، رقیب‌تان پشت در می‌ماند — آن صندلی موتور رشد شماست.</p></div>
+      <div class="card reveal"><div class="ic">۴</div><h3 data-en="Grow with the compounding loop">با حلقهٔ مرکب رشد کنید</h3><p data-en="Weekly need lights, structured 1-2-1s and the 4-touch follow-up turn your seat into a pipeline.">نور نیاز هفتگی، گفتگوهای ساختارمند تک‌به‌تک و چرخهٔ ۴ تماس، صندلی شما را به خط تولید تبدیل می‌کنند.</p></div>
+    </div>
+    <div class="hero-cta reveal" style="justify-content:center;margin-top:34px">
+      <a class="btn btn-primary" href="join.html" data-en="Request your invitation →">درخواست دعوت‌نامهٔ خود را ثبت کنید ←</a>
+      <a class="btn btn-ghost" href="contact.html" data-en="Ask a question first">اول سؤال‌هایم را بپرسم</a>
+    </div>
+  </div>
+</section>
       </div>
       <div class="stats" style="grid-template-columns:1fr">
         <div class="stat reveal"><b>۲</b><span data-en="Guest meetings before you decide — no pressure">جلسهٔ مهمان پیش از تصمیم — بدون فشار</span></div>
@@ -334,7 +383,7 @@ FEATURES_BODY = f'''
   <div class="card reveal"><div class="ic">🛡️</div><h3 data-en="2. Verified Member Directory">۲. دایرکتوری اعضای اعتبارسنجی‌شده</h3><p data-en="The first cohort is invitation-only. From month six: business-license match, owner identity and activity history are verified — the trust layer every Iranian B2B platform lacks.">نسل اول فقط دعوتی است. از ماه ششم: تطابق پروانهٔ کسب، هویت صاحبان و سابقهٔ فعالیت اعتبارسنجی می‌شود — لایهٔ اعتمادی که هیچ پلتفرم B2B ایرانی ندارد.</p></div>
   <div class="card reveal"><div class="ic">🤝</div><h3 data-en="3. Human-Powered Matchmaking">۳. تطبیق هدفمند انسانی</h3><p data-en="A specialist team reviews every recorded need and introduces both sides directly to decision-makers — no middlemen, no blind contact dumps.">تیم متخصص هر نیاز ثبت‌شده را بررسی می‌کند و دو طرف را مستقیم به تصمیم‌گیرندگان معرفی می‌کند — بدون واسطه، بدون لیست‌های کورکورانهٔ مخاطب.</p></div>
   <div class="card reveal"><div class="ic">🔁</div><h3 data-en="4. Weekly Referral Meetings">۴. جلسات هفتگی ارجاع</h3><p data-en="BNI's proven format, localized: education moment, 60-second member introductions, referral exchange and tracked follow-up — every week, per city chapter.">فرمت اثبات‌شدهٔ BNI، بومی‌سازی‌شده: لحظهٔ آموزش، معرفی ۶۰ ثانیه‌ای اعضا، تبادل ارجاع و پیگیری ثبت‌شده — هر هفته، در هر فصل شهری.</p></div>
-  <div class="card reveal"><div class="ic">🪑</div><h3 data-en="5. Industry-Exclusive Seats">۵. صندلی انحصاری هر صنعت</h3><p data-en="One seat per industry in each chapter. Your direct competitor cannot sit at the table — so members actually share referrals openly. That single rule is why BNI works.">در هر فصل فقط یک صندلی برای هر صنعت. رقیب مستقیم شما سر میز جایی ندارد — پس اعضا واقعاً ارجاع‌هایشان را openly به اشتراک می‌گذارند. همین یک قاعده راز کارکرد BNI است.</p></div>
+  <div class="card reveal"><div class="ic">🪑</div><h3 data-en="5. Industry-Exclusive Seats">۵. صندلی انحصاری هر صنعت</h3><p data-en="One seat per industry in each chapter. Your direct competitor cannot sit at the table — so members actually share referrals openly. That single rule is why BNI works.">در هر فصل فقط یک صندلی برای هر صنعت. رقیب مستقیم شما سر میز جایی ندارد — پس اعضا واقعاً ارجاع‌هایشان را علنی به اشتراک می‌گذارند. همین یک قاعده راز کارکرد BNI است.</p></div>
   <div class="card reveal"><div class="ic">📋</div><h3 data-en="6. GAINS Profiles">۶. پروفایل GAINS</h3><p data-en="Goals, Accomplishments, Interests, Network, Skills — the BNI profiling method that turns a business card into a referral engine. Members learn each other deeply enough to sell on each other's behalf.">اهداف، دستاوردها، علایق، شبکه، مهارت‌ها — روش پروفایلینگ BNI که یک کارت ویزیت را به موتور ارجاع تبدیل می‌کند. اعضا آن‌قدر یکدیگر را عمیق می‌شناسند که جای هم فروش کنند.</p></div>
   <div class="card reveal"><div class="ic">💬</div><h3 data-en="7. Community Q&amp;A">۷. پرسش‌وپاسخ تخصصی جامعه</h3><p data-en="Ask Iran's operators anything — pricing, distribution, exports, hiring. Answers from verified members, not anonymous commenters. From Alignable's playbook.">از اپراتورهای ایرانی هر بپرسید — قیمت‌گذاری، توزیع، صادرات، استخدام. پاسخ از اعضای اعتبارسنجی‌شده، نه کامنت‌های ناشناس. برگرفته از کتاب بازی Alignable.</p></div>
   <div class="card reveal"><div class="ic">🧲</div><h3 data-en="8. Smart Connect">۸. تطبیق هوشمند (Smart Connect)</h3><p data-en="The engine continuously surfaces the members most relevant to your goals — between meetings, without you searching.">موتور، مرتبط‌ترین اعضا با اهداف شما را مداوم پیشنهاد می‌دهد — بین جلسات، بدون اینکه خودتان جست‌وجو کنید.</p></div>
