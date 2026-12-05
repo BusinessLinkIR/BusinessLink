@@ -52,7 +52,7 @@ INDEX_BODY = f'''
   <div class="container hs-content center">
     <span class="kicker" data-en="Iran's largest networking organization — under construction">بزرگ‌ترین سازمان شبکه‌سازی ایران — در حال ساختن</span>
     <h1 data-en-html="HamAfza — where <span class='grad-txt'>connections</span> become <span class='grad-txt'>opportunities</span>">هم‌افزا؛ جایی که <span class="grad-txt">ارتباط</span> به <span class="grad-txt">فرصت</span> تبدیل می‌شود</h1>
-    <p class="hero-sub" data-en="HamAfza (BusinessLink.ir) is Iran's professional networking organization: a verified B2B community, a structured opportunity hub, human-powered targeted matchmaking, and weekly referral meetings — built for Iranian SMEs, bilingual in Persian and English.">هم‌افزا (BusinessLink.ir) سازمان شبکه‌سازی حرفه‌ای ایران است: جامعهٔ B2B اعتبارسنجی‌شده، مرکز فرصت‌های ساختارمند، تطبیق هدفمند انسانی و جلسات هفتگی ارجاع — ساخته‌شده برای SMEهای ایرانی، دوزبانه به فارسی و انگلیسی.</p>
+    <p class="hero-sub" data-en="Iran's professional networking organization — a verified B2B community, human matchmaking and weekly referral meetings, bilingual.">سازمان شبکه‌سازی حرفه‌ای ایران — جامعهٔ B2B اعتبارسنجی‌شده، تطبیق هدفمند انسانی و جلسات هفتگی ارجاع، دوزبانه.</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="join.html" data-en="Request Membership">درخواست عضویت</a>
       <a class="btn btn-ghost" href="why.html" data-en="Why HamAfza?">چرا هم‌افزا؟</a>
@@ -78,7 +78,7 @@ INDEX_BODY = f'''
 <section id="video">
   <div class="container center">
     <span class="eyebrow reveal" data-en="30-SECOND INTRO">معرفی در ۳۰ ثانیه</span>
-    <h2 class="sec-title reveal" data-en="HamAfza <span class='grad-txt'>in one look</span>">هم‌افزا در <span class="grad-txt">یک نگاه</span></h2>
+    <h2 class="sec-title reveal" data-en-html="HamAfza <span class='grad-txt'>in one look</span>">هم‌افزا در <span class="grad-txt">یک نگاه</span></h2>
     <p class="sec-sub reveal" data-en="Thirty seconds to understand what we are building: exclusive seats, weekly referral ritual, warm introductions, follow-up until a real outcome.">سی ثانیه برای فهمیدن آنچه می‌سازیم: صندلی انحصاری، آیین هفتگی ارجاع، معرفی گرم و پیگیری تا نتیجهٔ واقعی.</p>
     <video class="reveal" controls preload="metadata" playsinline poster="/assets/img/hamafza-video-poster.jpg" style="width:100%;max-width:940px;aspect-ratio:16/9;border-radius:20px;border:1px solid var(--line);display:block;margin:26px auto 10px;background:#0A1622">
       <source src="/assets/video/hamafza-intro.mp4" type="video/mp4">
@@ -91,28 +91,28 @@ INDEX_BODY = f'''
 <section class="alt" id="who">
   <div class="container center">
     <span class="eyebrow reveal" data-en="WHO IS IT FOR">هم‌افزا به درد چه کسانی می‌خورد؟</span>
-    <h2 class="sec-title reveal" data-en="Built for those who sell <span class='grad-txt'>B2B</span> — not for everyone">ساخته‌شده برای کسانی که <span class="grad-txt">B2B</span> می‌فروشند — نه برای همه</h2>
+    <h2 class="sec-title reveal" data-en-html="Built for those who sell <span class='grad-txt'>B2B</span> — not for everyone">ساخته‌شده برای کسانی که <span class="grad-txt">B2B</span> می‌فروشند — نه برای همه</h2>
     <p class="sec-sub reveal" data-en="HamAfza protects the quality of its network with a clear filter: the right members in, the wrong fit out. This is a working tool for people who need real business outcomes.">هم‌افزا کیفیت شبکه‌اش را با یک فیلتر شفاف حفظ می‌کند: عضوِ درست داخل، گزینهٔ نامناسب بیرون. این ابزارِ کارِ کسانی است که به نتیجهٔ تجاری واقعی نیاز دارند.</p>
     <div class="grid g2" style="text-align:start">
       <div class="card reveal" style="border-color:rgba(45,212,168,.35)">
         <h3 style="color:var(--accText)" data-en="✅ HamAfza is for you if…">✅ هم‌افزا برای شماست اگر…</h3>
-        <ul style="list-style:none;color:var(--muted);font-size:.93rem;display:grid;gap:10px;margin-top:10px">
-          <li data-en="You own or run a B2B business — services, manufacturing, technology, distribution — and your best clients always came from introductions.">صاحب یا مدیر یک کسب‌وکار B2B هستید — خدماتی، تولیدی، فناوری، توزیع — و بهترین مشتری‌هایتان همیشه از مسیر معرفی آمده‌اند.</li>
-          <li data-en="You are a sales or business-development manager with a numeric target and no reliable pipeline of qualified leads.">مدیر فروش یا توسعهٔ کسب‌وکار هستید با هدف عددی مشخص و بدون مسیر مطمئن برای سرنخ‌های واجد شرایط.</li>
-          <li data-en="You run an agency, studio or consultancy and want project-based clients, not one-off gigs.">آژانس، استودیو یا مشاوره می‌رانید و دنبال مشتری پروژه‌محور هستید، نه کارهای یک‌باره.</li>
-          <li data-en="You are a B2B startup founder looking for first contracts, partners and distribution channels.">بنیان‌گذار استارتاپ B2B هستید و دنبال اولین قراردادها، شریک تجاری و کانال توزیع.</li>
-          <li data-en="You are an importer, brand owner or manufacturer seeking agents and a sales network across Iranian cities.">واردکننده، صاحب برند یا تولیدکننده هستید و به دنبال نمایندگی و شبکهٔ فروش در شهرهای ایران.</li>
-          <li data-en="You are a senior freelance professional (legal, finance, marketing, engineering) with a defined expertise.">فریلنسر حرفه‌ای ارشد هستید (حقوقی، مالی، مارکتینگ، مهندسی) با تخصص مشخص.</li>
+        <ul class="who-list">
+<li class="who-item"><span class="who-ic who-yes">🏭</span><span data-en="B2B owner or manager — services, manufacturing, tech, distribution">صاحب یا مدیر کسب‌وکار B2B — خدمات، تولید، فناوری، توزیع</span></li>
+<li class="who-item"><span class="who-ic who-yes">🎯</span><span data-en="Sales manager with a numeric target and no reliable lead pipeline">مدیر فروش با هدف عددی و بدون مسیر سرنخ مطمئن</span></li>
+<li class="who-item"><span class="who-ic who-yes">🏗️</span><span data-en="Agency, studio or consultant seeking project-based clients">آژانس، استودیو یا مشاورِ دنبالِ مشتری پروژه‌محور</span></li>
+<li class="who-item"><span class="who-ic who-yes">🚀</span><span data-en="B2B startup founder looking for first contracts and partners">بنیان‌گذار استارتاپ B2B در جست‌وجوی قرارداد و شریک</span></li>
+<li class="who-item"><span class="who-ic who-yes">📦</span><span data-en="Importer, brand owner or manufacturer seeking a sales network">واردکننده، صاحب برند یا تولیدکننده به‌دنبال شبکهٔ فروش</span></li>
+<li class="who-item"><span class="who-ic who-yes">🎓</span><span data-en="Senior freelancer: legal, finance, marketing, engineering">فریلنسر حرفه‌ای: حقوقی، مالی، مارکتینگ، مهندسی</span></li>
         </ul>
       </div>
       <div class="card reveal" style="border-color:rgba(229,72,77,.3)">
         <h3 style="color:#E5626E" data-en="❌ HamAfza is NOT for you if…">❌ هم‌افزا برای شما نیست اگر…</h3>
-        <ul style="list-style:none;color:var(--muted);font-size:.93rem;display:grid;gap:10px;margin-top:10px">
-          <li data-en="You are looking for free content to consume, not a working network to invest in.">دنبال «محتوای رایگان برای مصرف» هستید، نه شبکه‌ای که در آن سرمایه‌گذاری کنید.</li>
-          <li data-en="You expect instant sales without follow-up — referrals need trust, and trust takes a few weeks.">انتظار فروش فوری بدون پیگیری دارید — ارجاع به اعتماد نیاز دارد و اعتماد چند هفته‌ای ساخته می‌شود.</li>
-          <li data-en="Your product is a mass B2C consumer item with no B2B interaction.">محصول شما کالای مصرفی انبوه B2C است و تعامل B2B در آن جایی ندارد.</li>
-          <li data-en="You plan to mass-advertise or spam members — that gets you removed, permanently.">قصد تبلیغ انبوه یا اسپم کردن اعضا را دارید — این کار منجر به حذف دائمی می‌شود.</li>
-          <li data-en="You want anonymity — members use their real identity and real business records.">ناشناس ماندن را ترجیح می‌دهید — اعضا با هویت واقعی و سابقهٔ تجاری واقعی وارد می‌شوند.</li>
+        <ul class="who-list">
+<li class="who-item"><span class="who-ic who-no">🆓</span><span data-en="Looking for free content, not a real working network">دنبال محتوای رایگان، نه یک شبکهٔ کاری واقعی</span></li>
+<li class="who-item"><span class="who-ic who-no">⚡</span><span data-en="Expecting instant sales with no follow-up or trust-building">منتظر فروش فوری بدون پیگیری و اعتمادسازی</span></li>
+<li class="who-item"><span class="who-ic who-no">🛒</span><span data-en="Mass B2C consumer product with no B2B interaction">کالای مصرفی انبوه B2C بدون تعامل B2B</span></li>
+<li class="who-item"><span class="who-ic who-no">📢</span><span data-en="Planning mass advertising or member spam">قصد تبلیغ انبوه یا اسپم به اعضا</span></li>
+<li class="who-item"><span class="who-ic who-no">🕶️</span><span data-en="Anonymous — everyone here uses real identity and records">ناشناس — این‌جا همه با هویت و سابقهٔ واقعی‌اند</span></li>
         </ul>
       </div>
     </div>
@@ -122,7 +122,7 @@ INDEX_BODY = f'''
 <section>
   <div class="container center">
     <span class="eyebrow reveal" data-en="HAMAFZA IN PICTURES">هم‌افزا در یک نگاه</span>
-    <h2 class="sec-title reveal" data-en="This is what <span class='grad-txt'>real networking</span> looks like">این است شکلی که <span class="grad-txt">شبکه‌سازی واقعی</span> دارد</h2>
+    <h2 class="sec-title reveal" data-en-html="This is what <span class='grad-txt'>real networking</span> looks like">این است شکلی که <span class="grad-txt">شبکه‌سازی واقعی</span> دارد</h2>
     <div class="photo-strip">
       <a href="join.html"><figure><img src="/assets/img/net-connect.jpg" alt="معرفی گرم دو متخصص" loading="lazy"><figcaption data-en="Warm introductions">معرفی‌های گرم</figcaption></figure></a>
       <a href="events.html"><figure><img src="/assets/img/net-event.jpg" alt="ایونت شبکه‌سازی" loading="lazy"><figcaption data-en="Monthly events">ایونت ماهانه</figcaption></figure></a>
@@ -135,7 +135,7 @@ INDEX_BODY = f'''
 <section class="alt">
   <div class="container center">
     <span class="eyebrow reveal" data-en="VERSION 1.0 TARGETS">اهداف نسخهٔ ۱.۰</span>
-    <h2 class="sec-title reveal" data-en="Clear numbers, <span class='grad-txt'>no vague promises</span>">اعداد شفاف، <span class="grad-txt">بدون وعدهٔ مبهم</span></h2>
+    <h2 class="sec-title reveal" data-en-html="Clear numbers, <span class='grad-txt'>no vague promises</span>">اعداد شفاف، <span class="grad-txt">بدون وعدهٔ مبهم</span></h2>
     <p class="sec-sub reveal" data-en="We publish our targets openly — measurable and accountable. These are the stated goals of the 90-day pilot and the first year.">اهدافمان را شفاف منتشر می‌کنیم — قابل‌اندازه‌گیری و پاسخگو. این‌ها اهداف اعلام‌شدهٔ پایلوت ۹۰ روزه و سال اول است.</p>
     <div class="stats">
       <div class="stat reveal"><b data-en="100">۱۰۰</b><span data-en="Founding members — first cohort (capped)">عضو مؤسس — نسل اول (ظرفیت محدود)</span></div>
@@ -149,7 +149,7 @@ INDEX_BODY = f'''
 <section class="alt" id="features">
   <div class="container center">
     <span class="eyebrow reveal" data-en="PLATFORM">امکانات</span>
-    <h2 class="sec-title reveal" data-en="Everything the best networking tools worldwide do well — <span class='grad-txt'>rebuilt for Iran</span>">هرچه بهترین ابزارهای شبکه‌سازی دنیا خوب انجام می‌دهند — <span class="grad-txt">بازطراحی‌شده برای ایران</span></h2>
+    <h2 class="sec-title reveal" data-en-html="Everything the best networking tools worldwide do well — <span class='grad-txt'>rebuilt for Iran</span>">هرچه بهترین ابزارهای شبکه‌سازی دنیا خوب انجام می‌دهند — <span class="grad-txt">بازطراحی‌شده برای ایران</span></h2>
     <p class="sec-sub reveal" data-en="A structured opportunity hub, a verified member directory, human matchmaking, weekly referral meetings with industry-exclusive seats, GAINS profiles, community Q&A, events and specialized sessions.">مرکز فرصت ساختارمند، دایرکتوری اعضای اعتبارسنجی‌شده، تطبیق انسانی هدفمند، جلسات هفتگی ارجاع با صندلی انحصاری هر صنعت، پروفایل GAINS، پرسش‌وپاسخ جامعه، رویدادها و نشست‌های تخصصی.</p>
     <div class="grid g3" style="text-align:start">
       <div class="card reveal"><div class="ic">🎯</div><h3 data-en="Structured B2B Opportunity Hub">مرکز فرصت B2B ساختارمند</h3><p data-en="Every opportunity is recorded with a numeric need, capacity and priority — not a vague post.">هر فرصت با نیاز عددی، ظرفیت و اولویت ثبت می‌شود — نه یک پست مبهم.</p></div>
@@ -168,7 +168,7 @@ INDEX_BODY = f'''
 <section id="process">
   <div class="container center">
     <span class="eyebrow reveal" data-en="HOW IT WORKS">روال کار</span>
-    <h2 class="sec-title reveal" data-en="From connection to contract, <span class='grad-txt'>in four steps</span>">از ارتباط تا قرارداد، <span class="grad-txt">در چهار قدم</span></h2>
+    <h2 class="sec-title reveal" data-en-html="From connection to contract, <span class='grad-txt'>in four steps</span>">از ارتباط تا قرارداد، <span class="grad-txt">در چهار قدم</span></h2>
     <div class="steps" style="margin-top:44px;text-align:start">
       <div class="step reveal"><h3 data-en="Introduce">معرفی</h3><p data-en="Build your verified profile: needs, capacities and cooperation priorities — in Persian or English.">پروفایل اعتبارسنجی‌شدهٔ خود را بسازید: نیازها، ظرفیت‌ها و اولویت‌های همکاری — به فارسی یا انگلیسی.</p></div>
       <div class="step reveal"><h3 data-en="Match">تطبیق</h3><p data-en="Our team and the smart-connect engine surface the most relevant members for you.">تیم ما و موتور تطبیق هوشمند، مرتبط‌ترین اعضا را برای شما پیدا می‌کنند.</p></div>
@@ -181,7 +181,7 @@ INDEX_BODY = f'''
 <section class="alt">
   <div class="container center">
     <span class="eyebrow reveal" data-en="EVENTS">رویدادها</span>
-    <h2 class="sec-title reveal" data-en="More than a platform — <span class='grad-txt'>a real organization</span>">بیش از یک پلتفرم — <span class="grad-txt">یک سازمان واقعی</span></h2>
+    <h2 class="sec-title reveal" data-en-html="More than a platform — <span class='grad-txt'>a real organization</span>">بیش از یک پلتفرم — <span class="grad-txt">یک سازمان واقعی</span></h2>
     <p class="sec-sub reveal" data-en="Monthly networking events, industry sessions and expert fireside chats, plus the weekly referral meetings of each chapter.">ایونت شبکه‌سازی ماهانه، نشست‌های تخصصی صنایع و گفتگوهای تخصصی با متخصصان، به‌علاوهٔ جلسات هفتگی ارجاع هر فصل.</p>
     <div class="grid g3" style="text-align:start">
       <div class="card reveal"><div class="ic">🎪</div><h3 data-en="Monthly Networking Event">ایونت شبکه‌سازی ماهانه</h3><p data-en="Structured matchmaking night — meet verified members face to face.">شب تطبیق ساختارمند — دیدار حضوری با اعضای اعتبارسنجی‌شده.</p></div>
@@ -195,7 +195,7 @@ INDEX_BODY = f'''
 <section>
   <div class="container center">
     <span class="eyebrow reveal" data-en="FAQ">سؤالات متداول</span>
-    <h2 class="sec-title reveal" data-en="Questions you're <span class='grad-txt'>definitely asking</span>">پرسش‌هایی که <span class="grad-txt">حتماً برای شما پیش می‌آید</span></h2>
+    <h2 class="sec-title reveal" data-en-html="Questions you're <span class='grad-txt'>definitely asking</span>">پرسش‌هایی که <span class="grad-txt">حتماً برای شما پیش می‌آید</span></h2>
     <div style="max-width:820px;margin:0 auto;text-align:start;margin-top:34px">
     {faq_html()}
     </div>
@@ -205,7 +205,7 @@ INDEX_BODY = f'''
 <section class="alt">
   <div class="container">
     <div class="cta-box reveal">
-      <h2 class="sec-title" data-en="The first cohort is capped at <span class='grad-txt'>100 members</span>">ظرفیت نسل اول: فقط <span class="grad-txt">۱۰۰ عضو مؤسس</span></h2>
+      <h2 class="sec-title" data-en-html="The first cohort is capped at <span class='grad-txt'>100 members</span>">ظرفیت نسل اول: فقط <span class="grad-txt">۱۰۰ عضو مؤسس</span></h2>
       <p class="sec-sub" style="margin-bottom:26px" data-en="Founding members get free matchmaking during the pilot and a direct role in shaping the network's culture. When the seats are gone, the door closes until the next cohort.">اعضای مؤسس در دورهٔ پایلوت از تطبیق رایگان بهره می‌برند و در شکل‌گیری فرهنگ شبکه نقش مستقیم دارند. صندلی‌ها که پر شود، در تا نسل بعدی بسته است.</p>
       <a class="btn btn-primary" href="join.html" data-en="Request your seat now →">همین حالا صندلی خود را بخواهید ←</a>
     </div>
@@ -228,7 +228,7 @@ WHY_BODY = '''
 <section class="alt" style="padding:44px 0">
   <div class="container center">
     <span class="eyebrow reveal" data-en="FOUR NUMBERS THAT END THE DEBATE">چهار عددی که بحث را تمام می‌کنند</span>
-    <h2 class="sec-title reveal" data-en="Referral is not a feeling — <span class='grad-txt'>it is arithmetic</span>">ارجاع یک «حس» نیست — <span class="grad-txt">یک حساب ساده است</span></h2>
+    <h2 class="sec-title reveal" data-en-html="Referral is not a feeling — <span class='grad-txt'>it is arithmetic</span>">ارجاع یک «حس» نیست — <span class="grad-txt">یک حساب ساده است</span></h2>
     <div class="kill-grid">
       <div class="kill reveal"><b>۹۲٪</b><span data-en="Trust people place in a friend's recommendation — more than any ad (Nielsen)">اعتماد مردم به توصیهٔ یک آشنا — بیشتر از هر تبلیغ (Nielsen)</span></div>
       <div class="kill reveal"><b>۸۴٪</b><span data-en="Of B2B buying decisions start with a referral (LinkedIn)">از تصمیم‌های خرید B2B با یک ارجاع شروع می‌شود (LinkedIn)</span></div>
@@ -254,7 +254,7 @@ WHY_BODY = '''
 <section>
   <div class="container center">
     <span class="eyebrow reveal" data-en="GLOBAL PROOF">اثبات جهانی</span>
-    <h2 class="sec-title reveal" data-en="This model already works — <span class='grad-txt'>in 78 countries</span>">این مدل همین حالا کار می‌کند — <span class="grad-txt">در ۷۸ کشور</span></h2>
+    <h2 class="sec-title reveal" data-en-html="This model already works — <span class='grad-txt'>in 78 countries</span>">این مدل همین حالا کار می‌کند — <span class="grad-txt">در ۷۸ کشور</span></h2>
     <p class="sec-sub reveal" data-en="The weekly referral chapter model has proven itself across four decades and 78 countries: structured weekly meetings create serious business. These are the numbers we benchmark against, not numbers we invented:">مدل «فصل هفتگی ارجاع» طی چهار دهه در ۷۸ کشور اثبات شده است: جلسات هفتگی ساختارمند، کسب‌وکار جدی می‌سازند. این اعداد ما را برای بنچمارک، نه اعدادی که ساخته باشیم:</p>
     <div class="stats">
       <div class="stat reveal"><b>۳۵۵ هزار+</b><span data-en="Members in global referral networks (2026)">عضو در شبکه‌های ارجاع جهانی (۲۰۲۶)</span></div>
@@ -269,7 +269,7 @@ WHY_BODY = '''
 <section class="alt">
   <div class="container center">
     <span class="eyebrow reveal" data-en="THE SYNERGY FORMULA">فرمول هم‌افزایی</span>
-    <h2 class="sec-title reveal" data-en="<span class='grad-txt'>1 + 1 &gt; 2</span>, engineered">مهندسی‌شدهٔ <span class="grad-txt" dir="ltr">۱ + ۱ &gt; ۲</span></h2>
+    <h2 class="sec-title reveal" data-en-html="<span class='grad-txt'>1 + 1 &gt; 2</span>, engineered">مهندسی‌شدهٔ <span class="grad-txt" dir="ltr">۱ + ۱ &gt; ۲</span></h2>
     <div class="syn-line reveal" data-en-html="<b>🏢 Your business</b> + <b>🤝 One verified network</b> = <b>🚀 <span class='grad-txt'>A pipeline that never sleeps</span></b>"><b>🏢 کسب‌وکار شما</b><span class="syn-op">+</span><b>🤝 یک شبکهٔ تأییدشده</b><span class="syn-op">=</span><b>🚀 <span class="grad-txt">پایپ‌لاینی که هرگز نمی‌خوابد</span></b></div>
     <div class="grid g3" style="text-align:start;margin-top:36px">
       <div class="card reveal"><div class="ic">🎲</div><h3 data-en="Introductions stop being luck">معرفی‌ها دیگر شانسی نیستند</h3><p data-en="Numeric needs, verified profiles and human matchmaking replace lottery-style word of mouth.">نیاز عددی، پروفایل تأییدشده و تطبیق انسانی جای بخت‌آزماییِ دهان‌به‌دهان را می‌گیرد.</p></div>
@@ -282,7 +282,7 @@ WHY_BODY = '''
 <section id="quiz">
   <div class="container center">
     <span class="eyebrow reveal" data-en="INTERACTIVE TEST">تست تعاملی</span>
-    <h2 class="sec-title reveal" data-en="Does your current network <span class='grad-txt'>actually work?</span>">آیا شبکهٔ فعلی شما <span class="grad-txt">واقعاً کار می‌کند؟</span></h2>
+    <h2 class="sec-title reveal" data-en-html="Does your current network <span class='grad-txt'>actually work?</span>">آیا شبکهٔ فعلی شما <span class="grad-txt">واقعاً کار می‌کند؟</span></h2>
     <p class="sec-sub reveal" data-en="Five honest questions. No email required, nothing is stored — the score appears instantly.">پنج سؤال صادقانه. ایمیل نمی‌خواهیم، چیزی ذخیره نمی‌شود — امتیاز همان لحظه می‌آید.</p>
     <div class="quiz reveal" id="quizBox">
       <p class="quiz-hint" data-en="Tick every statement that is TRUE for you — each tick = 1 point out of 5. Answers are calculated only in your browser; nothing is sent or stored.">هر جمله‌ای که دربارهٔ شما «درست» است را تیک بزنید — هر تیک = ۱ امتیاز از ۵. پاسخ‌ها فقط در مرورگر شما محاسبه می‌شود؛ هیچ‌چیز ارسال یا ذخیره نمی‌شود.</p>
@@ -302,7 +302,7 @@ WHY_BODY = '''
 <section class="alt" id="compare">
   <div class="container center">
     <span class="eyebrow reveal" data-en="THE HONEST COMPARISON">مقایسهٔ صادقانه</span>
-    <h2 class="sec-title reveal" data-en="HamAfza vs. everything else <span class='grad-txt'>you've tried</span>">هم‌افزا در برابر <span class="grad-txt">هر چیز دیگری که امتحان کرده‌اید</span></h2>
+    <h2 class="sec-title reveal" data-en-html="HamAfza vs. everything else <span class='grad-txt'>you've tried</span>">هم‌افزا در برابر <span class="grad-txt">هر چیز دیگری که امتحان کرده‌اید</span></h2>
     <p class="sec-sub reveal" data-en="Including the options you already use. We list what they do well — and what only an organization with weekly structure can do.">از جمله گزینه‌هایی که امروز برای ارتباط تجاری دارید. هرچه آن‌ها خوب انجام می‌دهند را می‌نویسیم — و هرچه فقط یک سازمان با ساختار هفتگی می‌تواند انجام دهد.</p>
     <div class="tbl-wrap reveal">
       <table>
@@ -334,7 +334,7 @@ WHY_BODY = '''
     <div class="grid g2" style="align-items:center">
       <div>
         <span class="eyebrow reveal" data-en="PLATFORM VS ORGANIZATION">پلتفرم یا سازمان؟</span>
-        <h2 class="sec-title reveal" data-en="A platform matches you <span class='grad-txt'>once</span>. A chapter <span class='grad-txt'>keeps showing up</span>.">پلتفرم‌ها یک‌بار <span class="grad-txt">تطبیق می‌دهند</span>. فصل هم‌افزا <span class="grad-txt">همیشه حاضر است</span>.</h2>
+        <h2 class="sec-title reveal" data-en-html="A platform matches you <span class='grad-txt'>once</span>. A chapter <span class='grad-txt'>keeps showing up</span>.">پلتفرم‌ها یک‌بار <span class="grad-txt">تطبیق می‌دهند</span>. فصل هم‌افزا <span class="grad-txt">همیشه حاضر است</span>.</h2>
         <p class="reveal" style="color:var(--muted);text-align:justify" data-en="A platform match is a moment; a HamAfza chapter is a system — weekly ritual, exclusive seat and owned follow-up.">تطبیقِ پلتفرمی یک لحظه است؛ فصل هم‌افزا یک سیستم است — آیین هفتگی، صندلی انحصاری، پیگیری مالکیت‌دار.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
           <a class="btn btn-primary" href="chapters.html" data-en="See the chapters →">فصل‌ها را ببینید ←</a>
@@ -347,7 +347,7 @@ WHY_BODY = '''
 <section class="alt">
   <div class="container center">
     <span class="eyebrow reveal" data-en="HOW YOU JOIN">چطور عضو می‌شوید؟</span>
-    <h2 class="sec-title reveal" data-en="Four steps — <span class='grad-txt'>no pressure</span>">چهار قدم — <span class="grad-txt">بدون هیچ فشاری</span></h2>
+    <h2 class="sec-title reveal" data-en-html="Four steps — <span class='grad-txt'>no pressure</span>">چهار قدم — <span class="grad-txt">بدون هیچ فشاری</span></h2>
     <p class="sec-sub reveal" data-en="The same low-pressure path the world's largest referral organization uses, localized for Iran: experience first, decide later.">همان مسیر کم‌فشارِ بزرگ‌ترین سازمان ارجاع جهان، بومی‌شده برای ایران: اول تجربه، بعد تصمیم.</p>
     <div class="grid g4" style="text-align:start;margin-top:30px">
       <div class="card reveal"><div class="ic">۱</div><h3 data-en="Visit a chapter for free">بازدید رایگان از یک فصل</h3><p data-en="Join one weekly session as a guest — up to two times — and see the referrals happen live. You decide with your own eyes.">به‌عنوان مهمان در یک جلسهٔ هفتگی حاضر شوید — تا دو بار — و ارجاع‌ها را زنده ببینید. با چشم خودتان تصمیم می‌گیرید.</p></div>
@@ -426,14 +426,14 @@ FEATURES_BODY = f'''
 
 <section class="alt"><div class="container">
   <div class="cta-box reveal">
-    <h2 class="sec-title" data-en="Features only matter when <span class='grad-txt'>the seats are filled</span>">امکانات فقط وقتی اهمیت دارند که <span class="grad-txt">صندلی‌ها پر باشند</span></h2>
+    <h2 class="sec-title" data-en-html="Features only matter when <span class='grad-txt'>the seats are filled</span>">امکانات فقط وقتی اهمیت دارند که <span class="grad-txt">صندلی‌ها پر باشند</span></h2>
     <a class="btn btn-primary" href="join.html" style="margin-top:18px" data-en="Join the first cohort →">به نسل اول بپیوندید ←</a>
   </div>
 </div></section>
 
 <section class="alt"><div class="container center">
 <span class="eyebrow reveal" data-en="NEW — ADDED IN 1405">جدید — افزوده‌شده در ۱۴۰۵</span>
-<h2 class="sec-title reveal" data-en="Eight more tools, <span class='grad-txt'>from the best of global networking practice</span>">هشت ابزار برتر <span class="grad-txt">شبکه‌سازی</span></h2>
+<h2 class="sec-title reveal" data-en-html="Eight more tools, <span class='grad-txt'>from the best of global networking practice</span>">هشت ابزار برتر <span class="grad-txt">شبکه‌سازی</span></h2>
 <p class="sec-sub reveal" data-en="We studied the best networking tools worldwide, feature by feature. Everything below is localized for Iran — nothing copied blindly.">بهترین ابزارهای شبکه‌سازی دنیا را فیچر به فیچر بررسی کردیم. همهٔ موارد زیر حاصل همان مطالعه است — بومی‌شده برای ایران، هیچ‌چیز کورکورانه کپی نشده.</p>
 <div class="grid g4" style="text-align:start;margin-top:34px">
 <div class="card reveal"><div class="ic">🗺️</div><h3 data-en="11. Chapter Map &amp; Start-a-Chapter">۱۱. نقشهٔ فصل‌ها و راه‌اندازی فصل</h3><p data-en="Chapter discovery, Iranian edition: find your city's chapter, see open industry seats, or lead one yourself.">نسخهٔ ایرانیِ کشف فصل: فصل شهرتان را پیدا کنید، صندلی‌های آزاد صنعت را ببینید یا خودتان رهبری کنید.</p></div>
@@ -462,7 +462,7 @@ EVENTS_BODY = f'''
 
 <section><div class="container center">
 <span class="eyebrow reveal" data-en="FOUR FORMATS">چهار قالب</span>
-<h2 class="sec-title reveal" data-en="Every format has <span class='grad-txt'>one job: real outcomes</span>">هر قالب فقط یک کار دارد: <span class="grad-txt">نتیجهٔ واقعی</span></h2>
+<h2 class="sec-title reveal" data-en-html="Every format has <span class='grad-txt'>one job: real outcomes</span>">هر قالب فقط یک کار دارد: <span class="grad-txt">نتیجهٔ واقعی</span></h2>
 <div class="grid g4" style="text-align:start;margin-top:36px">
   <div class="card reveal"><div class="ic">🎪</div><h3 data-en="Monthly Networking Event">ایونت شبکه‌سازی ماهانه</h3><p data-en="«Mix &amp; Match night» — structured matchmaking with verified members: speed-networking rounds, opportunity wall and follow-up commitments.">«شب آمیزی و تطبیق» — شبکه‌سازی ساختارمند با اعضای اعتبارسنجی‌شده: دورهای شبکه‌سازی سریع، دیوار فرصت‌ها و تعهدات پیگیری.</p></div>
   <div class="card reveal"><div class="ic">🧠</div><h3 data-en="Industry Deep-Dive Session">نشست تخصصی صنایع</h3><p data-en="One member presents for 10 minutes; their chapter brainstorms leads, partners and improvements — the classic «education + presentation» format.">یک عضو ۱۰ دقیقه ارائه می‌دهد؛ فصلش برایش سرنخ، شریک و ایدهٔ بهبود تولید می‌کند — فرمت کلاسیک «آموزش + ارائه».</p></div>
@@ -473,7 +473,7 @@ EVENTS_BODY = f'''
 
 <section class="alt"><div class="container center">
 <span class="eyebrow reveal" data-en="THE 60-MINUTE AGENDA">دستور جلسهٔ ۶۰ دقیقه‌ای</span>
-<h2 class="sec-title reveal" data-en="Why our meetings <span class='grad-txt'>produce referrals</span>">چرا جلسات ما <span class="grad-txt">ارجاع تولید می‌کنند</span></h2>
+<h2 class="sec-title reveal" data-en-html="Why our meetings <span class='grad-txt'>produce referrals</span>">چرا جلسات ما <span class="grad-txt">ارجاع تولید می‌کنند</span></h2>
 <div class="tbl-wrap reveal" style="margin-top:34px;text-align:start">
 <table>
 <tr><th data-en="Time">زمان</th><th data-en="Agenda">برنامه</th><th data-en="Purpose">هدف</th></tr>
@@ -489,7 +489,7 @@ EVENTS_BODY = f'''
 
 <section><div class="container center">
 <span class="eyebrow reveal" data-en="PILOT PROGRAM">برنامهٔ پایلوت</span>
-<h2 class="sec-title reveal" data-en="The first 90 days — <span class='grad-txt'>draft calendar</span>">۹۰ روز اول — <span class="grad-txt">تقویم پیش‌نویس</span></h2>
+<h2 class="sec-title reveal" data-en-html="The first 90 days — <span class='grad-txt'>draft calendar</span>">۹۰ روز اول — <span class="grad-txt">تقویم پیش‌نویس</span></h2>
 <p class="sec-sub reveal" data-en="The pilot program plan; dates are confirmed with members each month. Format: hybrid (Tehran in-person + online for other cities).">برنامهٔ پایلوت؛ تاریخ‌ها هر ماه با اعضا نهایی می‌شود. قالب: ترکیبی (حضوری تهران + آنلاین برای شهرهای دیگر).</p>
 <div class="tbl-wrap reveal">
 <table>

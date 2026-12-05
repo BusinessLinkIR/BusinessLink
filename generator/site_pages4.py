@@ -15,7 +15,7 @@ CHAPTERS_BODY = f'''
 
 <section><div class="container center">
 <span class="eyebrow reveal" data-en="HOW CHAPTERS WORK">فصل‌ها چطور کار می‌کنند</span>
-<h2 class="sec-title reveal" data-en="A <span class='grad-txt'>60-minute</span> weekly ritual">آیین هفتگی <span class="grad-txt">۶۰ دقیقه‌ای</span></h2>
+<h2 class="sec-title reveal" data-en-html="A <span class='grad-txt'>60-minute</span> weekly ritual">آیین هفتگی <span class="grad-txt">۶۰ دقیقه‌ای</span></h2>
 <div class="grid g4" style="text-align:start;margin-top:30px">
 <div class="card reveal"><div class="ic">🪑</div><h3 data-en="Exclusive seats">صندلی انحصاری صنعت</h3><p data-en="One member per industry per chapter — your seat is protected the moment you join.">از هر صنعت فقط یک عضو در هر فصل — صندلی شما لحظه‌ای که عضو شوید محفوظ است.</p></div>
 <div class="card reveal"><div class="ic">🚦</div><h3 data-en="Weekly need lights">نور نیاز هفتگی</h3><p data-en="Green: I'm searching. Yellow: I need a resource. Red: sensitive topic, 1-on-1 only.">سبز: دنبال چیزی هستم. زرد: منبع لازم دارم. قرمز: موضوع حساس است، فقط گفتگوی دو‌نفره.</p></div>
@@ -26,7 +26,7 @@ CHAPTERS_BODY = f'''
 
 <section class="alt"><div class="container center">
 <span class="eyebrow reveal" data-en="PILOT CHAPTER MAP">نقشهٔ فصل‌های پایلوت</span>
-<h2 class="sec-title reveal" data-en="Where we start — <span class='grad-txt'>and who fills the seats</span>">از کجا شروع می‌کنیم — و <span class="grad-txt">چه کسی صندلی‌ها را پر می‌کند</span></h2>
+<h2 class="sec-title reveal" data-en-html="Where we start — <span class='grad-txt'>and who fills the seats</span>">از کجا شروع می‌کنیم — و <span class="grad-txt">چه کسی صندلی‌ها را پر می‌کند</span></h2>
 <p class="sec-sub reveal" data-en="Draft pilot map — seats are filled on first-qualified, first-seated. Industry examples show how exclusivity works; your industry may still be open.">نقشهٔ پیش‌نویس پایلوت — صندلی‌ها به ترتیبِ اولویتِ تأیید پر می‌شوند. صنایع نمونه فقط نشان‌دهندهٔ منطق انحصار است؛ ممکن است صنعت شما هنوز آزاد باشد.</p>
 <div class="tbl-wrap reveal" style="text-align:start;margin-top:34px">
 <table>
@@ -44,7 +44,7 @@ CHAPTERS_BODY = f'''
 <div class="grid g2" style="align-items:center">
 <div>
 <span class="eyebrow reveal" data-en="START A CHAPTER">راه‌اندازی فصل</span>
-<h2 class="sec-title reveal" data-en="Lead the chapter of <span class='grad-txt'>your city</span>">رهبری فصل <span class="grad-txt">شهر خودتان</span> را بپذیرید</h2>
+<h2 class="sec-title reveal" data-en-html="Lead the chapter of <span class='grad-txt'>your city</span>">رهبری فصل <span class="grad-txt">شهر خودتان</span> را بپذیرید</h2>
 <p class="reveal" style="color:var(--muted);text-align:justify" data-en="Founding Chapter Directors get the founder's playbook, matchmaking team support, and city-level brand ownership. If there is no HamAfza chapter in your city yet, that is not a gap — it is your opportunity.">راهبران مؤسس فصل، پلی‌بوک بنیان‌گذار، پشتیبانی تیم تطبیق و مالکیت برند در سطح شهر می‌گیرند. اگر هنوز فصل هم‌افزا در شهر شما نیست، این یک شکاف نیست — فرصت شماست.</p>
 </div>
 <div class="card reveal">
@@ -98,7 +98,7 @@ ACADEMY_BODY = f'''<style>
 
 <section><div class="container center">
 <span class="eyebrow reveal" data-en="THE LEARNING PATH">مسیر یادگیری</span>
-<h2 class="sec-title reveal" data-en="From <span class='grad-txt'>guest</span> to Master Connector">از <span class="grad-txt">مهمان</span> تا اتصال‌گر ارشد</h2>
+<h2 class="sec-title reveal" data-en-html="From <span class='grad-txt'>guest</span> to Master Connector">از <span class="grad-txt">مهمان</span> تا اتصال‌گر ارشد</h2>
 <div class="grid g4" style="text-align:start;margin-top:30px">
 <div class="card reveal"><div class="ic">🥉</div><h3 data-en="Level 1 · Visitor">سطح ۱ · مهمان</h3><p data-en="Join two meetings as a verified guest, learn the 60-minute agenda and the GAINS method.">دو جلسه به‌عنوان مهمان تأییدشده؛ دستور جلسهٔ ۶۰ دقیقه‌ای و روش GAINS را یاد می‌گیرید.</p></div>
 <div class="card reveal"><div class="ic">🥈</div><h3 data-en="Level 2 · Member">سطح ۲ · عضو</h3><p data-en="Complete your GAINS profile, run your first need light and first structured 1-2-1.">پروفایل GAINS کامل، اولین نور نیاز و اولین گفتگوی ساختارمند ۱-۲-۱.</p></div>
@@ -109,7 +109,7 @@ ACADEMY_BODY = f'''<style>
 
 <section class="alt"><div class="container center">
 <span class="eyebrow reveal" data-en="FORMATS">قالب‌های آموزش</span>
-<h2 class="sec-title reveal" data-en="Four formats, <span class='grad-txt'>one weekly rhythm</span>">چهار قالب، <span class="grad-txt">یک ریتم هفتگی</span></h2>
+<h2 class="sec-title reveal" data-en-html="Four formats, <span class='grad-txt'>one weekly rhythm</span>">چهار قالب، <span class="grad-txt">یک ریتم هفتگی</span></h2>
 <div class="tbl-wrap reveal" style="text-align:start;margin-top:34px">
 <table>
 <tr><th data-en="Format">قالب</th><th data-en="Cadence">تناوب</th><th data-en="What you get">چه می‌گیرید</th></tr>
@@ -124,57 +124,57 @@ ACADEMY_BODY = f'''<style>
 
 <section class="alt"><div class="container center">
 <span class="eyebrow reveal" data-en="VIDEO LIBRARY — FROM THE GLOBAL HQ CHANNEL">ویدئوتک — از کانال رسمی دفتر مرکزی جهانی شبکه‌سازی</span>
-<h2 class="sec-title reveal" data-en="Learn from <span class='grad-txt'>real member stories</span>">از <span class="grad-txt">داستان‌های واقعی اعضا</span> بیاموزید</h2>
+<h2 class="sec-title reveal" data-en-html="Learn from <span class='grad-txt'>real member stories</span>">از <span class="grad-txt">داستان‌های واقعی اعضا</span> بیاموزید</h2>
 <p class="sec-sub reveal" data-en="Ten selected videos from the official global networking channel — click each card to watch on YouTube; subtitles: CC → auto-translate → Persian.">۱۰ ویدئوی منتخب از کانال رسمی جهانی — روی هر کارت کلیک کنید تا در یوتیوب باز شود؛ برای زیرنویس فارسی: دکمهٔ CC ← مترجم خودکار ← فارسی.</p>
 <div class="vid-grid">
 <a class="vid-card reveal" href="https://www.youtube.com/watch?v=0fw6HlwdTUg" target="_blank" rel="noopener">
-<div class="vc-thumb"><img src="https://i.ytimg.com/vi/0fw6HlwdTUg/hqdefault.jpg" alt="چطور یک ارجاع به قرارداد ۱٫۵ میلیون دلاری تبدیل شد — داستان Hydro Pools" loading="lazy"><span class="vc-play">▶</span></div>
-<b data-en="How one referral turned into a $1.5M contract — Hydro Pools">چطور یک ارجاع به قرارداد ۱٫۵ میلیون دلاری تبدیل شد — داستان Hydro Pools</b>
+<div class="vc-thumb"><img src="https://i.ytimg.com/vi/0fw6HlwdTUg/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/0fw6HlwdTUg/hqdefault.jpg'" alt="چطور یک ارجاع به قرارداد ۱٫۵ میلیون دلاری تبدیل شد — داستان Hydro Pools" loading="lazy"><span class="vc-play">▶</span></div>
+<b data-en="How One BNI Referral Turned Into $1.5 Million | Hydro Pools and Pavers">چطور یک ارجاع به قرارداد ۱٫۵ میلیون دلاری تبدیل شد — داستان Hydro Pools</b>
 <small data-en="Watch on YouTube — subtitles: CC → auto-translate → Persian">تماشا در یوتیوب — زیرنویس: دکمهٔ CC ← مترجم خودکار ← فارسی</small>
 </a>
 <a class="vid-card reveal" href="https://www.youtube.com/watch?v=SpogHCX3Ly4" target="_blank" rel="noopener">
-<div class="vc-thumb"><img src="https://i.ytimg.com/vi/SpogHCX3Ly4/hqdefault.jpg" alt="بهترین اتفاق کسب‌وکارم — داستان دانکن وبستر" loading="lazy"><span class="vc-play">▶</span></div>
-<b data-en="By far the best thing I've ever done — Duncan Webster">بهترین اتفاق کسب‌وکارم — داستان دانکن وبستر</b>
+<div class="vc-thumb"><img src="https://i.ytimg.com/vi/SpogHCX3Ly4/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/SpogHCX3Ly4/hqdefault.jpg'" alt="بهترین اتفاق کسب‌وکارم — داستان دانکن وبستر" loading="lazy"><span class="vc-play">▶</span></div>
+<b data-en="By Far the Best Thing I've Ever Done: Duncan Webster's Story | BNI Franchise Stories">بهترین اتفاق کسب‌وکارم — داستان دانکن وبستر</b>
 <small data-en="Watch on YouTube — subtitles: CC → auto-translate → Persian">تماشا در یوتیوب — زیرنویس: دکمهٔ CC ← مترجم خودکار ← فارسی</small>
 </a>
 <a class="vid-card reveal" href="https://www.youtube.com/watch?v=ywzrK7bFz6w" target="_blank" rel="noopener">
-<div class="vc-thumb"><img src="https://i.ytimg.com/vi/ywzrK7bFz6w/hqdefault.jpg" alt="اول بده، بعد بگیر — داستان اد ویلسون" loading="lazy"><span class="vc-play">▶</span></div>
-<b data-en="Show up to give — Ed Wilson">اول بده، بعد بگیر — داستان اد ویلسون</b>
+<div class="vc-thumb"><img src="https://i.ytimg.com/vi/ywzrK7bFz6w/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ywzrK7bFz6w/hqdefault.jpg'" alt="اول بده، بعد بگیر — داستان اد ویلسون" loading="lazy"><span class="vc-play">▶</span></div>
+<b data-en="Show Up to Give: Ed Wilson's Story | BNI Franchise Stories">اول بده، بعد بگیر — داستان اد ویلسون</b>
 <small data-en="Watch on YouTube — subtitles: CC → auto-translate → Persian">تماشا در یوتیوب — زیرنویس: دکمهٔ CC ← مترجم خودکار ← فارسی</small>
 </a>
 <a class="vid-card reveal" href="https://www.youtube.com/watch?v=tASBou947i0" target="_blank" rel="noopener">
-<div class="vc-thumb"><img src="https://i.ytimg.com/vi/tASBou947i0/hqdefault.jpg" alt="چون یک ارجاع می‌تواند همه‌چیز را عوض کند" loading="lazy"><span class="vc-play">▶</span></div>
-<b data-en="Because one referral can change everything">چون یک ارجاع می‌تواند همه‌چیز را عوض کند</b>
+<div class="vc-thumb"><img src="https://i.ytimg.com/vi/tASBou947i0/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/tASBou947i0/hqdefault.jpg'" alt="چون یک ارجاع می‌تواند همه‌چیز را عوض کند" loading="lazy"><span class="vc-play">▶</span></div>
+<b data-en="Because One Referral Can Change Everything">چون یک ارجاع می‌تواند همه‌چیز را عوض کند</b>
 <small data-en="Watch on YouTube — subtitles: CC → auto-translate → Persian">تماشا در یوتیوب — زیرنویس: دکمهٔ CC ← مترجم خودکار ← فارسی</small>
 </a>
 <a class="vid-card reveal" href="https://www.youtube.com/watch?v=p-LVEtlFH04" target="_blank" rel="noopener">
-<div class="vc-thumb"><img src="https://i.ytimg.com/vi/p-LVEtlFH04/hqdefault.jpg" alt="داستان رندی — مسابقهٔ ویدئویی شبکه‌سازان" loading="lazy"><span class="vc-play">▶</span></div>
-<b data-en="Randy's story — Accelerate video contest">داستان رندی — مسابقهٔ ویدئویی شبکه‌سازان</b>
+<div class="vc-thumb"><img src="https://i.ytimg.com/vi/p-LVEtlFH04/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/p-LVEtlFH04/hqdefault.jpg'" alt="داستان رندی — مسابقهٔ ویدئویی شبکه‌سازان" loading="lazy"><span class="vc-play">▶</span></div>
+<b data-en="Top 3: BNI Accelerate Video Contest: Randy's Story">داستان رندی — مسابقهٔ ویدئویی شبکه‌سازان</b>
 <small data-en="Watch on YouTube — subtitles: CC → auto-translate → Persian">تماشا در یوتیوب — زیرنویس: دکمهٔ CC ← مترجم خودکار ← فارسی</small>
 </a>
 <a class="vid-card reveal" href="https://www.youtube.com/watch?v=-RoJ4vHByaA" target="_blank" rel="noopener">
-<div class="vc-thumb"><img src="https://i.ytimg.com/vi/-RoJ4vHByaA/hqdefault.jpg" alt="داستان اریک — مسابقهٔ ویدئویی شبکه‌سازان" loading="lazy"><span class="vc-play">▶</span></div>
-<b data-en="Eric's story — Accelerate video contest">داستان اریک — مسابقهٔ ویدئویی شبکه‌سازان</b>
+<div class="vc-thumb"><img src="https://i.ytimg.com/vi/-RoJ4vHByaA/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/-RoJ4vHByaA/hqdefault.jpg'" alt="داستان اریک — مسابقهٔ ویدئویی شبکه‌سازان" loading="lazy"><span class="vc-play">▶</span></div>
+<b data-en="Top 3: BNI Accelerate Video Contest: Eric's Story">داستان اریک — مسابقهٔ ویدئویی شبکه‌سازان</b>
 <small data-en="Watch on YouTube — subtitles: CC → auto-translate → Persian">تماشا در یوتیوب — زیرنویس: دکمهٔ CC ← مترجم خودکار ← فارسی</small>
 </a>
 <a class="vid-card reveal" href="https://www.youtube.com/watch?v=HtO_ed6PvI8" target="_blank" rel="noopener">
-<div class="vc-thumb"><img src="https://i.ytimg.com/vi/HtO_ed6PvI8/hqdefault.jpg" alt="داستان فرد — مسابقهٔ ویدئویی شبکه‌سازان" loading="lazy"><span class="vc-play">▶</span></div>
-<b data-en="Fred's story — Accelerate video contest">داستان فرد — مسابقهٔ ویدئویی شبکه‌سازان</b>
+<div class="vc-thumb"><img src="https://i.ytimg.com/vi/HtO_ed6PvI8/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/HtO_ed6PvI8/hqdefault.jpg'" alt="داستان فرد — مسابقهٔ ویدئویی شبکه‌سازان" loading="lazy"><span class="vc-play">▶</span></div>
+<b data-en="Top 3: BNI Accelerate Video Contest: Fred's Story">داستان فرد — مسابقهٔ ویدئویی شبکه‌سازان</b>
 <small data-en="Watch on YouTube — subtitles: CC → auto-translate → Persian">تماشا در یوتیوب — زیرنویس: دکمهٔ CC ← مترجم خودکار ← فارسی</small>
 </a>
 <a class="vid-card reveal" href="https://www.youtube.com/watch?v=l9Onxm5WaSc" target="_blank" rel="noopener">
-<div class="vc-thumb"><img src="https://i.ytimg.com/vi/l9Onxm5WaSc/hqdefault.jpg" alt="ریکاپ کنوانسیون جهانی ۲۰۲۶ — موناکو" loading="lazy"><span class="vc-play">▶</span></div>
-<b data-en="Global Convention 2026 recap — Monaco">ریکاپ کنوانسیون جهانی ۲۰۲۶ — موناکو</b>
+<div class="vc-thumb"><img src="https://i.ytimg.com/vi/l9Onxm5WaSc/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/l9Onxm5WaSc/hqdefault.jpg'" alt="ریکاپ کنوانسیون جهانی ۲۰۲۶ — موناکو" loading="lazy"><span class="vc-play">▶</span></div>
+<b data-en="BNI Global Convention 2026 Recap | Monaco">ریکاپ کنوانسیون جهانی ۲۰۲۶ — موناکو</b>
 <small data-en="Watch on YouTube — subtitles: CC → auto-translate → Persian">تماشا در یوتیوب — زیرنویس: دکمهٔ CC ← مترجم خودکار ← فارسی</small>
 </a>
 <a class="vid-card reveal" href="https://www.youtube.com/watch?v=TlOT1vNzROY" target="_blank" rel="noopener">
-<div class="vc-thumb"><img src="https://i.ytimg.com/vi/TlOT1vNzROY/hqdefault.jpg" alt="مقصد کنوانسیون جهانی ۲۰۲۸ اعلام شد" loading="lazy"><span class="vc-play">▶</span></div>
-<b data-en="The 2028 global convention destination revealed">مقصد کنوانسیون جهانی ۲۰۲۸ اعلام شد</b>
+<div class="vc-thumb"><img src="https://i.ytimg.com/vi/TlOT1vNzROY/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/TlOT1vNzROY/hqdefault.jpg'" alt="مقصد کنوانسیون جهانی ۲۰۲۸ اعلام شد" loading="lazy"><span class="vc-play">▶</span></div>
+<b data-en="The Secret Is Out: 2028 BNI Global Convention Destination Revealed">مقصد کنوانسیون جهانی ۲۰۲۸ اعلام شد</b>
 <small data-en="Watch on YouTube — subtitles: CC → auto-translate → Persian">تماشا در یوتیوب — زیرنویس: دکمهٔ CC ← مترجم خودکار ← فارسی</small>
 </a>
 <a class="vid-card reveal" href="https://www.youtube.com/watch?v=EUuWdA_8G5c" target="_blank" rel="noopener">
 <div class="vc-thumb"><img src="https://i.ytimg.com/vi/EUuWdA_8G5c/hqdefault.jpg" alt="هایلایت‌های کنفرانس ملی اندونزی ۲۰۲۶" loading="lazy"><span class="vc-play">▶</span></div>
-<b data-en="Indonesia national conference 2026 highlights">هایلایت‌های کنفرانس ملی اندونزی ۲۰۲۶</b>
+<b data-en="Highlights from the BNI Indonesia National Conference 2026 | Jakarta, Indonesia">هایلایت‌های کنفرانس ملی اندونزی ۲۰۲۶</b>
 <small data-en="Watch on YouTube — subtitles: CC → auto-translate → Persian">تماشا در یوتیوب — زیرنویس: دکمهٔ CC ← مترجم خودکار ← فارسی</small>
 </a>
 </div>
@@ -238,7 +238,7 @@ GUIDE_BODY = '''
 
 <section id="g-guide"><div class="container" style="max-width:900px">
 <span class="eyebrow reveal" data-en="01 · WHY REFERRALS WIN">۰۱ · چرا ارجاع برنده است</span>
-<h2 class="sec-title reveal" data-en="Warm introductions close <span class='grad-txt'>many times more deals</span>">معرفی گرم، <span class="grad-txt">چندین برابر</span> قرارداد می‌بندد</h2>
+<h2 class="sec-title reveal" data-en-html="Warm introductions close <span class='grad-txt'>many times more deals</span>">معرفی گرم، <span class="grad-txt">چندین برابر</span> قرارداد می‌بندد</h2>
 <p class="reveal" style="color:var(--muted);text-align:justify" data-en="Across networking ecosystems worldwide, a large share of B2B business flows through referrals — the largest global referral networks reported 17.8M referrals and $26.7B of member-generated business in recent years. In Iran the pattern is even stronger: buyers trust a shared acquaintance far more than an ad or a cold DM. The problem was never the value of referrals — it was that nobody systematized them for the Iranian market.">در اکوسیستم‌های شبکه‌سازی جهان، سهم بزرگی از کسب‌وکار B2B از مسیر ارجاع جریان می‌یابد — بزرگ‌ترین شبکه‌های ارجاع جهان در سال‌های اخیر ۱۷٫۸ میلیون ارجاع و ۲۶٫۷ میلیارد دلار کسب‌وکار اعضا را گزارش کرده‌اند. در ایران این الگو قوی‌تر است: خریدار به یک آشنای مشترک خیلی بیشتر از تبلیغ یا دایرکت سرد اعتماد می‌کند. مشکل هرگز ارزش ارجاع نبود — مشکل این بود که کسی آن را برای بازار ایران نظام‌مند نکرده بود.</p>
 <div class="stats reveal" style="margin-top:22px">
 <div class="stat"><b>۹۲٪</b><span data-en="Trust a friend's recommendation over any ad">اعتماد به توصیهٔ آشنا، بیش از هر تبلیغ</span></div>
@@ -247,7 +247,7 @@ GUIDE_BODY = '''
 </div>
 
 <span class="eyebrow reveal" data-en="02 · TOOL COMPARISON" style="display:block;margin-top:44px">۰۲ · مقایسهٔ ابزارها</span>
-<h2 class="sec-title reveal" data-en="Telegram, LinkedIn, events — <span class='grad-txt'>or a real organization?</span>">تلگرام، لینکدین، رویداد — <span class="grad-txt">یا یک سازمان واقعی؟</span></h2>
+<h2 class="sec-title reveal" data-en-html="Telegram, LinkedIn, events — <span class='grad-txt'>or a real organization?</span>">تلگرام، لینکدین، رویداد — <span class="grad-txt">یا یک سازمان واقعی؟</span></h2>
 <div class="tbl-wrap reveal" style="text-align:start;margin-top:30px">
 <table>
 <tr><th data-en="Channel">کانال</th><th data-en="Reach">دسترسی</th><th data-en="Trust">اعتماد</th><th data-en="Follow-up">پیگیری</th><th data-en="Best use">بهترین کاربرد</th></tr>
@@ -260,7 +260,7 @@ GUIDE_BODY = '''
 <p class="reveal" style="color:var(--muted);font-size:.88rem;margin-top:14px" data-en="Rule of thumb: use all of them — but never rely on a channel you do not own a rhythm inside. Telegram and LinkedIn are meeting places; a chapter is a system.">قاعده: از همه استفاده کنید — اما هیچ‌وقت روی کانالی که «ریتم» داخلش ندارید حساب باز نکنید. تلگرام و لینکدین «محل ملاقات‌اند»؛ فصل، «سیستم» است.</p>
 
 <span class="eyebrow reveal" data-en="03 · THE GAINS METHOD" style="display:block;margin-top:44px">۰۳ · روش GAINS</span>
-<h2 class="sec-title reveal" data-en="A profile that lets <span class='grad-txt'>others sell for you</span>">پروفایلی که به <span class="grad-txt">دیگران اجازهٔ فروش از طرف شما</span> می‌دهد</h2>
+<h2 class="sec-title reveal" data-en-html="A profile that lets <span class='grad-txt'>others sell for you</span>">پروفایلی که به <span class="grad-txt">دیگران اجازهٔ فروش از طرف شما</span> می‌دهد</h2>
 <p class="reveal" style="color:var(--muted);text-align:justify" data-en="GAINS = Goals, Accomplishments, Interests, Networks, Skills. A member with a complete one-page GAINS can be represented accurately by every other member — that is the difference between a business card and a referral engine. Fill the five fields below for yourself; this is the same profile the HamAfza matching engine runs on.">GAINS = اهداف، دستاوردها، علایق، شبکه‌ها، مهارت‌ها. عضوی با پروفایل GAINS کاملِ یک‌صفحه‌ای را می‌توان دقیقاً توسط هر عضو دیگری معرفی کرد — این همان تفاوتِ کارت ویزیت با موتور ارجاع است. پنج فیلد زیر را برای خودتان پر کنید؛ همین پروفایل، ورودی موتور تطبیق هم‌افزا هم هست.</p>
 <div class="gains-grid reveal">
 <div class="gains"><span class="gi">🎯</span><b data-en="Goals">اهداف</b><small data-en="Numeric: “2 distributors in Isfahan by Mehr”">عددی: «۲ توزیع‌کننده در اصفهان تا مهر»</small></div>
@@ -271,7 +271,7 @@ GUIDE_BODY = '''
 </div>
 
 <span class="eyebrow reveal" data-en="04 · THE 60-MINUTE 1-2-1" style="display:block;margin-top:44px">۰۴ · گفتگوی تک‌به‌تک ۶۰ دقیقه‌ای</span>
-<h2 class="sec-title reveal" data-en="The exact split that turns a coffee <span class='grad-txt'>into a pipeline</span>">همین تقسیم دقیق است که یک قهوه را <span class="grad-txt">به خط تولید تبدیل می‌کند</span></h2>
+<h2 class="sec-title reveal" data-en-html="The exact split that turns a coffee <span class='grad-txt'>into a pipeline</span>">همین تقسیم دقیق است که یک قهوه را <span class="grad-txt">به خط تولید تبدیل می‌کند</span></h2>
 <div class="agenda reveal">
 <div class="ag-step"><b>۵′</b><span data-en="Warm-up — human first">گرم‌کردن — اول آدم</span></div>
 <div class="ag-step"><b>۱۰′</b><span data-en="Your goals + needs, numeric">اهداف و نیازهای شما، عددی</span></div>
@@ -283,7 +283,7 @@ GUIDE_BODY = '''
 <p class="reveal" style="color:var(--muted);font-size:.88rem" data-en="The golden rule: whoever holds the meeting asks the first numeric question. The point is not coffee — it is leaving with one documented, dated commitment for both sides.">قاعدهٔ طلایی: هر که «میزبان» جلسه است، اولین سؤال عددی را او می‌پرسد. ماجرا قهوه نیست — خروجی، یک تعهد مستند و تاریخ‌دار برای هر دو طرف است.</p>
 
 <span class="eyebrow reveal" data-en="05 · OPPORTUNITY LIGHTS" style="display:block;margin-top:44px">۰۵ · چراغ‌های فرصت</span>
-<h2 class="sec-title reveal" data-en="Declare your market temperature <span class='grad-txt'>every week</span>">دمای بازار خود را <span class="grad-txt">هر هفته اعلام کنید</span></h2>
+<h2 class="sec-title reveal" data-en-html="Declare your market temperature <span class='grad-txt'>every week</span>">دمای بازار خود را <span class="grad-txt">هر هفته اعلام کنید</span></h2>
 <p class="reveal" style="color:var(--muted);text-align:justify" data-en="Before every weekly meeting, each member announces one color. That single habit is what kills referral misfires: nobody sends a hot lead to a member who is underwater this month, and nobody forgets a member who just opened a new market.">قبل از هر جلسهٔ هفتگی، هر عضو یک رنگ اعلام می‌کند. همین یک عادت است که «ارجاع سوخته» را از بین می‌برد: کسی سرنخ داغ را به عضوی که این ماه زیر آب است نمی‌فرستد و کسی عضوی را که تازه بازاری باز کرده فراموش نمی‌کند.</p>
 <div class="lights reveal">
 <div class="light-card lc-r"><span class="dot">●</span><h4 data-en="Red — not now">قرمز — فعلاً نه</h4><p data-en="Capacity is full or the market is closed. Explicitly say what you are busy with — this protects your reputation and the chapter's time.">ظرفیت پر است یا بازار بسته. بگویید مشغول چه هستید — این اعتبار شما و وقت فصل را حفظ می‌کند.</p></div>
@@ -292,7 +292,7 @@ GUIDE_BODY = '''
 </div>
 
 <span class="eyebrow reveal" data-en="06 · THE 4-TOUCH FOLLOW-UP" style="display:block;margin-top:44px">۰۶ · پیگیری ۴ تماس</span>
-<h2 class="sec-title reveal" data-en="The cycle that turns introductions <span class='grad-txt'>into contracts</span>">چرخه‌ای که معرفی‌ها را <span class="grad-txt">به قرارداد تبدیل می‌کند</span></h2>
+<h2 class="sec-title reveal" data-en-html="The cycle that turns introductions <span class='grad-txt'>into contracts</span>">چرخه‌ای که معرفی‌ها را <span class="grad-txt">به قرارداد تبدیل می‌کند</span></h2>
 <div class="tl reveal">
 <div class="tl-item"><span class="tl-day" data-en="Day 1">روز ۱</span><b data-en="Mutual introduction — with consent and a clear meeting goal">معرفی متقابل — با رضایت دو طرف و هدف مشخص جلسه</b><p data-en="The referrer writes a three-line bridge message: who you are, why this contact, one concrete reason to reply. Consent first — a referral without consent is debt, not capital.">معرف یک پیام سه‌خطی پل می‌نویسد: شما که هستید، چرا این تماس، یک دلیل مشخص برای پاسخ دادن. اول رضایت — ارجاعِ بدون رضایت، بدهی است نه سرمایه.</p></div>
 <div class="tl-item"><span class="tl-day" data-en="Day 7">روز ۷</span><b data-en="First meeting — record the other side's real needs">جلسهٔ اول — ثبت نیازهای واقعی طرف مقابل</b><p data-en="Run the 60-minute 1-2-1 from section 04. Listen more than you talk; write the needs down as numbers while they are still warm.">همان گفتگوی ۶۰ دقیقه‌ای بخش ۰۴ را اجرا کنید. بیشتر بشنوید تا حرف بزنید؛ نیازها را همان لحظه عددی بنویسید.</p></div>
@@ -301,7 +301,7 @@ GUIDE_BODY = '''
 </div>
 
 <span class="eyebrow reveal" data-en="07 · SEVEN DEADLY MISTAKES" style="display:block;margin-top:44px">۰۷ · هفت اشتباه مرگبار</span>
-<h2 class="sec-title reveal" data-en="What quietly kills <span class='grad-txt'>most networking careers</span>">چه چیزی بی‌سر‌و‌صدا <span class="grad-txt">اکثر شبکه‌سازی‌ها را می‌کشد</span></h2>
+<h2 class="sec-title reveal" data-en-html="What quietly kills <span class='grad-txt'>most networking careers</span>">چه چیزی بی‌سر‌و‌صدا <span class="grad-txt">اکثر شبکه‌سازی‌ها را می‌کشد</span></h2>
 <div class="mist reveal">
 <div class="mist-item"><div><b data-en="Selling in the first meeting">فروش در همان جلسهٔ اول</b><p data-en="A 1-2-1 is for understanding, not pitching. The deal comes in week 4, not minute 4.">تک‌به‌تک برای فهمیدن است، نه ارائه. معامله هفتهٔ چهارم اتفاق می‌افتد، نه دقیقهٔ چهارم.</p></div></div>
 <div class="mist-item"><div><b data-en="Keeping your need in your head">نگه‌داشتن نیاز در ذهن</b><p data-en="If nobody can repeat your need as a number, nobody can sell for you.">اگر هیچ‌کس نتواند نیاز شما را به‌صورت عدد تکرار کند، هیچ‌کس نمی‌تواند از طرف شما بفروشد.</p></div></div>

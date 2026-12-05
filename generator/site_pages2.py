@@ -324,7 +324,7 @@ JOIN_BODY = '''
 
 <section class="alt" id="wiz-sec"><div class="container">
 <span class="eyebrow reveal" data-en="MEMBERSHIP APPLICATION — 4 STEPS">درخواست عضویت — ۴ گام</span>
-<h2 class="sec-title reveal" data-en="A form that <span class='grad-txt'>actually knows you</span>">فرمی که واقعاً <span class="grad-txt">شما را می‌شناسد</span></h2>
+<h2 class="sec-title reveal" data-en-html="A form that <span class='grad-txt'>actually knows you</span>">فرمی که واقعاً <span class="grad-txt">شما را می‌شناسد</span></h2>
 <p class="sec-sub reveal" data-en="Four short steps, about three minutes. Your answers go straight into your GAINS profile — so the first matched introduction is already waiting when you are approved.">چهار گام کوتاه، حدود سه دقیقه. پاسخ‌های شما مستقیم وارد پروفایل GAINS تان می‌شود — تا وقتی تأیید شدید، اولین معرفیِ تطبیق‌شده همین‌طور منتظرتان باشد.
 
 <div class="wiz reveal" id="wiz">
@@ -512,7 +512,7 @@ ABOUT_BODY = '''
 <div class="grid g2">
   <div>
     <span class="eyebrow reveal" data-en="OUR STORY">داستان ما</span>
-    <h2 class="sec-title reveal" data-en="From a pattern we saw, <span class='grad-txt'>to a system we built</span>">از الگویی که دیدیم، <span class="grad-txt">به سیستمی که ساختیم</span></h2>
+    <h2 class="sec-title reveal" data-en-html="From a pattern we saw, <span class='grad-txt'>to a system we built</span>">از الگویی که دیدیم، <span class="grad-txt">به سیستمی که ساختیم</span></h2>
     <p class="reveal" style="color:var(--muted)" data-en="Iran's best B2B deals happen through introductions — global referral networks proved it for 40 years; HamAfza builds that engine for Iran.">بهترین معاملات B2B ایران از مسیر «معرفی» می‌گذرد؛ شبکه‌های ارجاع جهانی چهل سال اثباتش کرده‌اند — هم‌افزا همان موتور را برای ایران می‌سازد.</p>
   </div>
   <div>
@@ -536,7 +536,7 @@ ABOUT_BODY = '''
 
 <section class="alt"><div class="container center">
 <span class="eyebrow reveal" data-en="VALUES">ارزش‌ها</span>
-<h2 class="sec-title reveal" data-en="Four rules that <span class='grad-txt'>never bend</span>">چهار قاعده‌ای که <span class="grad-txt">هرگز نمی‌شکنند</span></h2>
+<h2 class="sec-title reveal" data-en-html="Four rules that <span class='grad-txt'>never bend</span>">چهار قاعده‌ای که <span class="grad-txt">هرگز نمی‌شکنند</span></h2>
 <div class="grid g4" style="margin-top:36px;text-align:start">
   <div class="card reveal"><div class="ic">🪑</div><h3 data-en="One seat per industry">یک صندلی برای هر صنعت</h3><p data-en="Competition stays outside; cooperation lives inside.">رقابت بیرونِ اتاق می‌ماند تا همکاری داخلش نفس بکشد.</p></div>
   <div class="card reveal"><div class="ic">🔒</div><h3 data-en="Consent before exposure">رضایت قبل از دیده‌شدن</h3><p data-en="Nothing is shared without both parties' explicit consent.">هیچ‌چیز بدون رضایت صریح هر دو طرف به اشتراک گذاشته نمی‌شود.</p></div>
@@ -547,7 +547,7 @@ ABOUT_BODY = '''
 
 <section><div class="container center">
 <span class="eyebrow reveal" data-en="THE FOUNDER">بنیان‌گذار</span>
-<h2 class="sec-title reveal" data-en="The person <span class='grad-txt'>behind HamAfza</span>">آدمِ پشتِ <span class="grad-txt">هم‌افزا</span></h2>
+<h2 class="sec-title reveal" data-en-html="The person <span class='grad-txt'>behind HamAfza</span>">آدمِ پشتِ <span class="grad-txt">هم‌افزا</span></h2>
 <div class="card reveal founder-card" style="text-align:start;margin-top:30px">
   <img class="founder-photo" src="/assets/img/amir.png" alt="امیر متفکر — بنیان‌گذار هم‌افزا" loading="lazy">
   <div style="flex:1;min-width:260px">
@@ -569,7 +569,7 @@ ABOUT_BODY = '''
 
 <section class="alt"><div class="container center">
   <div class="cta-box reveal">
-    <h2 class="sec-title" data-en="Want to build <span class='grad-txt'>with us</span>?">می‌خواهید با ما <span class="grad-txt">بسازید</span>؟</h2>
+    <h2 class="sec-title" data-en-html="Want to build <span class='grad-txt'>with us</span>?">می‌خواهید با ما <span class="grad-txt">بسازید</span>؟</h2>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px">
       <a class="btn btn-primary" href="join.html" data-en="Apply for membership →">درخواست عضویت ←</a>
       <a class="btn btn-ghost" href="contact.html" data-en="Talk to us directly">مستقیم با ما حرف بزنید</a>
@@ -583,7 +583,7 @@ CONTACT_BODY = f'''
 <style>.contact-page p{{text-align:justify;text-justify:inter-word;line-height:2}}.contact-page .card p{{color:var(--muted);font-size:.92rem}}</style>
 <header class="page-head contact-page"><div class="container">
 <span class="kicker reveal" data-en="CONTACT">تماس با ما</span>
-<h1 class="reveal" data-en="Talk to us <span class='grad-txt'>directly</span> — we answer personally">مستقیم <span class="grad-txt">با ما صحبت کنید</span> — شخصاً پاسخ می‌دهیم</h1>
+<h1 class="reveal" data-en-html="Talk to us <span class='grad-txt'>directly</span> — we answer personally">مستقیم <span class="grad-txt">با ما صحبت کنید</span> — شخصاً پاسخ می‌دهیم</h1>
 <p class="hero-sub reveal" data-en="Questions about membership, events, partnership or corporate plans? Pick the fastest channel.">سؤالی دربارهٔ عضویت، رویدادها، همکاری یا پلن‌های سازمانی دارید؟ سریع‌ترین کانال را انتخاب کنید.</p>
 </div></header>
 

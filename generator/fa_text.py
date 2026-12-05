@@ -49,8 +49,6 @@ GLOSSARY = [
     ('HBR', 'هاروارد بیزینس ریویو'),
     ('Nielsen', 'نیلسن'),
     ('LinkedIn', 'لینکدین'),
-    ('B2B', 'بی‌تو‌بی'),
-    ('B2C', 'بی‌تو‌سی'),
         ('GAINS', 'گینز'),
     ('Givers Gain', 'بده تا بگیری'),
     ('Business Builder', 'بیزینس بیلدر'),
@@ -116,13 +114,25 @@ def _scale_repl(m):
 def _fa_text(t):
     for lat, fa in GLOSSARY:        # phrase-level fixes (incl. dash-bearing) first
         t = t.replace(lat, fa)
+    # numeric ranges (16–25%, 4-6) must keep their dash — protect before dash swap
+    t = re.sub(r'(?<![A-Za-z0-9۰-۹])([0-9۰-۹]+)[–—-]([0-9۰-۹])', lambda m: m.group(1) + '\x06' + m.group(2), t)
     t = t.replace('--', '،')
     t = t.replace('—', '،').replace('–', '،')
-    return t
-    t = re.sub(r'([0-9۰-۹]+[٫\.][0-9۰-۹]+|[0-9۰-۹]+)\s*([KMBTkmbt])\s*\$', r'\$\1\2', t)
-    t = _SCALE_RE.sub(_scale_repl, t)
-    t = t.translate(_FA_DIGITS)
+    t = t.replace('\x06', '–')
+    # v2.9.2 fix: the old early-return made digit conversion dead code —
+    # Persian pages showed Latin digits. Now: protect phones/B2B-like tokens,
+    # then convert standalone numbers (incl. decimals) to Persian digits.
+    _phones = {}
+    def _ph(m):
+        k = f'\x04p{len(_phones)}\x05'
+        _phones[k] = m.group(0)
+        return k
+    t = re.sub(r'(?:\+?98|09\d{2})[\d\s\-]{8,}', _ph, t)
+    t = re.sub(r'(?<![A-Za-z0-9])[0-9]+(?:\.[0-9]+)?(?![A-Za-z0-9])',
+               lambda m: m.group(0).replace('.', '٫').translate(_FA_DIGITS), t)
     t = t.replace('%', '٪')
+    for k, v in _phones.items():
+        t = t.replace(k, v)
     return t
 
 _DESC_META = re.compile(r'description|پایگاه|هم‌افزا|شبکه‌سازی', re.I)

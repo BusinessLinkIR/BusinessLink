@@ -31,7 +31,7 @@ CANVAS_BODY = f'''
 <header class="page-head hero-full" style="background-image:url('/assets/img/hero-canvas.jpg')"><div class="container">
 <span class="kicker reveal" data-en="BUSINESS MODEL CANVAS">بوم مدل کسب‌وکار</span>
 <h1 class="reveal" data-en-html="HamAfza Business Model <span class='grad-txt'>on one page</span>">بوم مدل کسب‌وکار هم‌افزا در <span class="grad-txt">یک نگاه</span></h1>
-<p class="hero-sub reveal" data-en="The classic Osterwalder canvas, filled with the HamAfza model: nine blocks, one page — the blueprint behind Iran's largest verified B2B network.">قالب کلاسیک الکساندر اوستروالدِر، پرشده با مدل هم‌افزا: نه بلوک، یک صفحه — نقشهٔ راه بومی که پشت بزرگ‌ترین شبکهٔ اعتبارسنجی‌شدهٔ بی‌تو‌بی ایران ساخته می‌شود.</p>
+<p class="hero-sub reveal" data-en="The classic Osterwalder canvas, filled with the HamAfza model: nine blocks, one page — the blueprint behind Iran's largest verified B2B network.">قالب کلاسیک الکساندر اوستروالدِر، پرشده با مدل هم‌افزا: نه بلوک، یک صفحه — نقشهٔ راه بومی که پشت بزرگ‌ترین شبکهٔ اعتبارسنجی‌شدهٔ B2B ایران ساخته می‌شود.</p>
 </div></header>
 
 <section><div class="container" style="max-width:1240px">
@@ -50,10 +50,10 @@ CANVAS_BODY = f'''
 <div class="bmc-canvas">
 {_blk('bmc-kp', '۵', IC['kp'], 'شرکای کلیدی', 'Key Partners', 'چه کسانی شرکای کلیدی ما هستند؟ از آن‌ها چه منابع و فعالیت‌هایی به دست می‌آوریم؟', 'Who are our key partners? Which key resources do we acquire from them?', [
     ('فضاهای کار اشتراکی برای برگزاری جلسات فصل‌ها', 'Coworking spaces for chapter meetings'),
-    ('مشاوران و منتورهای تخصصی بی‌تو‌بی', 'B2B consultants and mentors'),
+    ('مشاوران و منتورهای تخصصی B2B', 'B2B consultants and mentors'),
     ('اتاق‌های بازرگانی و انجمن‌های صنعتی', 'Chambers of commerce and industry associations'),
     ('توسعه‌دهندگان نرم‌افزار برای پلتفرم تطبیق', 'Software developers for the matching platform'),
-    ('تولیدکنندگان محتوای بی‌تو‌بی (شرکای تبلیغاتی)', 'B2B content producers (advertising partners)'),
+    ('تولیدکنندگان محتوای B2B (شرکای تبلیغاتی)', 'B2B content producers (advertising partners)'),
 ])}
 {_blk('bmc-ka', '۶', IC['ka'], 'فعالیت‌های کلیدی', 'Key Activities', 'چه فعالیت‌هایی ارزش پیشنهادی ما را می‌سازند؟', 'Which key activities do our value propositions require?', [
     ('اعتبارسنجی و پذیرش اعضا', 'Member vetting and admission'),
@@ -74,7 +74,7 @@ CANVAS_BODY = f'''
     ('نتیجه‌محوری: از ارتباط تا قرارداد، نه فقط گفتگو', 'Outcome-driven: from contact to contract, not just chat'),
     ('صرفه‌جویی در زمان: تطبیق هوشمند به‌جای جستجوی کورکورانه', 'Time saved: smart matching instead of blind searching'),
     ('اعتمادپذیری: همهٔ اعضا احراز هویت و اعتبارسنجی‌شده‌اند', 'Trustworthiness: every member is verified and vetted'),
-    ('بومی‌سازی کامل: سازگار با فرهنگ تجارت بی‌تو‌بی ایران', 'Fully localized: built for Iranian B2B culture'),
+    ('بومی‌سازی کامل: سازگار با فرهنگ تجارت B2B ایران', 'Fully localized: built for Iranian B2B culture'),
 ])}
 {_blk('bmc-cr', '۴', IC['cr'], 'روابط با مشتری', 'Customer Relationships', 'هر بخش مشتری چه نوع رابطه‌ای از ما انتظار دارد؟', 'What type of relationship does each customer segment expect?', [
     ('مدیر حساب اختصاصی برای اعضای ویژه', 'Dedicated account manager for VIP members'),
@@ -89,10 +89,10 @@ CANVAS_BODY = f'''
     ('رویدادهای حضوری و لینکدین', 'In-person events and LinkedIn'),
 ])}
 {_blk('bmc-cs', '۲', IC['cs'], 'بخش‌های مشتری', 'Customer Segments', 'برای چه کسانی ارزش می‌سازیم؟ مهم‌ترین مشتریان ما چه کسانی‌اند؟', 'For whom are we creating value? Who are our most important customers?', [
-    ('صاحبان کسب‌وکارهای کوچک و متوسط و شرکت‌های بی‌تو‌بی', 'SME owners and B2B businesses'),
+    ('صاحبان کسب‌وکارهای کوچک و متوسط و شرکت‌های B2B', 'SME owners and B2B businesses'),
     ('مدیران ارشد سازمان‌ها', 'Senior executives (C-Level)'),
     ('مدیران فروش و توسعه بازار', 'Sales and business development managers'),
-    ('استارتاپ‌های بی‌تو‌بی در مرحلهٔ رشد', 'Growth-stage B2B startups'),
+    ('استارتاپ‌های B2B در مرحلهٔ رشد', 'Growth-stage B2B startups'),
     ('تأمین‌کنندگان و پیمانکاران صنعتی', 'Suppliers and industrial contractors'),
 ])}
 {_blk('bmc-cost', '۸', IC['cost'], 'ساختار هزینه‌ها', 'Cost Structure', 'مهم‌ترین هزینه‌های ذاتی مدل کدام‌اند؟', 'What are the most important costs inherent in our business model?', [
@@ -105,7 +105,7 @@ CANVAS_BODY = f'''
     ('اشتراک عضویت در سه سطح: شروع، رشد و پیشرو', 'Membership subscription in three tiers: Start, Grow, Lead'),
     ('کارمزد موفقیت: درصدی از قراردادهای نهایی‌شده', 'Success fee: a percentage of closed deals'),
     ('اسپانسری رویدادها: فروش جایگاه به برندها', 'Event sponsorship: paid placements for brands'),
-    ('خدمات مشاورهٔ اختصاصی بی‌تو‌بی', 'Dedicated B2B consulting services'),
+    ('خدمات مشاورهٔ اختصاصی B2B', 'Dedicated B2B consulting services'),
 ])}
 </div>
 </div>
