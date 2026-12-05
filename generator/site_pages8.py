@@ -42,7 +42,7 @@ CANVAS_BODY = f'''
 <div class="bmc-meta">
 <div><span data-en="Designed for">طراحی‌شده برای</span><b data-en="HamAfza (BusinessLink.ir)">هم‌افزا (BusinessLink.ir)</b></div>
 <div><span data-en="Designed by">طراح</span><b data-en="Amir Motefaker">امیر متفکر</b></div>
-<div><span data-en="Date">تاریخ</span><b>آذر ۱۴۰۵</b></div>
+<div><span data-en="Date">تاریخ</span><b data-en="Azar 1405">آذر ۱۴۰۵</b></div>
 <div><span data-en="Version">نسخه</span><b>۲٫۹</b></div>
 </div>
 </div>
@@ -111,13 +111,13 @@ CANVAS_BODY = f'''
 </div>
 
 <div class="bmc-legend reveal">
-<span><i class="lg lg-l"></i> سمت راست بوم: ماشین اجرا (شرکا، فعالیت‌ها، منابع)</span>
-<span><i class="lg lg-c"></i> قلب بوم: ارزش پیشنهادی</span>
-<span><i class="lg lg-r"></i> سمت چپ بوم: مشتری (بخش‌ها، کانال‌ها، روابط)</span>
-<span><i class="lg lg-b"></i> پایین بوم: تراز مالی (هزینه و درآمد)</span>
+<span><i class="lg lg-l"></i><span data-en="Right side — the execution machine (partners, activities, resources)">سمت راست بوم: ماشین اجرا (شرکا، فعالیت‌ها، منابع)</span></span>
+<span><i class="lg lg-c"></i><span data-en="Heart of the canvas — the value proposition">قلب بوم: ارزش پیشنهادی</span></span>
+<span><i class="lg lg-r"></i><span data-en="Left side — the customer (segments, channels, relations)">سمت چپ بوم: مشتری (بخش‌ها، کانال‌ها، روابط)</span></span>
+<span><i class="lg lg-b"></i><span data-en="Bottom — the financial balance (cost &amp; revenue)">پایین بوم: تراز مالی (هزینه و درآمد)</span></span>
 </div>
 
-<p class="hero-sub reveal" style="max-width:840px">شماره‌های هر بلوک، ترتیب پیشنهادی پر کردن بوم است: از ارزش پیشنهادی شروع کنید، به مشتری برسید، بعد ماشین اجرا و در پایان تراز مالی. تفصیل هر بلوک، با اعداد و برنامهٔ زمانی، در صفحهٔ بیزینس پلن آمده است.</p>
+<p class="hero-sub reveal" style="max-width:840px" data-en="The numbers in each block suggest the order to fill the canvas in: start with the value proposition, reach the customer, then the execution machine and finally the financial balance. The detail of each block, with numbers and a timeline, is on the business-plan page.">شماره‌های هر بلوک، ترتیب پیشنهادی پر کردن بوم است: از ارزش پیشنهادی شروع کنید، به مشتری برسید، بعد ماشین اجرا و در پایان تراز مالی. تفصیل هر بلوک، با اعداد و برنامهٔ زمانی، در صفحهٔ بیزینس پلن آمده است.</p>
 <div class="hero-cta reveal" style="margin-top:10px">
 <a class="btn btn-primary" href="business.html" data-en="Read the full business plan →">مشاهدهٔ بیزینس پلن کامل ←</a>
 <a class="btn btn-ghost" href="join.html" data-en="Membership tiers">سطوح عضویت</a>

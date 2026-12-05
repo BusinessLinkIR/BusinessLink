@@ -31,10 +31,10 @@ CHAPTERS_BODY = f'''
 <div class="tbl-wrap reveal" style="text-align:start;margin-top:34px">
 <table>
 <tr><th data-en="Chapter">فصل</th><th data-en="City">شهر</th><th data-en="Meets">جلسه</th><th data-en="Seats">صندلی</th><th data-en="Sample industries (illustrative)">صنایع نمونه (تصویری)</th></tr>
-<tr><td><b>فصل ثابت‌قدم</b></td><td data-en="Tehran">تهران</td><td data-en="Tuesdays · 60 min">سه‌شنبه‌ها · ۶۰ دقیقه</td><td data-en="20 founding seats">۲۰ صندلی مؤسس</td><td data-en="Marketing taken · Legal open">مارکتینگ: پر · حقوقی: آزاد</td></tr>
-<tr><td><b>فصل هم‌مسیر</b></td><td data-en="Tehran (online-first)">تهران (اول آنلاین)</td><td data-en="Thursdays · 60 min">پنج‌شنبه‌ها · ۶۰ دقیقه</td><td data-en="20 founding seats">۲۰ صندلی مؤسس</td><td data-en="IT taken · Logistics open">فناوری اطلاعات: پر · لجستیک: آزاد</td></tr>
-<tr><td><b>فصل به‌ساز</b></td><td data-en="Isfahan">اصفهان</td><td data-en="Online pilot">پایلوت آنلاین</td><td data-en="16 founding seats">۱۶ صندلی مؤسس</td><td data-en="Manufacturing open">تولید: آزاد</td></tr>
-<tr><td><b>فصل پارس‌تجارت</b></td><td data-en="Shiraz">شیراز</td><td data-en="Online pilot">پایلوت آنلاین</td><td data-en="16 founding seats">۱۶ صندلی مؤسس</td><td data-en="Distribution open">توزیع: آزاد</td></tr>
+<tr><td><b data-en="Sabet-Ghadam Chapter">فصل ثابت‌قدم</b></td><td data-en="Tehran">تهران</td><td data-en="Tuesdays · 60 min">سه‌شنبه‌ها · ۶۰ دقیقه</td><td data-en="20 founding seats">۲۰ صندلی مؤسس</td><td data-en="Marketing taken · Legal open">مارکتینگ: پر · حقوقی: آزاد</td></tr>
+<tr><td><b data-en="Ham-Masir Chapter">فصل هم‌مسیر</b></td><td data-en="Tehran (online-first)">تهران (اول آنلاین)</td><td data-en="Thursdays · 60 min">پنج‌شنبه‌ها · ۶۰ دقیقه</td><td data-en="20 founding seats">۲۰ صندلی مؤسس</td><td data-en="IT taken · Logistics open">فناوری اطلاعات: پر · لجستیک: آزاد</td></tr>
+<tr><td><b data-en="Beh-Saz Chapter">فصل به‌ساز</b></td><td data-en="Isfahan">اصفهان</td><td data-en="Online pilot">پایلوت آنلاین</td><td data-en="16 founding seats">۱۶ صندلی مؤسس</td><td data-en="Manufacturing open">تولید: آزاد</td></tr>
+<tr><td><b data-en="Pars-Tejarat Chapter">فصل پارس‌تجارت</b></td><td data-en="Shiraz">شیراز</td><td data-en="Online pilot">پایلوت آنلاین</td><td data-en="16 founding seats">۱۶ صندلی مؤسس</td><td data-en="Distribution open">توزیع: آزاد</td></tr>
 </table>
 </div>
 <p class="reveal" style="color:var(--dim);font-size:.8rem;margin-top:10px" data-en="This is the published draft plan, not a claim of current operation — real seat status is updated weekly.">این برنامهٔ پیش‌نویسِ منتشرشده است، نه ادعای فعالیت جاری — وضعیت واقعی صندلی‌ها هر هفته به‌روز می‌شود.</p>
@@ -254,7 +254,7 @@ GUIDE_BODY = '''
 <tr><td data-en="Telegram groups">گروه‌های تلگرامی</td><td class="yes">✓✓</td><td class="no">✗</td><td class="no">✗</td><td data-en="Broadcasting, quick answers">اطلاع‌رسانی، پاسخ سریع</td></tr>
 <tr><td data-en="LinkedIn">لینکدین</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✗</td><td data-en="Personal brand, credibility">برند شخصی، اعتبار</td></tr>
 <tr><td data-en="One-off events">رویدادهای یک‌باره</td><td class="yes">✓</td><td class="yes">✓✓</td><td class="no">✗</td><td data-en="First contact">تماس اول</td></tr>
-<tr><td><b>هم‌افزا</b></td><td class="yes">✓✓</td><td class="yes">✓✓✓</td><td class="yes">✓✓✓</td><td data-en="Weekly referral engine">موتور هفتگی ارجاع</td></tr>
+<tr><td><b data-en="HamAfza">هم‌افزا</b></td><td class="yes">✓✓</td><td class="yes">✓✓✓</td><td class="yes">✓✓✓</td><td data-en="Weekly referral engine">موتور هفتگی ارجاع</td></tr>
 </table>
 </div>
 <p class="reveal" style="color:var(--muted);font-size:.88rem;margin-top:14px" data-en="Rule of thumb: use all of them — but never rely on a channel you do not own a rhythm inside. Telegram and LinkedIn are meeting places; a chapter is a system.">قاعده: از همه استفاده کنید — اما هیچ‌وقت روی کانالی که «ریتم» داخلش ندارید حساب باز نکنید. تلگرام و لینکدین «محل ملاقات‌اند»؛ فصل، «سیستم» است.</p>

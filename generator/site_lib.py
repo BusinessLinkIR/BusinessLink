@@ -325,15 +325,21 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 .tl-item::before{content:"";position:absolute;inset-inline-start:-26px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
 .tl-item h3{font-size:1.02rem;margin-bottom:6px}
 .tl-item p{color:var(--muted);font-size:.92rem}
-.price{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px 26px}
-.price.featured{border-color:rgba(133,206,209,.5);background:linear-gradient(170deg,rgba(133,206,209,.12),var(--surface) 55%)}
+.price{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px 26px;transition:transform .25s,box-shadow .25s,border-color .25s;display:flex;flex-direction:column}
+.price:hover{transform:translateY(-6px);border-color:#85ced1;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.price.featured{border:1.5px solid transparent;background:linear-gradient(170deg,rgba(133,206,209,.14),rgba(133,206,209,0) 42%) padding-box,var(--surface) padding-box,linear-gradient(160deg,#4FA8F8,#85ced1) border-box}
+.price.featured .per{color:#9FB2CC}
+.price.featured li{color:#C7D3E2}
 .price .pbadge{position:absolute;top:-13px;inset-inline-start:50%;transform:translateX(50%);background:var(--grad);color:#04121C;font-size:.75rem;font-weight:800;padding:4px 16px;border-radius:100px;white-space:nowrap}
 html[dir="ltr"] .price .pbadge{transform:translateX(-50%)}
-.price h3{font-size:1.15rem;margin-bottom:4px}
-.price .amount{font-size:1.9rem;font-weight:900;margin:10px 0 2px}
-.price .per{color:var(--dim);font-size:.8rem;margin-bottom:16px}
+.price h3{font-size:1.15rem;font-weight:900;margin-bottom:4px;white-space:nowrap}
+.price .amount{font-size:1.45rem;font-weight:900;margin:10px 0 2px;white-space:nowrap}
+.price .amount small{font-size:.78rem;font-weight:700;color:var(--muted)}
+.price .per{color:var(--dim);font-size:.8rem;margin-bottom:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .price ul{list-style:none;margin-bottom:20px}
-.price li{padding:7px 0;color:var(--muted);font-size:.9rem;border-bottom:1px dashed var(--line)}
+.price li{display:flex;gap:9px;align-items:flex-start;padding:8px 0;color:var(--muted);font-size:.9rem;border-bottom:1px dashed var(--line);line-height:1.8}
+.price li::before{content:"\2714";color:#2DD4A8;font-size:.8rem;font-weight:900;flex:none;margin-top:2px}
+.price .btn{margin-top:auto}
 .price li:last-child{border-bottom:none}
 .price li::before{content:"✓ ";color:var(--accText);font-weight:900}
 .contact-card{display:flex;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 24px;transition:.2s}
@@ -341,7 +347,7 @@ html[dir="ltr"] .price .pbadge{transform:translateX(-50%)}
 .contact-card .ic{font-size:1.7rem}
 .contact-card b{display:block;margin-bottom:3px}
 .contact-card span{color:var(--muted);font-size:.88rem;direction:ltr;unicode-bidi:embed}
-@media(max-width:960px){.nav-links{display:none;position:absolute;top:100%;inset-inline:0;background:var(--bg2);border-bottom:1px solid var(--line);flex-direction:column;padding:14px 20px;gap:6px}
+@media(max-width:960px){.nav-links{display:none;position:absolute;top:100%;inset-inline:0;background:var(--bg2);border-bottom:1px solid var(--line);flex-direction:column;padding:14px 20px;gap:6px}}
 /* ---- why page: synergy formula + quiz + faq ---- */
 .syn-grid{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:34px}
 .syn-node{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 28px;display:grid;place-items:center;gap:8px;font-size:2rem;min-width:130px}
@@ -354,17 +360,15 @@ html[dir="ltr"] .price .pbadge{transform:translateX(-50%)}
 .syn-op{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;font-size:1.6em;font-weight:900;line-height:1}
 .quiz label{display:flex;align-items:flex-start;gap:12px;color:var(--txt);font-weight:800;font-size:1rem;cursor:pointer;line-height:1.8;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:10px;transition:.2s}
 .quiz label:hover{border-color:#85ced1}
-.quiz input{width:20px;height:20px;accent-color:#85ced1;margin-top:4px;flex:none}
+.quiz input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:2px solid var(--line);border-radius:7px;flex:none;margin-top:5px;display:grid;place-items:center;transition:.15s;background:var(--surface);cursor:pointer}.quiz input:checked{background:linear-gradient(135deg,#4FA8F8,#85ced1);border-color:transparent}.quiz input:checked::after{content:"✓ ";color:#fff;font-size:15px;font-weight:900;line-height:1}.quiz label:has(input:checked){border-color:#85ced1;background:color-mix(in srgb,#85ced1 8%,var(--surface2))}.quiz-act{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:4px}
 .quiz-hint{background:color-mix(in srgb,#4FA8F8 10%,var(--surface2));border:1px solid color-mix(in srgb,#4FA8F8 35%,var(--line));border-radius:12px;padding:11px 16px;font-size:.85rem;font-weight:700;color:var(--muted);line-height:1.9;margin-bottom:16px}
-.quiz-act{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:18px;text-align:center}
-.quiz input{width:18px;height:18px;accent-color:#85ced1;margin-top:5px;flex:none}
 .faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
 .faq summary{padding:14px 18px;cursor:pointer;font-weight:700;font-size:.95rem;list-style:none}
 .faq summary::before{content:"▾";color:var(--accText);margin-inline-end:10px}
 .faq details[open] summary{color:var(--accText)}
 .faq details p{padding:0 18px 16px;color:var(--muted);font-size:.9rem;text-align:justify}
 @media(max-width:960px){.syn-grid{gap:8px}.syn-node{min-width:100px;padding:16px 18px}}
-.nav-links.open{display:flex}
+@media(max-width:960px){.nav-links.open{display:flex}
 .burger{display:block}
 .nav-cta .btn{display:none}}
 /* ---- v2.9: Business Model Canvas — classic Osterwalder poster board ---- */
@@ -476,6 +480,16 @@ JS = '''
       if(!el.dataset.faph){el.dataset.faph=el.getAttribute('placeholder')}
       el.setAttribute('placeholder',l==='fa'?el.dataset.faph:el.getAttribute('data-en-ph'));
     });
+    // v2.9.3: lang-neutral digits — static Persian digits become Latin in EN mode,
+    // original text restored in FA mode (works site-wide, listeners untouched)
+    var DM={'\u06F0':'0','\u06F1':'1','\u06F2':'2','\u06F3':'3','\u06F4':'4','\u06F5':'5','\u06F6':'6','\u06F7':'7','\u06F8':'8','\u06F9':'9','\u066B':'.','\u066C':',','\u066A':'%'};
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),tn;
+    while((tn=w.nextNode())){
+      var pp=tn.parentElement;
+      if(pp&&pp.closest&&pp.closest('script,style'))continue;
+      if(tn.__orig===undefined){tn.__orig=tn.data}
+      tn.data=(l==='en')?tn.__orig.replace(/[\u06F0-\u06F9\u066B\u066C\u066A]/g,function(c){return DM[c]||c}):tn.__orig;
+    }
     var lb=document.getElementById('langBtn');
     if(lb) lb.textContent = l==='fa' ? 'فا' : 'EN';
   }
@@ -561,6 +575,8 @@ JS = '''
 })();
 '''
 
+SITE_VER = "2.9.3"  # bump on every release — asset cache-busting
+
 def head(title_fa, desc_fa, path, ogtype='website', extra_jsonld=''):
     return f'''<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -592,7 +608,7 @@ def head(title_fa, desc_fa, path, ogtype='website', extra_jsonld=''):
 <meta name="twitter:description" content="{desc_fa}">
 <meta name="twitter:image" content="{SITE}/og-image.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-<link rel="stylesheet" href="/assets/style.css?v=2.9">
+<link rel="stylesheet" href="/assets/style.css?v={SITE_VER}">
 {extra_jsonld}'''
 
 ORG_JSONLD = '''<script type="application/ld+json">
@@ -751,7 +767,7 @@ def page(title_fa, desc_fa, path, body, ogtype='website', extra_jsonld=''):
 {body}
 </main>
 {footer()}
-<script src="/assets/app.js?v=2.9" defer></script>
+<script src="/assets/app.js?v={SITE_VER}" defer></script>
 <noscript><style>.reveal{{opacity:1;transform:none}}</style></noscript>
 </body>
 </html>'''

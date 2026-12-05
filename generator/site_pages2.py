@@ -240,26 +240,32 @@ JOIN_BODY = '''
     <div class="pbadge" data-en="MOST POPULAR — LIMITED">محبوب‌ترین — ظرفیت محدود</div>
     <h3 data-en="Founding Member">عضو مؤسس</h3>
     <div class="amount" data-en="Free in pilot">رایگان در پایلوت</div>
-    <div class="per" data-en="First 100 members · invitation &amp; review only">۱۰۰ عضو اول · فقط دعوت و بررسی</div>
+    <div class="per" data-en="First 100 · invite only">۱۰۰ عضو اول · فقط با دعوت</div>
     <ul>
       <li data-en="Free matchmaking &amp; targeted introductions during pilot">تطبیق و معرفی هدفمند رایگان در پایلوت</li>
       <li data-en="Industry-exclusive seat in your city chapter">صندلی انحصاری صنعت در فصل شهر شما</li>
       <li data-en="Weekly chapter meetings + all events free">جلسات هفتگی + همهٔ رویدادها رایگان</li>
       <li data-en="Direct role in shaping culture &amp; standards">نقش مستقیم در شکل‌گیری فرهنگ و استانداردها</li>
       <li data-en="Founding-member badge, forever">نشانِ عضو مؤسس، برای همیشه</li>
+      <li data-en="Full access to the HamAfza Academy">دسترسی کامل به آکادمی هم‌افزا</li>
+      <li data-en="Priority seat selection for your industry">اولویت در انتخاب صندلی صنعت</li>
+      <li data-en="Invitation to the founders&#39; private session">دعوت به نشست خصوصی بنیان‌گذارها</li>
     </ul>
     <a class="btn btn-primary" style="width:100%;justify-content:center" href="#wiz" data-en="Apply for the founding seat →">درخواست صندلی مؤسس ←</a>
   </div>
   <div class="price reveal">
     <h3 data-en="Start">شروع</h3>
     <div class="amount">۴<small data-en="M toman / month"> میلیون تومان / ماه</small></div>
-    <div class="per" data-en="Enter the room: the weekly ritual">ورود به اتاق: آیین هفتگی</div>
+    <div class="per" data-en="Enter the weekly ritual">ورود به آیین هفتگی</div>
     <ul>
       <li data-en="Seat in your city chapter">صندلی در فصل شهر شما</li>
       <li data-en="Weekly referral meetings">جلسات هفتگی ارجاع</li>
       <li data-en="Verified profile in the member directory">پروفایل اعتبارسنجی‌شده در دایرکتوری</li>
       <li data-en="Members-only Telegram group">گروه تلگرامی اختصاصی اعضا</li>
       <li data-en="All monthly events">همهٔ رویدادهای ماهانه</li>
+      <li data-en="Weekly opportunity lights">چراغ‌های فرصت هفتگی</li>
+      <li data-en="Community Q&amp;A access">شرکت در پرسش‌وپاسخ جامعه</li>
+      <li data-en="Onboarding session to get started fast">جلسهٔ آنبوردینگ برای شروع سریع</li>
     </ul>
     <a class="btn btn-ghost" style="width:100%;justify-content:center" href="#wiz" data-en="Apply →">ثبت درخواست ←</a>
   </div>
@@ -267,26 +273,32 @@ JOIN_BODY = '''
     <div class="pbadge" data-en="RECOMMENDED">پیشنهاد ما</div>
     <h3 data-en="Grow">رشد</h3>
     <div class="amount">۸<small data-en="M toman / month"> میلیون تومان / ماه</small></div>
-    <div class="per" data-en="The plan's baseline scenario — full matching engine">سناریوی پایهٔ بیزینس پلن — موتور کامل تطبیق</div>
+    <div class="per" data-en="The full matching engine">موتور کامل تطبیق</div>
     <ul>
       <li data-en="Everything in Start">همهٔ امکانات شروع</li>
       <li data-en="Smart matching by algorithm + Hamivar team">تطبیق هوشمند: الگوریتم + تیم همیار</li>
       <li data-en="One structured 1-2-1 per month, matched for you">یک گفتگوی تک‌به‌تک ساختارمند در ماه</li>
       <li data-en="Quarterly opportunity-progress reports">گزارش دوره‌ای پیشرفت فرصت‌ها</li>
       <li data-en="Academy access for 2 people">دسترسی آکادمی برای ۲ نفر</li>
+      <li data-en="Weekly opportunity lights + archive">چراغ‌های فرصت هفتگی + آرشیو</li>
+      <li data-en="Direct introductions to key members">معرفی مستقیم به اعضای کلیدی</li>
+      <li data-en="Top ranking in directory search">رتبهٔ برتر در جست‌وجوی دایرکتوری</li>
     </ul>
     <a class="btn btn-primary" style="width:100%;justify-content:center" href="#wiz" data-en="Apply →">ثبت درخواست ←</a>
   </div>
   <div class="price reveal">
     <h3 data-en="Lead">پیشرو</h3>
     <div class="amount">۱۲<small data-en="M toman / month"> میلیون تومان / ماه</small></div>
-    <div class="per" data-en="Maximum visibility and support">بیشترین دیده‌شدن و پشتیبانی</div>
+    <div class="per" data-en="Maximum visibility">بیشترین دیده‌شدن</div>
     <ul>
       <li data-en="Everything in Grow">همهٔ امکانات رشد</li>
       <li data-en="Priority in the matching queue">اولویت در صف تطبیق</li>
       <li data-en="Dedicated account manager">مدیر حساب اختصاصی</li>
       <li data-en="Featured profile + event speaking slot">پروفایل ویژه + جایگاه ارائه در رویداد</li>
       <li data-en="Private industry sessions">نشست‌های خصوصی صنایع</li>
+      <li data-en="Quarterly targeted introduction campaign">کمپین معرفی هدفمند فصلی</li>
+      <li data-en="Your industry&#39;s competitive report">گزارش رقابتی صنعت شما</li>
+      <li data-en="Academy access for 5 people">دسترسی آکادمی برای ۵ نفر</li>
     </ul>
     <a class="btn btn-ghost" style="width:100%;justify-content:center" href="#wiz" data-en="Apply →">ثبت درخواست ←</a>
   </div>
@@ -302,7 +314,7 @@ JOIN_BODY = '''
 
 <div class="tier-note reveal">
 <div>💡</div>
-<p><b>اعداد، سناریوی بیزینس پلن هستند:</b> حق عضویت سه سطح برای پوشش هزینه‌های ثابت طراحی شده و مبلغ نهایی هر سطح پس از مصاحبهٔ اعتبارسنجی و متناسب با ظرفیت کسب‌وکار شما قطعی می‌شود. برای شرکت‌ها و هلدینگ‌ها، <a class="author-link" href="contact.html">صندلی سازمانی</a> (~۳۰۰ میلیون تومان در سال، سناریو) هم موجود است.</p>
+<p data-en-html="<b>The numbers are the business-plan scenario:</b> the three tiers are designed to cover fixed costs; the final amount of each tier is set after the validation interview, in proportion to your business capacity. For companies and holdings, a <a class='author-link' href='contact.html'>corporate seat</a> (~300M toman/year, scenario) is also available."><b>اعداد، سناریوی بیزینس پلن هستند:</b> حق عضویت سه سطح برای پوشش هزینه‌های ثابت طراحی شده و مبلغ نهایی هر سطح پس از مصاحبهٔ اعتبارسنجی و متناسب با ظرفیت کسب‌وکار شما قطعی می‌شود. برای شرکت‌ها و هلدینگ‌ها، <a class="author-link" href="contact.html">صندلی سازمانی</a> (~۳۰۰ میلیون تومان در سال، سناریو) هم موجود است.</p>
 </div>
 
 <div class="cmp-wrap reveal" style="margin-top:10px">
@@ -312,11 +324,11 @@ JOIN_BODY = '''
 <tr><td data-en="Industry-exclusive seat">صندلی انحصاری صنعت</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td></tr>
 <tr><td data-en="Weekly referral meetings">جلسات هفتگی ارجاع</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td></tr>
 <tr><td data-en="Verified member profile">پروفایل اعتبارسنجی‌شده</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td></tr>
-<tr><td data-en="Smart matching (algorithm + Hamivar)">تطبیق هوشمند (الگوریتم + همیار)</td><td class="yes">✔</td><td class="no">—</td><td class="yes">✔</td><td class="yes">✔</td></tr>
-<tr><td data-en="Monthly matched 1-2-1">تک‌به‌تک ماهانهٔ تطبیق‌شده</td><td class="no">—</td><td class="no">—</td><td class="yes">✔</td><td class="yes">✔</td></tr>
-<tr><td data-en="Opportunity-progress reports">گزارش پیشرفت فرصت‌ها</td><td class="no">—</td><td class="no">—</td><td class="yes">✔</td><td class="yes">✔</td></tr>
-<tr><td data-en="Dedicated account manager">مدیر حساب اختصاصی</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes">✔</td></tr>
-<tr><td data-en="Featured profile &amp; speaking slot">پروفایل ویژه + ارائه در رویداد</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes">✔</td></tr>
+<tr><td data-en="Smart matching (algorithm + Hamivar)">تطبیق هوشمند (الگوریتم + همیار)</td><td class="yes">✔</td><td class="no">✗</td><td class="yes">✔</td><td class="yes">✔</td></tr>
+<tr><td data-en="Monthly matched 1-2-1">تک‌به‌تک ماهانهٔ تطبیق‌شده</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✔</td><td class="yes">✔</td></tr>
+<tr><td data-en="Opportunity-progress reports">گزارش پیشرفت فرصت‌ها</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✔</td><td class="yes">✔</td></tr>
+<tr><td data-en="Dedicated account manager">مدیر حساب اختصاصی</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✔</td></tr>
+<tr><td data-en="Featured profile &amp; speaking slot">پروفایل ویژه + ارائه در رویداد</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✔</td></tr>
 </tbody>
 </table>
 </div>
@@ -345,10 +357,10 @@ JOIN_BODY = '''
 <h4 data-en="Step 1 — Who are you?">گام ۱ — شما چه کسی هستید؟</h4>
 <div class="wiz-grid">
 <div><label data-en="Full name *">نام و نام خانوادگی *</label><input id="wName" type="text" placeholder="مثلاً: رضا محمدی" data-en-ph="e.g. Reza Mohammadi"></div>
-<div><label data-en="Your role *">نقش شما *</label><select id="wRole"><option value="">انتخاب کنید</option><option>صاحب کسب‌وکار</option><option>مدیر فروش و توسعهٔ بازار</option><option>مدیر ارشد سازمان</option><option>کارشناس ارشد</option><option>سایر</option></select></div>
+<div><label data-en="Your role *">نقش شما *</label><select id="wRole"><option value="" data-en="Select…">انتخاب کنید</option><option data-en="Business owner">صاحب کسب‌وکار</option><option data-en="Sales & BD manager">مدیر فروش و توسعهٔ بازار</option><option data-en="Senior executive">مدیر ارشد سازمان</option><option data-en="Senior specialist">کارشناس ارشد</option><option data-en="Other">سایر</option></select></div>
 <div><label data-en="City *">شهر *</label><input id="wCity" type="text" placeholder="مثلاً: تهران" data-en-ph="e.g. Tehran"></div>
 <div><label data-en="Mobile number *">شمارهٔ موبایل *</label><input id="wPhone" type="tel" inputmode="tel" placeholder="۰۹۱۲ ۳۴۵ ۶۷۸۹" data-en-ph="0912 345 6789" dir="ltr" style="text-align:end"></div>
-<div class="full"><label data-en="Best time to call">بهترین زمان برای تماس</label><select id="wCallTime"><option value="">فرقی نمی‌کند</option><option>صبح (۹ تا ۱۲)</option><option>ظهر (۱۲ تا ۱۵)</option><option>عصر (۱۵ تا ۱۹)</option></select></div>
+<div class="full"><label data-en="Best time to call">بهترین زمان برای تماس</label><select id="wCallTime"><option value="" data-en="No preference">فرقی نمی‌کند</option><option data-en="Morning (9–12)">صبح (۹ تا ۱۲)</option><option data-en="Noon (12–15)">ظهر (۱۲ تا ۱۵)</option><option data-en="Evening (15–19)">عصر (۱۵ تا ۱۹)</option></select></div>
 </div>
 </div>
 
@@ -356,9 +368,9 @@ JOIN_BODY = '''
 <h4 data-en="Step 2 — Your business">گام ۲ — کسب‌وکار شما</h4>
 <div class="wiz-grid">
 <div><label data-en="Company name *">نام شرکت / کسب‌وکار *</label><input id="wBiz" type="text" placeholder="مثلاً: فولاد گستر پارس" data-en-ph="e.g. Foolad Gostar Pars"></div>
-<div><label data-en="Industry *">صنعت *</label><select id="wInd"><option value="">انتخاب کنید</option><option>تولید و صنعت</option><option>پیمانکاری و ساختمان</option><option>فولاد و فلزات</option><option>پلاستیک و بسته‌بندی</option><option>شیمیایی و روسازی</option><option>غذایی و کشاورزی</option><option>پوشاک و نساجی</option><option>فناوری اطلاعات و نرم‌افزار</option><option>تبلیغات و برندینگ</option><option>لجستیک و حمل‌ونقل</option><option>واردات و صادرات</option><option>تجهیزات پزشکی</option><option>مالی و سرمایه‌گذاری</option><option>خدمات مهندسی</option><option>انرژی و برق</option><option>آموزش</option><option>سایر</option></select></div>
+<div><label data-en="Industry *">صنعت *</label><select id="wInd"><option value="" data-en="Select…">انتخاب کنید</option><option data-en="Manufacturing & industry">تولید و صنعت</option><option data-en="Contracting & construction">پیمانکاری و ساختمان</option><option data-en="Steel & metals">فولاد و فلزات</option><option data-en="Plastics & packaging">پلاستیک و بسته‌بندی</option><option data-en="Chemicals & paving">شیمیایی و روسازی</option><option data-en="Food & agriculture">غذایی و کشاورزی</option><option data-en="Apparel & textiles">پوشاک و نساجی</option><option data-en="IT & software">فناوری اطلاعات و نرم‌افزار</option><option data-en="Advertising & branding">تبلیغات و برندینگ</option><option data-en="Logistics & transport">لجستیک و حمل‌ونقل</option><option data-en="Import & export">واردات و صادرات</option><option data-en="Medical equipment">تجهیزات پزشکی</option><option data-en="Finance & investment">مالی و سرمایه‌گذاری</option><option data-en="Engineering services">خدمات مهندسی</option><option data-en="Energy & power">انرژی و برق</option><option data-en="Education">آموزش</option><option data-en="Other">سایر</option></select></div>
 <div><label data-en="Years active">سال شروع فعالیت</label><input id="wYears" type="text" inputmode="numeric" placeholder="مثلاً: ۱۳۹۷" data-en-ph="e.g. 1397"></div>
-<div><label data-en="Team size">اندازهٔ تیم</label><select id="wTeam"><option value="">انتخاب کنید</option><option>۱ تا ۵ نفر</option><option>۶ تا ۲۰ نفر</option><option>۲۱ تا ۵۰ نفر</option><option>بیش از ۵۰ نفر</option></select></div>
+<div><label data-en="Team size">اندازهٔ تیم</label><select id="wTeam"><option value="" data-en="Select…">انتخاب کنید</option><option data-en="1–5 people">۱ تا ۵ نفر</option><option data-en="6–20 people">۶ تا ۲۰ نفر</option><option data-en="21–50 people">۲۱ تا ۵۰ نفر</option><option data-en="50+ people">بیش از ۵۰ نفر</option></select></div>
 <div class="full"><label data-en="Website / Instagram (optional)">وب‌سایت یا اینستاگرام (اختیاری)</label><input id="wWeb" type="text" placeholder="مثلاً: company.ir" data-en-ph="e.g. company.ir" dir="ltr" style="text-align:end"></div>
 </div>
 </div>
@@ -383,14 +395,14 @@ JOIN_BODY = '''
 <div class="wiz-pane" data-s="4">
 <h4 data-en="Step 4 — Your tier and weekly seat">گام ۴ — سطح عضویت و صندلی هفتگی</h4>
 <div class="tier-pick" id="wTier">
-<label class="tier-opt"><input type="radio" name="tier" value="عضو مؤسس (پایلوت)" checked><b>مؤسس — رایگان در پایلوت</b><span data-en="If your industry seat is free — review required">اگر صندلی صنعت شما آزاد باشد — نیازمند بررسی</span></label>
-<label class="tier-opt"><input type="radio" name="tier" value="شروع (۴ میلیون تومان/ماه)"><b>شروع — ۴ میلیون تومان/ماه</b><span data-en="The weekly ritual + verified profile">آیین هفتگی + پروفایل اعتبارسنجی‌شده</span></label>
-<label class="tier-opt"><input type="radio" name="tier" value="رشد (۸ میلیون تومان/ماه)"><b>رشد — ۸ میلیون تومان/ماه</b><span data-en="Full matching engine — recommended">موتور کامل تطبیق — پیشنهاد ما</span></label>
-<label class="tier-opt"><input type="radio" name="tier" value="پیشرو (۱۲ میلیون تومان/ماه)"><b>پیشرو — ۱۲ میلیون تومان/ماه</b><span data-en="Maximum visibility and support">بیشترین دیده‌شدن و پشتیبانی</span></label>
+<label class="tier-opt"><input type="radio" name="tier" value="عضو مؤسس (پایلوت)" checked><b data-en="Founding — free in pilot">مؤسس — رایگان در پایلوت</b><span data-en="If your industry seat is free — review required">اگر صندلی صنعت شما آزاد باشد — نیازمند بررسی</span></label>
+<label class="tier-opt"><input type="radio" name="tier" value="شروع (۴ میلیون تومان/ماه)"><b data-en="Start — 4M toman/month">شروع — ۴ میلیون تومان/ماه</b><span data-en="The weekly ritual + verified profile">آیین هفتگی + پروفایل اعتبارسنجی‌شده</span></label>
+<label class="tier-opt"><input type="radio" name="tier" value="رشد (۸ میلیون تومان/ماه)"><b data-en="Grow — 8M toman/month">رشد — ۸ میلیون تومان/ماه</b><span data-en="Full matching engine — recommended">موتور کامل تطبیق — پیشنهاد ما</span></label>
+<label class="tier-opt"><input type="radio" name="tier" value="پیشرو (۱۲ میلیون تومان/ماه)"><b data-en="Lead — 12M toman/month">پیشرو — ۱۲ میلیون تومان/ماه</b><span data-en="Maximum visibility and support">بیشترین دیده‌شدن و پشتیبانی</span></label>
 </div>
 <div class="wiz-grid" style="margin-top:12px">
-<div><label data-en="Preferred weekly meeting day">روز ترجیحی جلسهٔ هفتگی</label><select id="wDay"><option value="">انتخاب کنید</option><option>شنبه</option><option>دوشنبه</option><option>سه‌شنبه</option><option>چهارشنبه</option></select></div>
-<div><label data-en="Preferred meeting time">ساعت ترجیحی جلسه</label><select id="wTime"><option value="">انتخاب کنید</option><option>۸:۰۰ تا ۹:۳۰ صبح</option><option>عصر (طبق اعلام فصل)</option></select></div>
+<div><label data-en="Preferred weekly meeting day">روز ترجیحی جلسهٔ هفتگی</label><select id="wDay"><option value="" data-en="Select…">انتخاب کنید</option><option data-en="Saturday">شنبه</option><option data-en="Monday">دوشنبه</option><option data-en="Tuesday">سه‌شنبه</option><option data-en="Wednesday">چهارشنبه</option></select></div>
+<div><label data-en="Preferred meeting time">ساعت ترجیحی جلسه</label><select id="wTime"><option value="" data-en="Select…">انتخاب کنید</option><option data-en="8:00–9:30 AM">۸:۰۰ تا ۹:۳۰ صبح</option><option data-en="Evening (per chapter schedule)">عصر (طبق اعلام فصل)</option></select></div>
 </div>
 <label class="wiz-ok"><input type="checkbox" id="wAgree"><span data-en="I agree to identity verification, one guest visit before approval and the confidentiality rules — and I understand the success fee applies to deals closed through HamAfza.">با اعتبارسنجی هویت، حضور مهمان در یک جلسه قبل از تأیید و قواعد رازداری موافقم؛ و می‌دانم کارمزد موفقیت فقط به قراردادهایی تعلق می‌گیرد که از مسیر هم‌افزا بسته شوند.</span></label>
 <div class="wiz-summary" id="wSummary" style="display:none"></div>
@@ -552,16 +564,10 @@ ABOUT_BODY = '''
   <img class="founder-photo" src="/assets/img/amir.png" alt="امیر متفکر — بنیان‌گذار هم‌افزا" loading="lazy">
   <div style="flex:1;min-width:260px">
     <h3 data-en-html="Amir Motefaker — Founder">امیر متفکر — بنیان‌گذار</h3>
-    <div class="founder-badges">
-      <span data-en="Founder &amp; CEO @ PrimeSYS">بنیان‌گذار و مدیرعامل PrimeSYS</span>
-      <span data-en="Business Networker">شبکه‌ساز حرفه‌ای</span>
-      <span data-en="Negotiator">مذاکره‌کننده</span>
-      <span data-en="Regular &amp; Persistent">منظم و پیگیر</span>
-    </div>
-    <p style="color:var(--muted);line-height:2" data-en="In tech and business development since 1990; founder &amp; CEO of PrimeSYS; creator of HamAfza (BusinessLink.ir) and author of its weekly knowledge-base articles.">از سال ۱۹۹۰ در حوزهٔ فناوری و توسعهٔ کسب‌وکار فعال است؛ بنیان‌گذار و مدیرعامل PrimeSYS؛ سازندهٔ هم‌افزا (BusinessLink.ir) و نویسندهٔ مقالات هفتگی پایگاه دانش.</p>
+    <p style="color:var(--muted);line-height:2;font-weight:700" data-en="Over 30 years of experience in networking and business development.">بیش از ۳۰ سال تجربهٔ شبکه‌سازی و توسعهٔ کسب‌وکار.</p>
     <div class="founder-links">
-      <a class="fbtn" href="https://www.linkedin.com/in/amirmotefaker" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.2 8h4.6v14.8H.2V8zm7.6 0h4.4v2h.1c.6-1.1 2.1-2.3 4.3-2.3 4.6 0 5.4 3 5.4 6.9v8.2h-4.6v-7.3c0-1.7 0-4-2.4-4s-2.8 1.9-2.8 3.9v7.4H7.8V8z"/></svg><span data-en="LinkedIn — /in/amirmotefaker">لینکدین امیر متفکر</span></a>
-      <a class="fbtn" href="https://amirmotefaker.ir" target="_blank" rel="noopener"><span>🌐</span><span data-en="Personal website — amirmotefaker.ir">وب‌سایت شخصی</span></a>
+      <a class="fbtn" href="https://www.linkedin.com/in/amirmotefaker" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.2 8h4.6v14.8H.2V8zm7.6 0h4.4v2h.1c.6-1.1 2.1-2.3 4.3-2.3 4.6 0 5.4 3 5.4 6.9v8.2h-4.6v-7.3c0-1.7 0-4-2.4-4s-2.8 1.9-2.8 3.9v7.4H7.8V8z"/></svg><span data-en="LinkedIn">لینکدین</span></a>
+      <a class="fbtn" href="https://amirmotefaker.ir" target="_blank" rel="noopener" aria-label="Website"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.9 9h-3.1a15.6 15.6 0 0 0-1.2-5.5A8 8 0 0 1 19.9 11zM12 4c.8 1.2 1.9 3.5 2.2 7H9.8C10.1 7.5 11.2 5.2 12 4zM4.1 13h3.1c.2 2.3.7 4.3 1.2 5.5A8 8 0 0 1 4.1 13zm3.1-2H4.1a8 8 0 0 1 4.3-5.5C7.9 6.7 7.4 8.7 7.2 11zm2.6 2h4.2c-.3 3.5-1.4 5.8-2.1 7-.8-1.2-1.9-3.5-2.1-7zm5.9 5.5c.5-1.2 1-3.2 1.2-5.5h3.1a8 8 0 0 1-4.3 5.5z"/></svg><span data-en="Personal website">وب‌سایت شخصی</span></a>
     </div>
   </div>
 </div>
@@ -590,8 +596,8 @@ CONTACT_BODY = f'''
 <section><div class="container">
 <div class="grid g2">
   <a class="contact-card reveal" href="tel:+989127893644"><div class="ic">📞</div><div><b data-en="Phone call">تماس تلفنی</b><span>0912 789 3644</span></div></a>
-  <a class="contact-card reveal" href="https://wa.me/989127893644" target="_blank" rel="noopener"><div class="ic">💬</div><div><b>WhatsApp</b><span>0912 789 3644</span></div></a>
-  <a class="contact-card reveal" href="https://t.me/AmirMotefaker" target="_blank" rel="noopener"><div class="ic">✈️</div><div><b>Telegram</b><span>@AmirMotefaker</span></div></a>
+  <a class="contact-card reveal" href="https://wa.me/989127893644" target="_blank" rel="noopener"><div class="ic">💬</div><div><b data-en="WhatsApp">واتساپ</b><span>0912 789 3644</span></div></a>
+  <a class="contact-card reveal" href="https://t.me/AmirMotefaker" target="_blank" rel="noopener"><div class="ic">✈️</div><div><b data-en="Telegram">تلگرام</b><span>@AmirMotefaker</span></div></a>
   <a class="contact-card reveal" href="https://amirmotefaker.ir" target="_blank" rel="noopener"><div class="ic">🌐</div><div><b data-en="Founder's website">سایت بنیان‌گذار</b><span>amirmotefaker.ir</span></div></a>
 </div>
 <div class="card reveal" style="margin-top:26px">

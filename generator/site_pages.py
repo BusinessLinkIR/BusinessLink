@@ -82,7 +82,7 @@ INDEX_BODY = f'''
     <p class="sec-sub reveal" data-en="Thirty seconds to understand what we are building: exclusive seats, weekly referral ritual, warm introductions, follow-up until a real outcome.">سی ثانیه برای فهمیدن آنچه می‌سازیم: صندلی انحصاری، آیین هفتگی ارجاع، معرفی گرم و پیگیری تا نتیجهٔ واقعی.</p>
     <video class="reveal" controls preload="metadata" playsinline poster="/assets/img/hamafza-video-poster.jpg" style="width:100%;max-width:940px;aspect-ratio:16/9;border-radius:20px;border:1px solid var(--line);display:block;margin:26px auto 10px;background:#0A1622">
       <source src="/assets/video/hamafza-intro.mp4" type="video/mp4">
-      مرورگر شما پخش ویدئو را پشتیبانی نمی‌کند.
+      <span data-en="Your browser does not support video playback.">مرورگر شما پخش ویدئو را پشتیبانی نمی‌کند.</span>
     </video>
     <p class="reveal" style="color:var(--dim);font-size:.82rem" data-en="HamAfza intro video — 30 seconds, Persian.">ویدئوی معرفی هم‌افزا — ۳۰ ثانیه، فارسی.</p>
   </div>
@@ -236,15 +236,15 @@ WHY_BODY = '''
       <div class="kill reveal"><b>۳۰۰</b><span data-en="Documented trust exchanges a 25-member chapter builds in one year — the HamAfza math">تبادل مستند اعتمادِ یک فصل ۲۵ نفره در یک سال — حساب هم‌افزا</span></div>
     </div>
     <div class="fig-wm reveal"><svg class="kill-chart reveal" viewBox="0 0 640 250" role="img" aria-label="نمودار ارزش عمر مشتری معرفی‌شده در برابر تبلیغاتی">
-<text x="320" y="26" font-size="15" font-weight="800" text-anchor="middle" fill="currentColor" opacity=".9">ارزش عمر مشتری (پایه: مشتری تبلیغاتی = ۱۰۰)</text>
+<text x="320" y="26" font-size="15" font-weight="800" text-anchor="middle" fill="currentColor" opacity=".9" data-en="Customer LTV (baseline: ad-acquired customer = 100)">ارزش عمر مشتری (پایه: مشتری تبلیغاتی = ۱۰۰)</text>
 <line x1="90" y1="185" x2="590" y2="185" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
 <rect x="150" y="135" width="150" height="50" rx="10" fill="#8B7CF8" opacity=".9"/>
 <text x="225" y="122" font-size="16" font-weight="800" text-anchor="middle" fill="#8B7CF8">۱۰۰</text>
-<text x="225" y="212" font-size="13.5" text-anchor="middle" fill="currentColor" opacity=".75">مشتریِ تبلیغاتی</text>
+<text x="225" y="212" font-size="13.5" text-anchor="middle" fill="currentColor" opacity=".75" data-en="Ad-acquired">مشتریِ تبلیغاتی</text>
 <rect x="390" y="95" width="150" height="90" rx="10" fill="#2DD4A8"/>
-<text x="465" y="82" font-size="16" font-weight="800" text-anchor="middle" fill="#2DD4A8">۱۱۶ تا ۱۲۵</text>
-<text x="465" y="212" font-size="13.5" text-anchor="middle" fill="currentColor" opacity=".75">مشتریِ معرفی‌شده</text>
-<text x="320" y="242" font-size="12" text-anchor="middle" fill="currentColor" opacity=".55">مطالعهٔ هاروارد بیزینس ریویو، ۲۰۱۱ — بیش از ۱۰ هزار مشتری</text>
+<text x="465" y="82" font-size="16" font-weight="800" text-anchor="middle" fill="#2DD4A8" data-en="116 to 125">۱۱۶ تا ۱۲۵</text>
+<text x="465" y="212" font-size="13.5" text-anchor="middle" fill="currentColor" opacity=".75" data-en="Referred">مشتریِ معرفی‌شده</text>
+<text x="320" y="242" font-size="12" text-anchor="middle" fill="currentColor" opacity=".55" data-en="Source: Harvard Business Review study, 2011 — 10,000+ customers">مطالعهٔ هاروارد بیزینس ریویو، ۲۰۱۱ — بیش از ۱۰ هزار مشتری</text>
 </svg></div>
     <p class="reveal" style="color:var(--dim);font-size:.8rem" data-en="Sources: Nielsen global trust survey · LinkedIn B2B buying report · Schmitt, Skiera &amp; Van den Bulte, Harvard Business Review 2011. All three are independent studies — not our claims.">منبع‌ها: نظرسنجی اعتماد Nielsen، گزارش خرید B2B لینکدین، مطالعهٔ ۲۰۱۱ هاروارد بیزینس ریویو (اشمیت، اسکیرا و فان دن بولته). هر سه مطالعهٔ مستقل‌اند — نه ادعای ما.</p>
   </div>
@@ -257,10 +257,10 @@ WHY_BODY = '''
     <h2 class="sec-title reveal" data-en-html="This model already works — <span class='grad-txt'>in 78 countries</span>">این مدل همین حالا کار می‌کند — <span class="grad-txt">در ۷۸ کشور</span></h2>
     <p class="sec-sub reveal" data-en="The weekly referral chapter model has proven itself across four decades and 78 countries: structured weekly meetings create serious business. These are the numbers we benchmark against, not numbers we invented:">مدل «فصل هفتگی ارجاع» طی چهار دهه در ۷۸ کشور اثبات شده است: جلسات هفتگی ساختارمند، کسب‌وکار جدی می‌سازند. این اعداد ما را برای بنچمارک، نه اعدادی که ساخته باشیم:</p>
     <div class="stats">
-      <div class="stat reveal"><b>۳۵۵ هزار+</b><span data-en="Members in global referral networks (2026)">عضو در شبکه‌های ارجاع جهانی (۲۰۲۶)</span></div>
-      <div class="stat reveal"><b>۱۱٬۸۰۰+</b><span data-en="Weekly chapters">فصل هفتگی</span></div>
-      <div class="stat reveal"><b>۱۷٫۸ میلیون</b><span data-en="Member referrals reported">ارجاع گزارش‌شدهٔ اعضا</span></div>
-      <div class="stat reveal"><b>۲۶٫۷ میلیارد دلار</b><span data-en="Member-generated business">کسب‌وکار تولیدی اعضا</span></div>
+      <div class="stat reveal"><b data-en="355K+">۳۵۵ هزار+</b><span data-en="Members in global referral networks (2026)">عضو در شبکه‌های ارجاع جهانی (۲۰۲۶)</span></div>
+      <div class="stat reveal"><b data-en="11,800+">۱۱٬۸۰۰+</b><span data-en="Weekly chapters">فصل هفتگی</span></div>
+      <div class="stat reveal"><b data-en="17.8M">۱۷٫۸ میلیون</b><span data-en="Member referrals reported">ارجاع گزارش‌شدهٔ اعضا</span></div>
+      <div class="stat reveal"><b data-en="$26.7B">۲۶٫۷ میلیارد دلار</b><span data-en="Member-generated business">کسب‌وکار تولیدی اعضا</span></div>
     </div>
     <p class="reveal" style="color:var(--dim);font-size:.8rem" data-en="Source: public self-reported statistics of global referral networks, 2026. Iran — with all its trading culture — still has no equivalent. We are building it.">منبع: آمار عمومی خوداظهاری شبکه‌های ارجاع جهانی، ۲۰۲۶. ایران — با همهٔ فرهنگ تجاری‌اش — هنوز معادلش را ندارد. ما در حال ساختنش هستیم.</p>
   </div>
@@ -306,7 +306,7 @@ WHY_BODY = '''
     <p class="sec-sub reveal" data-en="Including the options you already use. We list what they do well — and what only an organization with weekly structure can do.">از جمله گزینه‌هایی که امروز برای ارتباط تجاری دارید. هرچه آن‌ها خوب انجام می‌دهند را می‌نویسیم — و هرچه فقط یک سازمان با ساختار هفتگی می‌تواند انجام دهد.</p>
     <div class="tbl-wrap reveal">
       <table>
-        <tr><th data-en="Capability">قابلیت</th><th>هم‌افزا</th><th data-en="Telegram groups">گروه تلگرامی</th><th>LinkedIn</th><th data-en="Typical event">رویداد معمول</th><th data-en="Iranian matching platforms">پلتفرم‌های تطبیق ایرانی</th></tr>
+        <tr><th data-en="Capability">قابلیت</th><th data-en="HamAfza">هم‌افزا</th><th data-en="Telegram groups">گروه تلگرامی</th><th data-en="LinkedIn">لینکدین</th><th data-en="Typical event">رویداد معمول</th><th data-en="Iranian matching platforms">پلتفرم‌های تطبیق ایرانی</th></tr>
         <tr><td data-en="Structured opportunity records (numeric need, capacity, priority)">ثبت ساختارمند فرصت‌ها (نیاز عددی، ظرفیت، اولویت)</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td></tr>
         <tr><td data-en="Verified members (identity, license, track record)">اعتبارسنجی اعضا (هویت، پروانه، سابقه)</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td></tr>
         <tr><td data-en="Human-powered targeted matchmaking">تطبیق هدفمند انسانی</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td></tr>
@@ -388,7 +388,17 @@ WHY_BODY = '''
 <script>
 function quizScore(){
   var n=document.querySelectorAll('.qk:checked').length, out=document.getElementById('quizOut'), box=document.getElementById('quizBox');
+  var en=document.documentElement.lang==='en';
   var msg, col;
+  if(en){
+    if(n<=1){msg='0 out of 5 — your network is luck, not a system. This is exactly the gap HamAfza was built to close.'; col='#E5626E'}
+    else if(n<=2){msg='1 to 2 out of 5 — you are part of the way there; weekly rhythm and owned follow-up are missing.'; col='#F6B352'}
+    else if(n<=3){msg='3 out of 5 — your network is semi-active; with the right structure it multiplies.'; col='#4FA8F8'}
+    else if(n===4){msg='4 out of 5 — very good! Only one piece of the system is missing.'; col='#85ced1'}
+    else {msg='5 out of 5 — your network IS a system! You are a golden candidate for the founding seat.'; col='#2DD4A8'}
+    out.innerHTML='<span style="color:'+col+'">'+n+' / 5 — '+msg+'</span>';
+    return;
+  }
   if(n<=1){msg='۰ از ۵ — شبکه‌تان شانس است، نه سیستم. دقیقاً همین شکاف است که هم‌افزا برای بستنش ساخته شده.'; col='#E5626E'}
   else if(n<=2){msg='۲ از ۵ — شما بخشی از راه را رفته‌اید؛ ریتم هفتگی و پیگیری مالکیت‌دار جا مانده است.'; col='#F6B352'}
   else if(n<=3){msg='۳ از ۵ — شبکهٔ شما نیمه‌فعال است؛ با ساختار درست، همین شبکه چند برابر می‌شود.'; col='#4FA8F8'}

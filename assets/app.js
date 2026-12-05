@@ -29,6 +29,16 @@
       if(!el.dataset.faph){el.dataset.faph=el.getAttribute('placeholder')}
       el.setAttribute('placeholder',l==='fa'?el.dataset.faph:el.getAttribute('data-en-ph'));
     });
+    // v2.9.3: lang-neutral digits — static Persian digits become Latin in EN mode,
+    // original text restored in FA mode (works site-wide, listeners untouched)
+    var DM={'۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9','٫':'.','٬':',','٪':'%'};
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),tn;
+    while((tn=w.nextNode())){
+      var pp=tn.parentElement;
+      if(pp&&pp.closest&&pp.closest('script,style'))continue;
+      if(tn.__orig===undefined){tn.__orig=tn.data}
+      tn.data=(l==='en')?tn.__orig.replace(/[۰-۹٫٬٪]/g,function(c){return DM[c]||c}):tn.__orig;
+    }
     var lb=document.getElementById('langBtn');
     if(lb) lb.textContent = l==='fa' ? 'فا' : 'EN';
   }

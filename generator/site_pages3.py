@@ -25,7 +25,7 @@ def donut_svg(title_fa, title_en, r=54, sw=26):
     return (f'<div style="display:flex;gap:26px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:10px">'
             f'<svg width="160" height="160" viewBox="0 0 160 160">{"".join(segs)}'
             f'<text x="80" y="76" text-anchor="middle" fill="var(--txt)" font-size="15" font-weight="800">۱۰۰٪</text>'
-            f'<text x="80" y="96" text-anchor="middle" fill="var(--muted)" font-size="10">{title_fa}</text></svg>'
+            f'<text x="80" y="96" text-anchor="middle" fill="var(--muted)" font-size="10" data-en="{title_en}">{title_fa}</text></svg>'
             f'<div style="display:grid;gap:8px">{"".join(legend)}</div></div>')
 
 FIN_ROWS = [
@@ -33,6 +33,21 @@ FIN_ROWS = [
     ('سال دوم', '۳٬۰۰۰ عضو · ۲۰ شهر', '۶۰۰ اشتراک فعال', '۵۰ قرارداد + ۶ سازمانی', '۶۱٫۴ میلیارد تومان'),
     ('سال سوم', '۶٬۰۰۰ عضو · ۳۰ شهر', '۱٬۵۰۰ اشتراک فعال', '۱۲۰ قرارداد + ۱۵ سازمانی', '۱۵۳٫۳ میلیارد تومان'),
 ]
+
+FIN_EN = {
+ 'سال اول':'Year 1','سال دوم':'Year 2','سال سوم':'Year 3',
+ '۱٬۰۰۰ عضو · ۱۲ شهر':'1,000 members · 12 cities','۳٬۰۰۰ عضو · ۲۰ شهر':'3,000 members · 20 cities','۶٬۰۰۰ عضو · ۳۰ شهر':'6,000 members · 30 cities',
+ '۴۰ عضو اشتراکی × ۷ ماه':'40 shared members × 7 months','۶۰۰ اشتراک فعال':'600 active subscriptions','۱٬۵۰۰ اشتراک فعال':'1,500 active subscriptions',
+ '۱۲ قرارداد موفقیت‌محور':'12 outcome-based contracts','۵۰ قرارداد + ۶ سازمانی':'50 contracts + 6 corporate','۱۲۰ قرارداد + ۱۵ سازمانی':'120 contracts + 15 corporate',
+ '۲٫۷ میلیارد تومان':'2.7B toman','۶۱٫۴ میلیارد تومان':'61.4B toman','۱۵۳٫۳ میلیارد تومان':'153.3B toman',
+}
+FIN_HTML = ''.join(
+    f'<tr><td><b data-en="{FIN_EN[r[0]]}">{r[0]}</b></td>'
+    f'<td data-en="{FIN_EN[r[1]]}">{r[1]}</td>'
+    f'<td data-en="{FIN_EN[r[2]]}">{r[2]}</td>'
+    f'<td data-en="{FIN_EN[r[3]]}">{r[3]}</td>'
+    f'<td class="yes" style="color:var(--accText)" data-en="{FIN_EN[r[4]]}">{r[4]}</td></tr>'
+    for r in FIN_ROWS)
 
 BUSINESS_BODY = f'''
 <header class="page-head"><div class="container">
@@ -164,7 +179,7 @@ BUSINESS_BODY = f'''
 <div class="card reveal"><div class="ic">🔍</div><h3 data-en="3. Vetting">۳. اعتبارسنجی</h3><p data-en="Interview and qualification review — quality gates, not open registration.">مصاحبه و بررسی صلاحیت متقاضی — گیت کیفیت، نه ثبت‌نام باز.</p></div>
 <div class="card reveal"><div class="ic">💳</div><h3 data-en="4. Conversion">۴. تبدیل</h3><p data-en="Convert to a paid member — one of the 100 founding seats.">تبدیل به عضو پولی — یکی از ۱۰۰ صندلی مؤسس.</p></div>
 </div>
-<div class="pitch-quote reveal" style="max-width:900px;margin:34px auto 0;text-align:start" data-en="The referral engine: members who introduce a new business partner get a reward, for example one free month of renewal — growth funded by the members themselves."><b>موتور ارجاع:</b> به اعضایی که شریک تجاری جدید معرفی می‌کنند، پاداش داده می‌شود (مثلاً یک ماه تمدید رایگان) — رشدی که اعضای خودش تأمینش می‌کنند.</div>
+<div class="pitch-quote reveal" style="max-width:900px;margin:34px auto 0;text-align:start" data-en="The referral engine: members who introduce a new business partner get a reward, for example one free month of renewal — growth funded by the members themselves." data-en-html="&quot;At HamAfza we set out to solve a 10-year-old problem of Iran&#39;s B2B market: managers spend hours in Telegram groups, but introductions don&#39;t turn into contracts. We built the missing system.&quot;"><b>موتور ارجاع:</b> به اعضایی که شریک تجاری جدید معرفی می‌کنند، پاداش داده می‌شود (مثلاً یک ماه تمدید رایگان) — رشدی که اعضای خودش تأمینش می‌کنند.</div>
 </div>
 </section>
 
@@ -187,7 +202,7 @@ BUSINESS_BODY = f'''
 <div class="tbl-wrap reveal" style="text-align:start;margin-top:34px">
 <table>
 <tr><th data-en="Player">بازیگر</th><th data-en="Weekly meetings + exclusive seats">جلسهٔ هفتگی + صندلی انحصاری</th><th data-en="Owned follow-up">پیگیری مالکیت‌دار</th><th data-en="Bilingual">دوزبانه</th></tr>
-<tr><td>هم‌افزا</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+<tr><td data-en="HamAfza">هم‌افزا</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
 <tr><td data-en="Telegram groups">گروه‌های تلگرامی</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td></tr>
 <tr><td data-en="Local media &amp; event organizers">رسانه‌ها و برگزارکنندگان رویداد</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
 <tr><td data-en="Startup event organizers">برگزارکنندگان رویداد استارتاپی</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
@@ -208,7 +223,7 @@ BUSINESS_BODY = f'''
 <div class="tbl-wrap reveal">
 <table>
 <tr><th data-en="Year">سال</th><th data-en="Members">اعضا</th><th data-en="Subscriptions">اشتراک‌ها</th><th data-en="Deals &amp; corporate">قراردادها و سازمانی</th><th data-en="Revenue (toman)">درآمد (تومان)</th></tr>
-{''.join('<tr><td><b>%s</b></td><td>%s</td><td>%s</td><td>%s</td><td class="yes" style="color:var(--accText)">%s</td></tr>' % r for r in FIN_ROWS)}
+{FIN_HTML}
 </table>
 </div>
 </div>
@@ -223,7 +238,7 @@ BUSINESS_BODY = f'''
 <p class="reveal" style="color:var(--muted);text-align:justify" data-en="Founder Amir Motefaker has already shipped the full product — bilingual site, knowledge base, CRM and events, live at businesslink.ir.">امیر متفکر — بنیان‌گذار هم‌افزا و BusinessLink.ir — همین حالا محصول کامل را ساخته و منتشر کرده است: سایت دوزبانه، پایگاه دانش، CRM، قالب‌های رویداد و لایهٔ کامل SEO/GEO، همهٔ زنده در businesslink.ir. مقالات هفتگی و گفتگوهای تخصصی، برند عمومی بنیان‌گذار را به‌عنوان چهرهٔ شبکه‌سازی ساختارمند ایران می‌سازد. استخدام‌های کلیدی پس از سرمایه: مدیر جامعه (عملیات فصل‌ها) و سرپرست فروش B2B.</p>
 </div>
 <div class="card reveal" style="text-align:center">
-<div class="ab-avatar" style="width:74px;height:74px;font-size:1.7rem;border-radius:18px;margin:0 auto 14px">ام</div>
+<div class="ab-avatar" style="width:74px;height:74px;font-size:1.7rem;border-radius:18px;margin:0 auto 14px" data-en="AM">ام</div>
 <h3><a class="author-link" href="https://amirmotefaker.ir" target="_blank" rel="noopener" data-en="Amir Motefaker">امیر متفکر</a></h3>
 <p style="color:var(--muted);font-size:.9rem" data-en="Founder &amp; CEO — Business development practitioner, builder of structured B2B networks">بنیان‌گذار و مدیرعامل — فعال توسعهٔ کسب‌وکار، سازندهٔ شبکه‌های ساختارمند B2B</p>
 </div>
@@ -246,7 +261,7 @@ BUSINESS_BODY = f'''
 <div class="container center">
 <span class="eyebrow reveal" data-en="THE ONE-LINE PITCH">جملهٔ آغازین هر ارائه</span>
 <h2 class="sec-title reveal" data-en-html="How we open <span class='grad-txt'>every pitch</span>">همیشه با این جمله <span class="grad-txt">شروع می‌کنیم</span></h2>
-<div class="pitch-quote reveal" style="max-width:920px;margin:30px auto;text-align:start">«ما در هم‌افزا یک مشکل ۱۰ سالهٔ بازار B2B ایران را حل کرده‌ایم: مدیران از گروه‌های شلوغ و بی‌نتیجه خسته شده‌اند. ما به‌جای واگذاری مسئولیت به اعضا، یک تیم اجرایی (همیار) گذاشته‌ایم که فرصت‌ها را تا رسیدن به قرارداد پیگیری می‌کند. ما یک باشگاه نیستیم؛ ما یک موتور قراردادسازی هستیم.»</div>
+<div class="pitch-quote reveal" style="max-width:920px;margin:30px auto;text-align:start" data-en="&quot;At HamAfza we set out to solve a 10-year-old problem of Iran&#39;s B2B market: managers are tired of crowded, pointless Telegram groups. Instead of leaving responsibility to members, we put an execution team (Hamivar) in place that follows every opportunity until it becomes a contract. We are not a club; we are a contract engine.&quot;">«ما در هم‌افزا یک مشکل ۱۰ سالهٔ بازار B2B ایران را حل کرده‌ایم: مدیران از گروه‌های شلوغ و بی‌نتیجه خسته شده‌اند. ما به‌جای واگذاری مسئولیت به اعضا، یک تیم اجرایی (همیار) گذاشته‌ایم که فرصت‌ها را تا رسیدن به قرارداد پیگیری می‌کند. ما یک باشگاه نیستیم؛ ما یک موتور قراردادسازی هستیم.»</div>
 </div>
 </section>
 
@@ -257,7 +272,7 @@ BUSINESS_BODY = f'''
 <p class="sec-sub" style="margin-bottom:24px" data-en="Every number on this page is published, dated and reviewable. Book the investor call and challenge us on any figure.">هر عدد این صفحه منتشرشده، تاریخ‌دار و قابل بازبینی است. جلسه را رزرو کنید و هر رقمی را به چالش بکشید.</p>
 <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
 <a class="btn btn-primary" href="contact.html" data-en="Book an investor call →">رزرو جلسهٔ سرمایه‌گذاری ←</a>
-<a class="btn btn-ghost" href="https://wa.me/989127893644" target="_blank" rel="noopener">WhatsApp: 0912 789 3644</a>
+<a class="btn btn-ghost" href="https://wa.me/989127893644" target="_blank" rel="noopener" data-en="WhatsApp: 0912 789 3644">واتساپ: 0912 789 3644</a>
 </div>
 </div>
 </div>
