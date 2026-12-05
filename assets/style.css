@@ -345,3 +345,37 @@ html[dir="ltr"] .price .pbadge{transform:translateX(-50%)}
 .nav-links.open{display:flex}
 .burger{display:block}
 .nav-cta .btn{display:none}}
+/* ---- v2.8: Business Model Canvas (graphical 9-block board) ---- */
+.bmc{display:grid;grid-template-columns:repeat(10,1fr);gap:12px;margin:34px 0 10px}
+.bmc-blk{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 18px;position:relative;overflow:hidden;transition:.25s cubic-bezier(.2,.7,.3,1)}
+.bmc-blk:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(0,0,0,.35);border-color:var(--bc,#85ced1)}
+.bmc-blk::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--bc,#85ced1)}
+.bmc-num{position:absolute;inset-inline-end:14px;top:10px;font-size:2.6rem;font-weight:800;opacity:.07;line-height:1}
+.bmc-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.bmc-h i{font-style:normal;font-size:1.35rem;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--bc,#85ced1) 16%,transparent);flex:none}
+.bmc-h b{font-size:.98rem;line-height:1.35}
+.bmc-h small{display:block;font-weight:600;color:var(--muted);font-size:.72rem}
+.bmc-blk ul{list-style:none;padding:0;margin:0}
+.bmc-blk li{padding:7px 0 7px 0;font-size:.88rem;color:var(--muted);line-height:1.7;border-bottom:1px dashed var(--line);display:flex;gap:8px}
+.bmc-blk li:last-child{border-bottom:0}
+.bmc-blk li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--bc,#85ced1);flex:none;margin-top:9px;transform:rotate(45deg)}
+.bmc-kp{--bc:#85ced1;grid-column:span 2;grid-row:span 2}
+.bmc-ka{--bc:#4FA8F8;grid-column:span 2}
+.bmc-vp{--bc:#2DD4A8;grid-column:span 2;grid-row:span 2;background:linear-gradient(160deg,color-mix(in srgb,#2DD4A8 10%,var(--surface)),var(--surface))}
+.bmc-cr{--bc:#8B7CF8;grid-column:span 2}
+.bmc-cs{--bc:#F6B352;grid-column:span 2;grid-row:span 2}
+.bmc-kr{--bc:#E58BA6;grid-column:span 2}
+.bmc-ch{--bc:#6FD3E0;grid-column:span 2}
+.bmc-cost{--bc:#E5626E;grid-column:span 5}
+.bmc-rev{--bc:#43D9A3;grid-column:span 5;background:linear-gradient(160deg,color-mix(in srgb,#43D9A3 9%,var(--surface)),var(--surface))}
+.bmc-vp li{color:var(--txt);font-weight:600}
+@media(max-width:960px){
+.bmc{grid-template-columns:1fr 1fr}
+.bmc-blk{grid-column:span 2!important;grid-row:auto!important}
+}
+@media(max-width:640px){
+.bmc{grid-template-columns:1fr}
+.bmc-blk{grid-column:span 1!important}
+}
+/* pitch quote block */
+.pitch-quote{background:var(--surface);border:1px solid var(--line);border-inline-start:5px solid #2DD4A8;border-radius:16px;padding:26px 28px;font-size:1.02rem;line-height:2;color:var(--txt)}
