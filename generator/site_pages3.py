@@ -50,7 +50,7 @@ BUSINESS_BODY = f'''
 <div class="container center">
 <span class="eyebrow reveal" data-en="STEP 1 — EXECUTIVE SUMMARY">گام ۱ — خلاصهٔ اجرایی</span>
 <h2 class="sec-title reveal" data-en="A <span class='grad-txt'>matching and follow-up engine</span>, not another event">هم‌افزا یک <span class="grad-txt">موتور تطبیق و پیگیری</span> است، نه یک رویداد دیگر</h2>
-<p class="sec-sub reveal" style="max-width:900px;margin:18px auto 0" data-en="HamAfza is a B2B growth ecosystem for Iran. Inspired by global standards (BNI) but fully localized — fixing its cost, culture and effort gaps — we run a unique model: we turn connections into opportunities, and opportunities into contracts through relentless follow-up. Our goal: Iran's largest verified B2B network. HamAfza is not a chat group or a one-off event; it is a deal engine.">هم‌افزا یک اکوسیستم و زیرساخت رشد بی‌تو‌بی در ایران است. با الهام از استانداردهای جهانی (بی‌ان‌آی) اما با بومی‌سازی کامل و رفع نقاط ضعف آن — هزینه، فرهنگ و اتکا به تلاش فردی — مدلی منحصربه‌فرد اجرا می‌کنیم: ما ارتباطات را به فرصت، و فرصت‌ها را با پیگیری مستمر به قرارداد تبدیل می‌کنیم. هدف ما تبدیل شدن به بزرگ‌ترین شبکهٔ اعتبارسنجی‌شدهٔ بی‌تو‌بی کشور است. هم‌افزا صرفاً یک گروه چت یا رویداد نیست؛ یک موتور قراردادسازی است.</p>
+<p class="sec-sub reveal" style="max-width:900px;margin:18px auto 0" data-en="HamAfza turns connections into opportunities, and opportunities into contracts — until Iran's largest verified B2B network.">هم‌افزا ارتباط را به فرصت، و فرصت را با پیگیری مستمر به قرارداد تبدیل می‌کند — تا بزرگ‌ترین شبکهٔ اعتبارسنجی‌شدهٔ بی‌تو‌بی ایران.</p>
 <div class="stats" style="margin-top:30px">
 <div class="stat reveal"><b data-en="1 seat / industry">۱ صندلی / صنعت</b><span data-en="Industry exclusivity — no direct competitor at the table">انحصار صنعتی، بدون رقیب مستقیم سر میز</span></div>
 <div class="stat reveal"><b data-en="4 touches">چرخهٔ ۴ تماس</b><span data-en="Every introduction is followed up until a real outcome">هر معرفی تا نتیجهٔ واقعی پیگیری می‌شود</span></div>
@@ -65,12 +65,12 @@ BUSINESS_BODY = f'''
 <div>
 <span class="eyebrow reveal" data-en="STEP 2 — PROBLEM-SOLUTION FIT">گام ۲ — تناسب مسئله و راه‌حل</span>
 <h2 class="sec-title reveal" data-en="B2B sales in Iran runs on <span class='grad-txt'>luck</span>">فروش B2B در ایران روی <span class="grad-txt">شانس</span> می‌چرخد</h2>
-<p class="reveal" style="color:var(--muted);text-align:justify" data-en="Best B2B deals in Iran come from personal introductions — but the process is unstructured, untrackable and unrepeatable. Sales teams burn hours in noisy Telegram groups and dead-end events with no measurable pipeline. No Iranian platform owns the follow-up loop that turns an introduction into a signed contract.">بهترین معاملات B2B ایران از مسیر معرفی شخصی اتفاق می‌افتند — اما این مسیر ساختارمند نیست، قابل‌ردیابی نیست و قابل‌تکرار نیست. تیم‌های فروش ساعت‌ها در گروه‌های پرنویز تلگرامی و رویدادهای بی‌نتیجه وقت می‌سوزند و پایپ‌لاین قابل‌اندازه‌گیری ندارند. هیچ پلتفرم ایرانی صاحبِ حلقهٔ پیگیری‌ای نیست که یک معرفی را به قرارداد امضاشده تبدیل کند.</p>
+<p class="reveal" style="color:var(--muted);text-align:justify" data-en="Iran's best B2B deals start as introductions — but nobody owns the follow-up loop that turns them into signed contracts.">بهترین معاملات B2B ایران با «معرفی» شروع می‌شوند — اما هیچ‌کس مالک حلقهٔ پیگیریِ رسیدن به قرارداد نیست.</p>
 </div>
 <div class="stats reveal">
 <div class="stat"><b>۹۰٪+</b><span data-en="Of promising introductions die without follow-up (industry observation)">از معرفی‌های امیدبخش بدون پیگیری می‌میرند (مشاهدهٔ صنعت)</span></div>
 <div class="stat"><b>۰</b><span data-en="Iranian platforms with an owned 4-touch follow-up process">پلتفرم ایرانی با فرایند پیگیری ۴ تماس مالکیت‌دار</span></div>
-<div class="stat"><b>۷۸</b><span data-en="Countries where BNI proves the referral model works — none in Iran">کشوری که BNI مدل ارجاع را در آن‌ها اثبات کرده — و ایران بین‌شان نیست</span></div>
+<div class="stat"><b>۷۸</b><span data-en="Countries where the referral chapter model is proven — none in Iran">کشوری که مدل فصل ارجاع در آن‌ها اثبات شده — و ایران بین‌شان نیست</span></div>
 </div>
 </div>
 </div>
@@ -81,7 +81,7 @@ BUSINESS_BODY = f'''
 <span class="eyebrow reveal" data-en="THE SOLUTION">راه‌حل هم‌افزا</span>
 <h2 class="sec-title reveal" data-en="An organization, not another <span class='grad-txt'>group chat</span>">یک سازمان — نه یک <span class="grad-txt">گروه چت دیگر</span></h2>
 <div class="grid g3" style="text-align:start;margin-top:36px">
-<div class="card reveal"><div class="ic">🪑</div><h3 data-en="Weekly referral chapters">فصل‌های هفتگی ارجاع</h3><p data-en="BNI-proven weekly meetings with industry-exclusive seats: one member per industry, so referrals actually flow.">جلسات هفتگی اثبات‌شده با صندلی انحصاری صنعت: از هر صنعت فقط یک عضو — تا ارجاع واقعاً جریان پیدا کند.</p></div>
+<div class="card reveal"><div class="ic">🪑</div><h3 data-en="Weekly referral chapters">فصل‌های هفتگی ارجاع</h3><p data-en="Proven weekly meetings with industry-exclusive seats: one member per industry, so referrals actually flow.">جلسات هفتگی اثبات‌شده در ۷۸ کشور با صندلی انحصاری صنعت: از هر صنعت فقط یک عضو — تا ارجاع واقعاً جریان پیدا کند.</p></div>
 <div class="card reveal"><div class="ic">🎯</div><h3 data-en="Structured opportunity hub + human matchmaking">مرکز فرصت ساختارمند + تطبیق انسانی</h3><p data-en="Numeric needs, verified members, a specialist matchmaking team — and Smart Connect between meetings.">نیازهای عددی، اعضای اعتبارسنجی‌شده، تیم تطبیق متخصص — و Smart Connect بین جلسات.</p></div>
 <div class="card reveal"><div class="ic">🔁</div><h3 data-en="The 4-touch follow-up engine">موتور پیگیری ۴ تماس</h3><p data-en="Every introduction runs day-1 / day-7 / day-14 / day-30 touchpoints until a contract, partnership or a clear no. This is our moat.">هر معرفی، نقاط تماس روز ۱ / ۷ / ۱۴ / ۳۰ را طی می‌کند تا قرارداد، شراکت یا «نه» شفاف. این خندق رقابتی ماست.</p></div>
 </div>
@@ -189,12 +189,12 @@ BUSINESS_BODY = f'''
 <tr><th data-en="Player">بازیگر</th><th data-en="Weekly meetings + exclusive seats">جلسهٔ هفتگی + صندلی انحصاری</th><th data-en="Owned follow-up">پیگیری مالکیت‌دار</th><th data-en="Bilingual">دوزبانه</th></tr>
 <tr><td>هم‌افزا</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
 <tr><td data-en="Telegram groups">گروه‌های تلگرامی</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td></tr>
-<tr><td data-en="Kafe Etesal (media &amp; events)">کافه ارتباط (رسانه و رویداد)</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
-<tr><td data-en="Startup Steim (Mashhad events)">استارتاپ استیم مشهد (رویداد استارتاپی)</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
-<tr><td data-en="BNI (global standard, expensive, no local matching team)">بی‌ان‌آی (استاندارد جهانی، گران، بدون تیم تطبیق بومی)</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✗</td></tr>
+<tr><td data-en="Local media &amp; event organizers">رسانه‌ها و برگزارکنندگان رویداد</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+<tr><td data-en="Startup event organizers">برگزارکنندگان رویداد استارتاپی</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+<tr><td data-en="Global referral organizations (expensive, no local team)">سازمان‌های ارجاع جهانی (گران، بدون تیم بومی)</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✗</td></tr>
 </table>
 </div>
-<p class="reveal" style="color:var(--dim);font-size:.8rem;margin-top:10px" data-en="Based on publicly available information, December 2026.">بر اساس اطلاعات عمومی، دسامبر ۲۰۲۶. کافه ارتباط رسانه و برگزارکنندهٔ رویداد است و فاقد ساختار ارجاع و پیگیری؛ استارتاپ استیم رویداد استارتاپی با تمرکز تیم‌سازی و بدون عمق بی‌تو‌بی؛ بی‌ان‌آی استاندارد جهانی است اما گران، غیربومی و متکی به تلاش فردی.</p>
+<p class="reveal" style="color:var(--dim);font-size:.8rem;margin-top:10px" data-en="Based on publicly available information, December 2026.">بر اساس اطلاعات عمومی، دسامبر ۲۰۲۶. رسانه‌ها و برگزارکنندگان رویداد فاقد ساختار ارجاع و پیگیری‌اند؛ رویدادهای استارتاپی تمرکز تیم‌سازی دارند و عمق بی‌تو‌بی ندارند؛ سازمان‌های ارجاع جهانی گران، غیربومی و متکی به تلاش فردی‌اند.</p>
 <h2 class="sec-title reveal" style="margin-top:34px" data-en="Our USP: <span class='grad-txt'>industry exclusivity × outcome-driven follow-up</span>">امتیاز انحصاری ما: <span class="grad-txt">انحصار صنعتی × پیگیری نتیجه‌محور</span></h2>
 <p class="sec-sub reveal" data-en="We are the only network that combines industry exclusivity with result-driven follow-up. We are not a club; we are an execution partner for growth.">ما تنها شبکه‌ای هستیم که «انحصار صنعتی» را با «پیگیری نتیجه‌محور» ترکیب کرده‌ایم. ما یک باشگاه نیستیم؛ یک شریک اجرایی برای رشد هستیم.</p>
 </div>
@@ -220,7 +220,7 @@ BUSINESS_BODY = f'''
 <div>
 <span class="eyebrow reveal" data-en="THE TEAM">تیم</span>
 <h2 class="sec-title reveal" data-en="A founder who <span class='grad-txt'>ships in public</span>">بنیان‌گذاری که <span class="grad-txt">عمومی می‌سازد</span></h2>
-<p class="reveal" style="color:var(--muted);text-align:justify" data-en="Amir Motefaker — founder of HamAfza and BusinessLink.ir — has already built and launched the full product: bilingual site, knowledge base, CRM, event formats and the complete SEO/GEO layer, all live at businesslink.ir. Weekly articles and expert fireside chats build the founder's public brand as the face of structured networking in Iran. Key hires after funding: community manager (chapter operations) and a B2B sales lead.">امیر متفکر — بنیان‌گذار هم‌افزا و BusinessLink.ir — همین حالا محصول کامل را ساخته و منتشر کرده است: سایت دوزبانه، پایگاه دانش، CRM، قالب‌های رویداد و لایهٔ کامل SEO/GEO، همهٔ زنده در businesslink.ir. مقالات هفتگی و گفتگوهای تخصصی، برند عمومی بنیان‌گذار را به‌عنوان چهرهٔ شبکه‌سازی ساختارمند ایران می‌سازد. استخدام‌های کلیدی پس از سرمایه: مدیر جامعه (عملیات فصل‌ها) و سرپرست فروش B2B.</p>
+<p class="reveal" style="color:var(--muted);text-align:justify" data-en="Founder Amir Motefaker has already shipped the full product — bilingual site, knowledge base, CRM and events, live at businesslink.ir.">امیر متفکر — بنیان‌گذار هم‌افزا و BusinessLink.ir — همین حالا محصول کامل را ساخته و منتشر کرده است: سایت دوزبانه، پایگاه دانش، CRM، قالب‌های رویداد و لایهٔ کامل SEO/GEO، همهٔ زنده در businesslink.ir. مقالات هفتگی و گفتگوهای تخصصی، برند عمومی بنیان‌گذار را به‌عنوان چهرهٔ شبکه‌سازی ساختارمند ایران می‌سازد. استخدام‌های کلیدی پس از سرمایه: مدیر جامعه (عملیات فصل‌ها) و سرپرست فروش B2B.</p>
 </div>
 <div class="card reveal" style="text-align:center">
 <div class="ab-avatar" style="width:74px;height:74px;font-size:1.7rem;border-radius:18px;margin:0 auto 14px">ام</div>
@@ -246,7 +246,7 @@ BUSINESS_BODY = f'''
 <div class="container center">
 <span class="eyebrow reveal" data-en="THE ONE-LINE PITCH">جملهٔ آغازین هر ارائه</span>
 <h2 class="sec-title reveal" data-en="How we open <span class='grad-txt'>every pitch</span>">همیشه با این جمله <span class="grad-txt">شروع می‌کنیم</span></h2>
-<div class="pitch-quote reveal" style="max-width:920px;margin:30px auto;text-align:start">«ما در هم‌افزا یک مشکل ۱۰ سالهٔ بازار بی‌تو‌بی ایران را حل کرده‌ایم: مدیران از گروه‌های شلوغ و بی‌نتیجه خسته شده‌اند. ما برخلاف بی‌ان‌آی، به‌جای واگذاری مسئولیت به اعضا، یک تیم اجرایی (همیار) گذاشته‌ایم که فرصت‌ها را تا رسیدن به قرارداد پیگیری می‌کند. ما یک باشگاه نیستیم؛ ما یک موتور قراردادسازی هستیم.»</div>
+<div class="pitch-quote reveal" style="max-width:920px;margin:30px auto;text-align:start">«ما در هم‌افزا یک مشکل ۱۰ سالهٔ بازار بی‌تو‌بی ایران را حل کرده‌ایم: مدیران از گروه‌های شلوغ و بی‌نتیجه خسته شده‌اند. ما به‌جای واگذاری مسئولیت به اعضا، یک تیم اجرایی (همیار) گذاشته‌ایم که فرصت‌ها را تا رسیدن به قرارداد پیگیری می‌کند. ما یک باشگاه نیستیم؛ ما یک موتور قراردادسازی هستیم.»</div>
 </div>
 </section>
 
@@ -278,13 +278,13 @@ MARKETING_BODY = f'''
 <section><div class="container center">
 <span class="eyebrow reveal" data-en="POSITIONING">جایگاه‌سازی</span>
 <h2 class="sec-title reveal" data-en="One sentence, everywhere, <span class='grad-txt'>without exception</span>">یک جمله، همه‌جا، <span class="grad-txt">بدون استثنا</span></h2>
-<p class="sec-sub reveal" data-en="«HamAfza is what BNI is for the world — for Iran: digital, bilingual, and follow-up until the real outcome.» Repeated identically across the site, founder profiles, articles, events and every chat with a prospect — until the brand owns that sentence in the market's mind.">«هم‌افزا همان چیزی است که BNI برای جهان است، برای ایران: دیجیتال، دوزبانه، با پیگیری تا نتیجهٔ واقعی.» تکرار یکسان در سایت، پروفایل بنیان‌گذار، مقالات، رویدادها و هر گفتگو با یک سرنخ — تا برند در ذهن بازار صاحبِ این جمله شود.</p>
+<p class="sec-sub reveal" data-en="«HamAfza brings the discipline of global referral networks to Iran: digital, bilingual, follow-up until the real outcome.» One sentence, everywhere.">«هم‌افزا همان انضباط شبکه‌سازی جهانی است، برای ایران: دیجیتال، دوزبانه، با پیگیری تا نتیجهٔ واقعی.» تکرار یکسان در سایت، پروفایل بنیان‌گذار، مقالات، رویدادها و هر گفتگو با یک سرنخ — تا برند در ذهن بازار صاحبِ این جمله شود.</p>
 <div class="tbl-wrap reveal" style="text-align:start;margin-top:30px">
 <table>
 <tr><th data-en="Competitor study takeaway">نکتهٔ کلیدی از تحلیل رقبا</th><th data-en="Our counter-move">حرکت متقابل ما</th></tr>
-<tr><td data-en="Deal (Cafe Ertebat) targets big brands, «luxury» positioning, opaque pricing">دیلِ کافه ارتباط برندهای بزرگ را هدف می‌گیرد، جایگاه «لوکس»، قیمت‌گذاری نامشخص</td><td data-en="HamAfza targets SMEs and founders with transparent prices on the site and a capped founding cohort">هم‌افزا SMEها و بنیان‌گذاران را با قیمت شفاف روی سایت و نسل مؤسس محدود هدف می‌گیرد</td></tr>
+<tr><td data-en="Existing matching platforms target big brands, «luxury» positioning, opaque pricing">پلتفرم‌های تطبیق فعلی برندهای بزرگ را هدف می‌گیرند، جایگاه «لوکس»، قیمت‌گذاری نامشخص</td><td data-en="HamAfza targets SMEs and founders with transparent prices on the site and a capped founding cohort">هم‌افزا SMEها و بنیان‌گذاران را با قیمت شفاف روی سایت و نسل مؤسس محدود هدف می‌گیرد</td></tr>
 <tr><td data-en="Matchmakers have no weekly ritual and no owned follow-up loop">تطبیق‌گرها آیین هفتگی و حلقهٔ پیگیری مالکیت‌دار ندارند</td><td data-en="Weekly chapters + need lights + 1-2-1s + the 4-touch cycle are our moat">فصل‌های هفتگی + نور نیاز + گفتگوهای ۱-۲-۱ + چرخهٔ ۴ تماس، خندق ما هستند</td></tr>
-<tr><td data-en="No global-model credibility story, single-language">روایت اعتبار از مدل جهانی ندارند، تک‌زبانه‌اند</td><td data-en="We benchmark publicly against BNI (78 countries, $26.7B) and ship bilingual-first content">عمومی در برابر BNI بنچمارک می‌کنیم (۷۸ کشور، ۲۶٫۷ میلیارد دلار) و محتوا را اول دوزبانه می‌سازیم</td></tr>
+<tr><td data-en="No global-model credibility story, single-language">روایت اعتبار از مدل جهانی ندارند، تک‌زبانه‌اند</td><td data-en="We benchmark publicly against global standards (78 countries, $26.7B) and ship bilingual-first content">عمومی در برابر استانداردهای جهانی بنچمارک می‌کنیم (۷۸ کشور، ۲۶٫۷ میلیارد دلار) و محتوا را اول دوزبانه می‌سازیم</td></tr>
 <tr><td data-en="Counters and legal pages empty on the competitor site">شمارنده‌ها و صفحات حقوقی سایت رقیب خالی است</td><td data-en="We publish dated, reviewable numbers and real legal pages — trust as a feature">اعداد تاریخ‌دار و قابل بازبینی و صفحات حقوقی واقعی منتشر می‌کنیم — اعتماد به‌عنوان فیچر</td></tr>
 </table>
 </div>

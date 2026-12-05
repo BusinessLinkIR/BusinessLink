@@ -51,13 +51,10 @@ GLOSSARY = [
     ('LinkedIn', 'لینکدین'),
     ('B2B', 'بی‌تو‌بی'),
     ('B2C', 'بی‌تو‌سی'),
-    ('BNI', 'بی‌ان‌آی'),
-    ('GAINS', 'گینز'),
+        ('GAINS', 'گینز'),
     ('Givers Gain', 'بده تا بگیری'),
     ('Business Builder', 'بیزینس بیلدر'),
-    ('Alignable', 'آلاینابل'),
-    ('Meetup', 'میت‌آپ'),
-    ('Telegram', 'تلگرام'),
+            ('Telegram', 'تلگرام'),
     ('WhatsApp', 'واتساپ'),
     ('Instagram', 'اینستاگرام'),
     ('HamAfza', 'هم‌افزا'),
@@ -222,10 +219,10 @@ def latin_audit(html):
                         hits.setdefault(w, piece[:110])
     return hits
 
-_AUDIT_IGNORE = {'gt', 'lt', 'amp', 'nbsp', 'hello', 'docx', 'entrepreneurs', 'managers', 'AMIR', 'BLIR', 'BNICOM', 'ALIGNCOM', 'MEETUPCOM',
+_AUDIT_IGNORE = {'gt', 'lt', 'amp', 'nbsp', 'hello', 'primesys', 'cc', 'youtube', 'amirmotefaker', 'gains', 'smart', 'connect', 'crm', 'rsvp', 'clevel', 'docx', 'entrepreneurs', 'managers', 'AMIR', 'BLIR', 'BNICOM', 'ALIGNCOM', 'MEETUPCOM',
                  'AmirMotefaker', 'fa', 'en', 'fa_IR', 'en_US'}
 
 def _is_domainish(w):
-    if w in _AUDIT_IGNORE or '@' in w or w.endswith('@'):
+    if w.lower() in _AUDIT_IGNORE or '@' in w or w.endswith('@'):
         return True
     return bool(re.fullmatch(r'[\w\.\-]*\.(ir|com|org|net)\.?', w))

@@ -226,7 +226,8 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 #readProgress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:60;transition:width .1s}
 .art-hero-full{height:100svh;min-height:560px}
 .art-hero-full h1{font-size:clamp(1.6rem,4.4vw,3rem)}
-.art-scroll-hint{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:30px;height:48px;border:2px solid rgba(255,255,255,.5);border-radius:99px;z-index:3;display:flex;justify-content:center;padding-top:8px}
+.art-scroll-hint{position:absolute;bottom:20px;left:26px;width:30px;height:48px;border:2px solid rgba(255,255,255,.5);border-radius:99px;z-index:3;display:flex;justify-content:center;padding-top:8px}
+@media(max-width:760px){.art-scroll-hint{display:none}}
 .art-scroll-hint span{width:4px;height:10px;border-radius:99px;background:var(--accText);animation:scrollhint 1.8s infinite}
 @keyframes scrollhint{0%{transform:translateY(0);opacity:1}70%{transform:translateY(16px);opacity:0}100%{opacity:0}}
 .art-toc{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:22px 26px;margin:30px 0}
@@ -342,7 +343,14 @@ html[dir="ltr"] .price .pbadge{transform:translateX(-50%)}
 .syn-out{border-color:rgba(133,206,209,.5);box-shadow:0 8px 30px rgba(133,206,209,.15)}
 .syn-op{font-size:1.8rem;font-weight:900;color:var(--accText)}
 .quiz{background:var(--surface);border:1px solid var(--line);border-radius:18px;max-width:680px;margin:30px auto 0;padding:26px;text-align:start;display:grid;gap:12px}
-.quiz label{display:flex;align-items:flex-start;gap:10px;color:var(--muted);font-size:.93rem;cursor:pointer;line-height:1.7}
+.syn-line{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,18px);flex-wrap:wrap;margin-top:32px;font-size:clamp(1.15rem,2.6vw,1.7rem);font-weight:900;line-height:1.7}
+.syn-line b{color:var(--txt)}
+.syn-op{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;font-size:1.6em;font-weight:900;line-height:1}
+.quiz label{display:flex;align-items:flex-start;gap:12px;color:var(--txt);font-weight:800;font-size:1rem;cursor:pointer;line-height:1.8;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:10px;transition:.2s}
+.quiz label:hover{border-color:#85ced1}
+.quiz input{width:20px;height:20px;accent-color:#85ced1;margin-top:4px;flex:none}
+.quiz-hint{background:color-mix(in srgb,#4FA8F8 10%,var(--surface2));border:1px solid color-mix(in srgb,#4FA8F8 35%,var(--line));border-radius:12px;padding:11px 16px;font-size:.85rem;font-weight:700;color:var(--muted);line-height:1.9;margin-bottom:16px}
+.quiz-act{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:18px;text-align:center}
 .quiz input{width:18px;height:18px;accent-color:#85ced1;margin-top:5px;flex:none}
 .faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
 .faq summary{padding:14px 18px;cursor:pointer;font-weight:700;font-size:.95rem;list-style:none}
@@ -398,7 +406,12 @@ html[dir="ltr"] .price .pbadge{transform:translateX(-50%)}
 .bmc-b{grid-column:1!important}
 .bmc-meta div{min-width:calc(50% - 5px)}
 }
-/* ---- v2.9: killer stats band (why page) ---- */
+/* ---- v2.9.1: SVG infographic watermark — colored text, no box, bottom-right ---- */
+.art-fig{position:relative}
+.art-fig::after,.fig-wm::after{content:"BusinessLink.ir";position:absolute;bottom:8px;right:12px;font-size:.68rem;font-weight:800;letter-spacing:.01em;color:#85ced1;opacity:.8;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+[data-theme="light"] .art-fig::after,[data-theme="light"] .fig-wm::after{opacity:.95}
+/* killer stats band */
+
 .kill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 10px}
 @media(max-width:900px){.kill-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:540px){.kill-grid{grid-template-columns:1fr}}

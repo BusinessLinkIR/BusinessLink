@@ -6,7 +6,7 @@ CHAPTERS_BODY = f'''
 <header class="page-head"><div class="container">
 <span class="kicker reveal" data-en="CHAPTERS">فصل‌ها</span>
 <h1 class="reveal" data-en-html="Find your <span class='grad-txt'>exclusive seat</span> in a HamAfza chapter">صندلی <span class="grad-txt">انحصاری</span> خود را در یک فصل هم‌افزا پیدا کنید</h1>
-<p class="hero-sub reveal" data-en="Like BNI's chapter model — built for Iran: one weekly meeting, one member per industry per chapter. When your seat is taken, your competitor cannot follow you in.">مدل فصل‌های BNI — ساخته‌شده برای ایران: یک جلسهٔ هفتگی، از هر صنعت فقط یک عضو در هر فصل. وقتی صندلی شما پر شود، رقیبتان نمی‌تواند دنبال شما بیاید.</p>
+<p class="hero-sub reveal" data-en="The proven chapter model — built for Iran: one weekly meeting, one member per industry per chapter. When your seat is taken, your competitor cannot follow you in.">مدل فصل اثبات‌شدهٔ جهانی — ساخته‌شده برای ایران: یک جلسهٔ هفتگی، از هر صنعت فقط یک عضو در هر فصل. وقتی صندلی شما پر شود، رقیبتان نمی‌تواند دنبال شما بیاید.</p>
 <div class="hero-cta reveal">
 <a class="btn btn-primary" href="join.html" data-en="Request an invitation →">درخواست دعوت‌نامه ←</a>
 <a class="btn btn-ghost" href="#start" data-en="Start a chapter in your city">فصل شهر خود را راه بیندازید</a>
@@ -73,11 +73,23 @@ CHAPTERS_BODY = f'''
 </div></section>
 '''
 
-ACADEMY_BODY = f'''
+ACADEMY_BODY = f'''<style>
+.vid-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:30px;text-align:start}}
+.vid-card{{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.25s;display:block}}
+.vid-card:hover{{transform:translateY(-4px);border-color:#2DD4A8;box-shadow:0 14px 34px rgba(0,0,0,.3)}}
+.vc-thumb{{position:relative;aspect-ratio:16/9;overflow:hidden}}
+.vc-thumb img{{width:100%;height:100%;object-fit:cover;display:block}}
+.vc-play{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#fff;background:rgba(4,10,18,.35);opacity:0;transition:.2s}}
+.vid-card:hover .vc-play{{{{opacity:1}}}}
+.vid-card b{{{{display:block;padding:12px 14px 4px;font-size:.86rem;line-height:1.7;color:var(--txt)}}}}
+.vid-card small{{{{display:block;padding:0 14px 12px;font-size:.7rem;color:var(--muted);line-height:1.7}}}}
+</style>
+
+
 <header class="page-head"><div class="container">
 <span class="kicker reveal" data-en="HAMAFZA ACADEMY">آکادمی هم‌افزا</span>
 <h1 class="reveal" data-en-html="Networking is a <span class='grad-txt'>learnable skill</span>">شبکه‌سازی یک مهارت <span class="grad-txt">قابل‌یادگیری</span> است</h1>
-<p class="hero-sub reveal" data-en="BNI proved that structured education makes members earn 2x more referrals. HamAfza Academy brings the same learning path to Iran — workshops, weekly articles, expert fireside chats and a certification track.">BNI اثبات کرد که آموزش ساختارمند ارجاع‌ها را چند برابر می‌کند. آکادمی هم‌افزا همین مسیر یادگیری را برای ایران می‌سازد — کارگاه، مقالهٔ هفتگی، گفتگوی تخصصی و مسیر گواهینامه.</p>
+<p class="hero-sub reveal" data-en="Structured education multiplies referrals — HamAfza Academy brings that learning path to Iran.">آموزش ساختارمند، ارجاع‌ها را چند برابر می‌کند — آکادمی هم‌افزا همین مسیر یادگیری را برای ایران می‌سازد.</p>
 <div class="hero-cta reveal">
 <a class="btn btn-primary" href="join.html" data-en="Unlock the academy →">ورود به آکادمی ←</a>
 <a class="btn btn-ghost" href="knowledge.html" data-en="Read this week's article">مقالهٔ این هفته</a>
@@ -108,6 +120,65 @@ ACADEMY_BODY = f'''
 </table>
 </div>
 <p class="reveal" style="color:var(--muted);font-size:.92rem;margin-top:20px" data-en="Education is included in membership — the academy is how members earn referrals, not how we earn fees.">آموزش جزء عضویت است — آکادمی راهِ کسب ارجاع توسط اعضاست، نه راه درآمد ما.</p>
+</div></section>
+
+<section class="alt"><div class="container center">
+<span class="eyebrow reveal" data-en="VIDEO LIBRARY — FROM THE GLOBAL HQ CHANNEL">ویدئوتک — از کانال رسمی دفتر مرکزی جهانی شبکه‌سازی</span>
+<h2 class="sec-title reveal" data-en="Learn from <span class='grad-txt'>real member stories</span>">از <span class="grad-txt">داستان‌های واقعی اعضا</span> بیاموزید</h2>
+<p class="sec-sub reveal" data-en="Ten selected videos from the official global networking channel — click each card to watch on YouTube; subtitles: CC → auto-translate → Persian.">۱۰ ویدئوی منتخب از کانال رسمی جهانی — روی هر کارت کلیک کنید تا در یوتیوب باز شود؛ برای زیرنویس فارسی: دکمهٔ CC ← مترجم خودکار ← فارسی.</p>
+<div class="vid-grid">
+<a class="vid-card reveal" href="https://www.youtube.com/watch?v=0fw6HlwdTUg" target="_blank" rel="noopener">
+<div class="vc-thumb"><img src="https://i.ytimg.com/vi/0fw6HlwdTUg/hqdefault.jpg" alt="چطور یک ارجاع به قرارداد ۱٫۵ میلیون دلاری تبدیل شد — داستان Hydro Pools" loading="lazy"><span class="vc-play">▶</span></div>
+<b data-en="How one referral turned into a $1.5M contract — Hydro Pools">چطور یک ارجاع به قرارداد ۱٫۵ میلیون دلاری تبدیل شد — داستان Hydro Pools</b>
+<small data-en="Watch on YouTube — subtitles: CC → auto-translate → Persian">تماشا در یوتیوب — زیرنویس: دکمهٔ CC ← مترجم خودکار ← فارسی</small>
+</a>
+<a class="vid-card reveal" href="https://www.youtube.com/watch?v=SpogHCX3Ly4" target="_blank" rel="noopener">
+<div class="vc-thumb"><img src="https://i.ytimg.com/vi/SpogHCX3Ly4/hqdefault.jpg" alt="بهترین اتفاق کسب‌وکارم — داستان دانکن وبستر" loading="lazy"><span class="vc-play">▶</span></div>
+<b data-en="By far the best thing I've ever done — Duncan Webster">بهترین اتفاق کسب‌وکارم — داستان دانکن وبستر</b>
+<small data-en="Watch on YouTube — subtitles: CC → auto-translate → Persian">تماشا در یوتیوب — زیرنویس: دکمهٔ CC ← مترجم خودکار ← فارسی</small>
+</a>
+<a class="vid-card reveal" href="https://www.youtube.com/watch?v=ywzrK7bFz6w" target="_blank" rel="noopener">
+<div class="vc-thumb"><img src="https://i.ytimg.com/vi/ywzrK7bFz6w/hqdefault.jpg" alt="اول بده، بعد بگیر — داستان اد ویلسون" loading="lazy"><span class="vc-play">▶</span></div>
+<b data-en="Show up to give — Ed Wilson">اول بده، بعد بگیر — داستان اد ویلسون</b>
+<small data-en="Watch on YouTube — subtitles: CC → auto-translate → Persian">تماشا در یوتیوب — زیرنویس: دکمهٔ CC ← مترجم خودکار ← فارسی</small>
+</a>
+<a class="vid-card reveal" href="https://www.youtube.com/watch?v=tASBou947i0" target="_blank" rel="noopener">
+<div class="vc-thumb"><img src="https://i.ytimg.com/vi/tASBou947i0/hqdefault.jpg" alt="چون یک ارجاع می‌تواند همه‌چیز را عوض کند" loading="lazy"><span class="vc-play">▶</span></div>
+<b data-en="Because one referral can change everything">چون یک ارجاع می‌تواند همه‌چیز را عوض کند</b>
+<small data-en="Watch on YouTube — subtitles: CC → auto-translate → Persian">تماشا در یوتیوب — زیرنویس: دکمهٔ CC ← مترجم خودکار ← فارسی</small>
+</a>
+<a class="vid-card reveal" href="https://www.youtube.com/watch?v=p-LVEtlFH04" target="_blank" rel="noopener">
+<div class="vc-thumb"><img src="https://i.ytimg.com/vi/p-LVEtlFH04/hqdefault.jpg" alt="داستان رندی — مسابقهٔ ویدئویی شبکه‌سازان" loading="lazy"><span class="vc-play">▶</span></div>
+<b data-en="Randy's story — Accelerate video contest">داستان رندی — مسابقهٔ ویدئویی شبکه‌سازان</b>
+<small data-en="Watch on YouTube — subtitles: CC → auto-translate → Persian">تماشا در یوتیوب — زیرنویس: دکمهٔ CC ← مترجم خودکار ← فارسی</small>
+</a>
+<a class="vid-card reveal" href="https://www.youtube.com/watch?v=-RoJ4vHByaA" target="_blank" rel="noopener">
+<div class="vc-thumb"><img src="https://i.ytimg.com/vi/-RoJ4vHByaA/hqdefault.jpg" alt="داستان اریک — مسابقهٔ ویدئویی شبکه‌سازان" loading="lazy"><span class="vc-play">▶</span></div>
+<b data-en="Eric's story — Accelerate video contest">داستان اریک — مسابقهٔ ویدئویی شبکه‌سازان</b>
+<small data-en="Watch on YouTube — subtitles: CC → auto-translate → Persian">تماشا در یوتیوب — زیرنویس: دکمهٔ CC ← مترجم خودکار ← فارسی</small>
+</a>
+<a class="vid-card reveal" href="https://www.youtube.com/watch?v=HtO_ed6PvI8" target="_blank" rel="noopener">
+<div class="vc-thumb"><img src="https://i.ytimg.com/vi/HtO_ed6PvI8/hqdefault.jpg" alt="داستان فرد — مسابقهٔ ویدئویی شبکه‌سازان" loading="lazy"><span class="vc-play">▶</span></div>
+<b data-en="Fred's story — Accelerate video contest">داستان فرد — مسابقهٔ ویدئویی شبکه‌سازان</b>
+<small data-en="Watch on YouTube — subtitles: CC → auto-translate → Persian">تماشا در یوتیوب — زیرنویس: دکمهٔ CC ← مترجم خودکار ← فارسی</small>
+</a>
+<a class="vid-card reveal" href="https://www.youtube.com/watch?v=l9Onxm5WaSc" target="_blank" rel="noopener">
+<div class="vc-thumb"><img src="https://i.ytimg.com/vi/l9Onxm5WaSc/hqdefault.jpg" alt="ریکاپ کنوانسیون جهانی ۲۰۲۶ — موناکو" loading="lazy"><span class="vc-play">▶</span></div>
+<b data-en="Global Convention 2026 recap — Monaco">ریکاپ کنوانسیون جهانی ۲۰۲۶ — موناکو</b>
+<small data-en="Watch on YouTube — subtitles: CC → auto-translate → Persian">تماشا در یوتیوب — زیرنویس: دکمهٔ CC ← مترجم خودکار ← فارسی</small>
+</a>
+<a class="vid-card reveal" href="https://www.youtube.com/watch?v=TlOT1vNzROY" target="_blank" rel="noopener">
+<div class="vc-thumb"><img src="https://i.ytimg.com/vi/TlOT1vNzROY/hqdefault.jpg" alt="مقصد کنوانسیون جهانی ۲۰۲۸ اعلام شد" loading="lazy"><span class="vc-play">▶</span></div>
+<b data-en="The 2028 global convention destination revealed">مقصد کنوانسیون جهانی ۲۰۲۸ اعلام شد</b>
+<small data-en="Watch on YouTube — subtitles: CC → auto-translate → Persian">تماشا در یوتیوب — زیرنویس: دکمهٔ CC ← مترجم خودکار ← فارسی</small>
+</a>
+<a class="vid-card reveal" href="https://www.youtube.com/watch?v=EUuWdA_8G5c" target="_blank" rel="noopener">
+<div class="vc-thumb"><img src="https://i.ytimg.com/vi/EUuWdA_8G5c/hqdefault.jpg" alt="هایلایت‌های کنفرانس ملی اندونزی ۲۰۲۶" loading="lazy"><span class="vc-play">▶</span></div>
+<b data-en="Indonesia national conference 2026 highlights">هایلایت‌های کنفرانس ملی اندونزی ۲۰۲۶</b>
+<small data-en="Watch on YouTube — subtitles: CC → auto-translate → Persian">تماشا در یوتیوب — زیرنویس: دکمهٔ CC ← مترجم خودکار ← فارسی</small>
+</a>
+</div>
+<div class="reveal" style="margin-top:22px"><a class="btn btn-ghost" href="https://youtube.com/@bniofficialchannelglobalhq" target="_blank" rel="noopener" data-en="📺 Browse the full YouTube channel →">📺 مرور کامل کانال یوتیوب ←</a></div>
 </div></section>
 
 <section><div class="container">
@@ -168,7 +239,7 @@ GUIDE_BODY = '''
 <section id="g-guide"><div class="container" style="max-width:900px">
 <span class="eyebrow reveal" data-en="01 · WHY REFERRALS WIN">۰۱ · چرا ارجاع برنده است</span>
 <h2 class="sec-title reveal" data-en="Warm introductions close <span class='grad-txt'>many times more deals</span>">معرفی گرم، <span class="grad-txt">چندین برابر</span> قرارداد می‌بندد</h2>
-<p class="reveal" style="color:var(--muted);text-align:justify" data-en="Across networking ecosystems worldwide, a large share of B2B business flows through referrals — BNI members alone reported 17.8M referrals and $26.7B of member-generated business in recent years. In Iran the pattern is even stronger: buyers trust a shared acquaintance far more than an ad or a cold DM. The problem was never the value of referrals — it was that nobody systematized them for the Iranian market.">در اکوسیستم‌های شبکه‌سازی جهان، سهم بزرگی از کسب‌وکار B2B از مسیر ارجاع جریان می‌یابد — اعضای BNI به‌تنهایی در سال‌های اخیر ۱۷٫۸ میلیون ارجاع و ۲۶٫۷ میلیارد دلار کسب‌وکار اعضا را گزارش کرده‌اند. در ایران این الگو قوی‌تر است: خریدار به یک آشنای مشترک خیلی بیشتر از تبلیغ یا دایرکت سرد اعتماد می‌کند. مشکل هرگز ارزش ارجاع نبود — مشکل این بود که کسی آن را برای بازار ایران نظام‌مند نکرده بود.</p>
+<p class="reveal" style="color:var(--muted);text-align:justify" data-en="Across networking ecosystems worldwide, a large share of B2B business flows through referrals — the largest global referral networks reported 17.8M referrals and $26.7B of member-generated business in recent years. In Iran the pattern is even stronger: buyers trust a shared acquaintance far more than an ad or a cold DM. The problem was never the value of referrals — it was that nobody systematized them for the Iranian market.">در اکوسیستم‌های شبکه‌سازی جهان، سهم بزرگی از کسب‌وکار B2B از مسیر ارجاع جریان می‌یابد — بزرگ‌ترین شبکه‌های ارجاع جهان در سال‌های اخیر ۱۷٫۸ میلیون ارجاع و ۲۶٫۷ میلیارد دلار کسب‌وکار اعضا را گزارش کرده‌اند. در ایران این الگو قوی‌تر است: خریدار به یک آشنای مشترک خیلی بیشتر از تبلیغ یا دایرکت سرد اعتماد می‌کند. مشکل هرگز ارزش ارجاع نبود — مشکل این بود که کسی آن را برای بازار ایران نظام‌مند نکرده بود.</p>
 <div class="stats reveal" style="margin-top:22px">
 <div class="stat"><b>۹۲٪</b><span data-en="Trust a friend's recommendation over any ad">اعتماد به توصیهٔ آشنا، بیش از هر تبلیغ</span></div>
 <div class="stat"><b>۸۴٪</b><span data-en="B2B purchases start with a referral">خریدهای B2B با ارجاع شروع می‌شود</span></div>
@@ -256,7 +327,7 @@ GUIDE_BODY = '''
 <span class="eyebrow reveal" data-en="FAQ" style="display:block;margin-top:44px">پرسش‌های پرتکرار</span>
 <div class="faq reveal" style="text-align:start;margin-top:16px">
 <details><summary data-en="What is B2B networking in simple words?">شبکه‌سازی B2B به زبان ساده چیست؟</summary><p data-en="Building a structured system of trusted business relationships that regularly bring you clients, partners and resources — instead of waiting for luck.">ساختن یک سیستم ساختارمند از روابط کسب‌وکاریِ قابل‌اعتماد که مرتب مشتری، شریک و منبع برایتان می‌آورد — به‌جای منتظر ماندن برای شانس.</p></details>
-<details><summary data-en="Does structured networking work in Iran?">آیا شبکه‌سازی ساختارمند در ایران جواب می‌دهد؟</summary><p data-en="The referral model is proven in 78 countries by BNI over 40 years. Iran has the culture (dowr-ha, anjoman-ha) but never had the structure — that is exactly what HamAfza builds.">مدل ارجاع در ۷۸ کشور و طی ۴۰ سال توسط BNI اثبات شده است. ایران فرهنگش را دارد (دورها، انجمن‌ها) اما ساختارش را نداشت — هم‌افزا دقیقاً همین را می‌سازد.</p></details>
+<details><summary data-en="Does structured networking work in Iran?">آیا شبکه‌سازی ساختارمند در ایران جواب می‌دهد؟</summary><p data-en="The referral model has been proven in 78 countries over 40 years. Iran has the culture (dowr-ha, anjoman-ha) but never had the structure — that is exactly what HamAfza builds.">مدل ارجاع طی ۴۰ سال در ۷۸ کشور اثبات شده است. ایران فرهنگش را دارد (دورها، انجمن‌ها) اما ساختارش را نداشت — هم‌افزا دقیقاً همین را می‌سازد.</p></details>
 <details><summary data-en="How long until the first real result?">اولین نتیجهٔ واقعی کی می‌آید؟</summary><p data-en="Give it 90 days: the first month builds profiles and trust, the second brings first introductions, the third brings the first documented deal or partnership. Anyone promising faster is selling noise.">۹۰ روز بدهید: ماه اول ساختن پروفایل و اعتماد است، ماه دوم اولین معرفی‌ها، ماه سوم اولین قرارداد یا شراکت مستند. هر کس سریع‌تر وعده داد، نویز می‌فروشد.</p></details>
 <details><summary data-en="How is HamAfza different from Telegram groups?">هم‌افزا چه فرقی با گروه‌های تلگرامی دارد؟</summary><p data-en="Verification, exclusive industry seats, weekly structured meetings, need lights, 1-2-1s and an owned follow-up cycle — everything groups don't have.">اعتبارسنجی، صندلی انحصاری صنعت، جلسات هفتگی ساختارمند، نور نیاز، گفتگوهای تک‌به‌تک و چرخهٔ پیگیری مالکیت‌دار — همهٔ چیزهایی که گروه‌ها ندارند.</p></details>
 </div>

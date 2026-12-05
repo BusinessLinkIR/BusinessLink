@@ -52,8 +52,8 @@ ARTICLE_FA = [
     ('li', 'برای هر معرفیِ در پیش‌رو، چهار تماس را از همین امروز در تقویم بگذارید.',
      'Put the four touches of every upcoming introduction in your calendar, starting today.'),
     ('h2', '۷) کلام آخر', '7) The bottom line'),
-    ('p', 'هم‌افزا ساخته شده تا همان کاری را برای بازار B2B ایران بکند که BNI چهل سال است در جهان می‌کند: تبدیل معرفیِ شانسی به یک سازمانِ ساختارمند با اعضای اعتبارسنجی‌شده، جلسات هفتگی و پیگیریِ مالکیت‌دار. اگر این مقاله برایتان مفید بود، آن را برای یک همکار بفرستید — و برای عضویت در نسل اول از صفحهٔ عضویت اقدام کنید.',
-     'HamAfza exists to do for Iran\'s B2B market what BNI has done worldwide for 40 years: turn random introductions into a structured organization with verified members, weekly meetings and owned follow-up. If this article helped, send it to a colleague — and apply for the first cohort on the membership page.'),
+    ('p', 'هم‌افزا ساخته شده تا کاری را برای بازار B2B ایران بکند که شبکه‌های ارجاع جهانی چهل سال است در جهان می‌کنند: تبدیل معرفیِ شانسی به یک سازمانِ ساختارمند با اعضای اعتبارسنجی‌شده، جلسات هفتگی و پیگیریِ مالکیت‌دار. اگر این مقاله برایتان مفید بود، آن را برای یک همکار بفرستید — و برای عضویت در نسل اول از صفحهٔ عضویت اقدام کنید.',
+     'HamAfza exists to do for Iran\'s B2B market what global referral networks have done worldwide for 40 years: turn random introductions into a structured organization with verified members, weekly meetings and owned follow-up. If this article helped, send it to a colleague — and apply for the first cohort on the membership page.'),
 ]
 
 def article_body():
@@ -110,7 +110,7 @@ ARTICLE_BODY = f'''
   <div class="ab-avatar">ام</div>
   <div>
     <div class="ab-name" data-en-html="Written by <a class='author-link' href='https://amirmotefaker.ir' target='_blank' rel='noopener'>Amir Motefaker</a>">نوشته از <a class="author-link" href="https://amirmotefaker.ir" target="_blank" rel="noopener">امیر متفکر</a></div>
-    <p data-en-html="Founder of HamAfza and the BusinessLink.ir network; active in B2B business development and structured networking. This article is part of the HamAfza weekly knowledge series. Direct contact: <a class='author-link' href='https://amirmotefaker.ir' target='_blank' rel='noopener'>amirmotefaker.ir</a>">بنیان‌گذار هم‌افزا و شبکهٔ BusinessLink.ir؛ فعال حوزهٔ توسعهٔ کسب‌وکار B2B و شبکه‌سازی ساختارمند. این نوشته بخشی از سری هفتگی پایگاه دانش هم‌افزاست. ارتباط مستقیم: <a class="author-link" href="https://amirmotefaker.ir" target="_blank" rel="noopener">amirmotefaker.ir</a></p>
+    <p data-en-html="Founder of HamAfza — weekly knowledge author. Contact: <a class='author-link' href='https://amirmotefaker.ir' target='_blank' rel='noopener'>amirmotefaker.ir</a>">بنیان‌گذار هم‌افزا و شبکهٔ BusinessLink.ir؛ فعال حوزهٔ توسعهٔ کسب‌وکار B2B و شبکه‌سازی ساختارمند. این نوشته بخشی از سری هفتگی پایگاه دانش هم‌افزاست. ارتباط مستقیم: <a class="author-link" href="https://amirmotefaker.ir" target="_blank" rel="noopener">amirmotefaker.ir</a></p>
   </div>
 </div>
 </article>
@@ -296,7 +296,7 @@ JOIN_BODY = '''
 <div class="ic">🤝</div>
 <div style="flex:1;min-width:260px">
 <b data-en="Success fee — the fair part of the model">کارمزد موفقیت — بخش عادلانهٔ مدل</b>
-<p data-en="On top of the subscription, 1% to 3% of each closed deal (depending on the level of matchmaking support) — aligned with the financial model of the business plan (scenario: ~40M toman success fee per contract). No deal, no fee.">در کنار اشتراک، ۱ تا ۳ درصد از هر قراردادی که از مسیر هم‌افزا بسته شود (بسته به سطح حمایت در تطبیق) — منطبق با مدل مالی بیزینس پلن (سناریو: حدود ۴۰ میلیون تومان کارمزد برای هر قرارداد). معامله نشد، کارمزدی هم نیست.</p>
+<p data-en="1% to 3% of each deal closed through HamAfza — no deal, no fee.">در کنار اشتراک، ۱ تا ۳ درصد از هر قراردادی که از مسیر هم‌افزا بسته شود (بسته به سطح حمایت در تطبیق) — منطبق با مدل مالی بیزینس پلن (سناریو: حدود ۴۰ میلیون تومان کارمزد برای هر قرارداد). معامله نشد، کارمزدی هم نیست.</p>
 </div>
 </div>
 
@@ -415,7 +415,7 @@ JOIN_BODY = '''
 
 <div class="card reveal" style="margin-top:26px">
   <h3 data-en="How membership review works">روال بررسی درخواست عضویت</h3>
-  <p style="color:var(--muted);font-size:.93rem" data-en="1) Submit the form → 2) A 20-minute call with our team → 3) Visit one chapter meeting as a guest → 4) Review by the founding board (identity, track record, industry seat availability) → 5) Onboarding + GAINS workshop. The whole process takes about a week.">۱) ارسال فرم ← ۲) تماس ۲۰ دقیقه‌ای با تیم ← ۳) حضور مهمان در یک جلسهٔ فصل ← ۴) بررسی توسط هیئت مؤسسین (هویت، سابقه، ظرفیت صندلی صنعت) ← ۵) راه‌اندازی + کارگاه GAINS. کل فرایند حدود یک هفته طول می‌کشد.</p>
+  <p style="color:var(--muted);font-size:.93rem" data-en="Form → 20-minute call → guest visit → board review → onboarding. About one week, end to end.">۱) ارسال فرم ← ۲) تماس ۲۰ دقیقه‌ای با تیم ← ۳) حضور مهمان در یک جلسهٔ فصل ← ۴) بررسی توسط هیئت مؤسسین (هویت، سابقه، ظرفیت صندلی صنعت) ← ۵) راه‌اندازی + کارگاه GAINS. کل فرایند حدود یک هفته طول می‌کشد.</p>
 </div>
 </div></section>
 
@@ -490,11 +490,22 @@ JOIN_BODY = '''
 '''
 
 # =============== ABOUT ===============
-ABOUT_BODY = f'''
+ABOUT_BODY = '''
+<style>
+.founder-card{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+.founder-photo{width:150px;height:150px;border-radius:24px;object-fit:cover;flex:none;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.founder-badges{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.founder-badges span{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.76rem;font-weight:700;color:var(--muted)}
+.founder-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.fbtn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:9px 16px;font-size:.85rem;font-weight:800;border:1px solid var(--line2);transition:.2s}
+.fbtn:hover{transform:translateY(-2px);border-color:transparent;background:var(--grad);color:#04121C}
+.fbtn svg{width:17px;height:17px;fill:currentColor}
+</style>
+
 <header class="page-head"><div class="container">
 <span class="kicker reveal" data-en="ABOUT US">دربارهٔ ما</span>
 <h1 class="reveal" data-en-html="Building Iran's largest <span class='grad-txt'>networking organization</span>">در حال ساختن <span class="grad-txt">بزرگ‌ترین سازمان شبکه‌سازی ایران</span></h1>
-<p class="hero-sub reveal" data-en="HamAfza is not a group chat. It is an organization — with chapters, standards, meetings, events and an owned follow-up process.">هم‌افزا یک گروه چتی نیست. یک سازمان است — با فصل‌های شهری، استانداردها، جلسات، رویدادها و فرایند پیگیری مالکیت‌دار.</p>
+<p class="hero-sub reveal" data-en="An organization with city chapters, standards, weekly meetings and owned follow-up — not a group chat.">یک سازمان با فصل‌های شهری، استانداردها، جلسات هفتگی و پیگیری مالکیت‌دار — نه یک گروه چت.</p>
 </div></header>
 
 <section><div class="container">
@@ -502,17 +513,24 @@ ABOUT_BODY = f'''
   <div>
     <span class="eyebrow reveal" data-en="OUR STORY">داستان ما</span>
     <h2 class="sec-title reveal" data-en="From a pattern we saw, <span class='grad-txt'>to a system we built</span>">از الگویی که دیدیم، <span class="grad-txt">به سیستمی که ساختیم</span></h2>
-    <p class="reveal" style="color:var(--muted);font-size:.97rem;text-align:justify">سال‌ها در بازار ایران یک الگوی تکراری دیدیم: بهترین معاملات B2B از مسیر «معرفیِ آشنا به آشنا» اتفاق می‌افتند، اما هیچ‌کس این مسیر را ساختارمند نکرده است. گروه‌های تلگرامی نویز دارند، رویدادها یک‌باره‌اند و لینکدین پیگیری ایرانی ندارد. در همان حال، BNI در ۷۸ کشور ثابت کرد که یک سیستم ارجاع ساختارمند چه می‌تواند بسازد — فقط با فرهنگ و قیمتِ خودش جایی برای ایران نداشت. هم‌افزا (هم‌افزایی = ۱+۱&gt;۲) پاسخ ما است: همان انضباط جهانی، با اعتبارسنجی ایرانی، قیمت بومی و پلتفرم دوزبانه.</p>
+    <p class="reveal" style="color:var(--muted)" data-en="Iran's best B2B deals happen through introductions — global referral networks proved it for 40 years; HamAfza builds that engine for Iran.">بهترین معاملات B2B ایران از مسیر «معرفی» می‌گذرد؛ شبکه‌های ارجاع جهانی چهل سال اثباتش کرده‌اند — هم‌افزا همان موتور را برای ایران می‌سازد.</p>
   </div>
   <div>
     <span class="eyebrow reveal" data-en="VISION &amp; MISSION">چشم‌انداز و مأموریت</span>
     <div class="card reveal" style="border-color:rgba(45,212,168,.4)">
       <h3 data-en="🎯 Vision">🎯 چشم‌انداز</h3>
-      <p data-en="Iran's largest networking organization: 1,000 verified members across 12 cities, running weekly referral chapters — the default place where Iranian B2B deals begin.">بزرگ‌ترین سازمان شبکه‌سازی ایران: ۱٬۰۰۰ عضو اعتبارسنجی‌شده در ۱۲ شهر با فصل‌های هفتگی ارجاع — مکان پیش‌فرضِ شروع معاملات B2B ایران.</p>
+      <p data-en="1,000 verified members in 12 cities — the default place where Iranian B2B deals begin.">۱٬۰۰۰ عضو اعتبارسنجی‌شده در ۱۲ شهر — مکان پیش‌فرضِ شروع معاملات B2B ایران.</p>
       <h3 style="margin-top:16px" data-en="🧭 Mission">🧭 مأموریت</h3>
-      <p data-en="Turn chance-based introductions into an engineered, accountable process — and give Iranian SMEs the referral engine that global businesses have had for 40 years.">تبدیل معرفی‌های شانسی به یک فرایند مهندسی‌شده و پاسخگو — و دادن موتور ارجاعی به SMEهای ایرانی که کسب‌وکارهای جهانی چهل سال است دارند.</p>
+      <p data-en="Turn chance-based introductions into an engineered, accountable process.">تبدیل معرفی‌های شانسی به فرایندی مهندسی‌شده و پاسخگو.</p>
     </div>
   </div>
+</div>
+
+<div class="stats reveal" style="margin-top:40px">
+  <div class="stat"><b data-en="100">۱۰۰</b><span data-en="Founding members — first cohort">عضو مؤسس — نسل اول</span></div>
+  <div class="stat"><b data-en="60">۶۰</b><span data-en="Days to the first real contract">روز تا اولین قرارداد واقعی</span></div>
+  <div class="stat"><b data-en="90">۹۰</b><span data-en="Day pilot — or the model gets revised">روز پایلوت — وگرنه مدل بازنگری می‌شود</span></div>
+  <div class="stat"><b data-en="12">۱۲</b><span data-en="Target cities in year one">شهر هدف در سال اول</span></div>
 </div>
 </div></section>
 
@@ -520,27 +538,50 @@ ABOUT_BODY = f'''
 <span class="eyebrow reveal" data-en="VALUES">ارزش‌ها</span>
 <h2 class="sec-title reveal" data-en="Four rules that <span class='grad-txt'>never bend</span>">چهار قاعده‌ای که <span class="grad-txt">هرگز نمی‌شکنند</span></h2>
 <div class="grid g4" style="margin-top:36px;text-align:start">
-  <div class="card reveal"><div class="ic">🪑</div><h3 data-en="One seat per industry">یک صندلی برای هر صنعت</h3><p data-en="Competition stays outside the room so cooperation can live inside it.">رقابت بیرونِ اتاق می‌ماند تا همکاری داخلش نفس بکشد.</p></div>
-  <div class="card reveal"><div class="ic">🔒</div><h3 data-en="Consent before exposure">رضایت قبل از دیده‌شدن</h3><p data-en="No opportunity, profile or introduction is shared without both parties' explicit consent.">هیچ فرصت، پروفایل یا معرفی‌ای بدون رضایت صریح هر دو طرف به اشتراک گذاشته نمی‌شود.</p></div>
-  <div class="card reveal"><div class="ic">📊</div><h3 data-en="Publish the numbers">اعداد را منتشر کن</h3><p data-en="MVP in 60 days, pilot in 90 — and if we miss, we say it publicly and revise.">MVP در ۶۰ روز، پایلوت در ۹۰ — اگر برسیم می‌گوییم، اگر نرسیم رسا می‌گوییم و بازنگری می‌کنیم.</p></div>
-  <div class="card reveal"><div class="ic">🤝</div><h3 data-en="Givers gain">دهندگان، برندگان‌اند</h3><p data-en="Members earn standing by referring others first — the oldest rule of trust, made systematic.">اعتبار اعضا با «اول ارجاع دادن» ساخته می‌شود — کهن‌ترین قاعدهٔ اعتماد، سیستمی‌شده.</p></div>
+  <div class="card reveal"><div class="ic">🪑</div><h3 data-en="One seat per industry">یک صندلی برای هر صنعت</h3><p data-en="Competition stays outside; cooperation lives inside.">رقابت بیرونِ اتاق می‌ماند تا همکاری داخلش نفس بکشد.</p></div>
+  <div class="card reveal"><div class="ic">🔒</div><h3 data-en="Consent before exposure">رضایت قبل از دیده‌شدن</h3><p data-en="Nothing is shared without both parties' explicit consent.">هیچ‌چیز بدون رضایت صریح هر دو طرف به اشتراک گذاشته نمی‌شود.</p></div>
+  <div class="card reveal"><div class="ic">📊</div><h3 data-en="Publish the numbers">اعداد را منتشر کن</h3><p data-en="MVP in 60 days, pilot in 90 — and we report publicly either way.">MVP در ۶۰ روز، پایلوت در ۹۰ — و نتیجه را رسا گزارش می‌کنیم.</p></div>
+  <div class="card reveal"><div class="ic">🤝</div><h3 data-en="Givers gain">دهندگان، برندگان‌اند</h3><p data-en="Standing is earned by referring others first.">اعتبار با «اول ارجاع دادن» ساخته می‌شود.</p></div>
 </div>
 </div></section>
 
-<section><div class="container">
-<div class="card reveal" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
-  <img src="/assets/img/amir-320.png" alt="امیر متفکر، بنیان‌گذار هم‌افزا" style="width:84px;height:84px;border-radius:20px;object-fit:cover;flex:none" loading="lazy">
+<section><div class="container center">
+<span class="eyebrow reveal" data-en="THE FOUNDER">بنیان‌گذار</span>
+<h2 class="sec-title reveal" data-en="The person <span class='grad-txt'>behind HamAfza</span>">آدمِ پشتِ <span class="grad-txt">هم‌افزا</span></h2>
+<div class="card reveal founder-card" style="text-align:start;margin-top:30px">
+  <img class="founder-photo" src="/assets/img/amir.png" alt="امیر متفکر — بنیان‌گذار هم‌افزا" loading="lazy">
   <div style="flex:1;min-width:260px">
-    <h3 data-en-html="Founder — <a class='author-link' href='https://amirmotefaker.ir' target='_blank' rel='noopener'>Amir Motefaker</a>">بنیان‌گذار — <a class="author-link" href="https://amirmotefaker.ir" target="_blank" rel="noopener">امیر متفکر</a></h3>
-    <p style="color:var(--muted);font-size:.93rem" data-en="Business-development practitioner and builder of structured B2B networks. Amir leads HamAfza's first cohort, writes the weekly knowledge-base articles and hosts the expert fireside chats.">فعال حوزهٔ توسعهٔ کسب‌وکار و سازندهٔ شبکه‌های ساختارمند B2B. امیر رهبری نسل اول هم‌افزا، نگارش مقالات هفتگی پایگاه دانش و میزبانی گفتگوهای تخصصی را بر عهده دارد. ارتباط مستقیم: <a class="author-link" href="https://amirmotefaker.ir" target="_blank" rel="noopener">amirmotefaker.ir</a></p>
+    <h3 data-en-html="Amir Motefaker — Founder">امیر متفکر — بنیان‌گذار</h3>
+    <div class="founder-badges">
+      <span data-en="Founder &amp; CEO @ PrimeSYS">بنیان‌گذار و مدیرعامل PrimeSYS</span>
+      <span data-en="Business Networker">شبکه‌ساز حرفه‌ای</span>
+      <span data-en="Negotiator">مذاکره‌کننده</span>
+      <span data-en="Regular &amp; Persistent">منظم و پیگیر</span>
+    </div>
+    <p style="color:var(--muted);line-height:2" data-en="In tech and business development since 1990; founder &amp; CEO of PrimeSYS; creator of HamAfza (BusinessLink.ir) and author of its weekly knowledge-base articles.">از سال ۱۹۹۰ در حوزهٔ فناوری و توسعهٔ کسب‌وکار فعال است؛ بنیان‌گذار و مدیرعامل PrimeSYS؛ سازندهٔ هم‌افزا (BusinessLink.ir) و نویسندهٔ مقالات هفتگی پایگاه دانش.</p>
+    <div class="founder-links">
+      <a class="fbtn" href="https://www.linkedin.com/in/amirmotefaker" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.2 8h4.6v14.8H.2V8zm7.6 0h4.4v2h.1c.6-1.1 2.1-2.3 4.3-2.3 4.6 0 5.4 3 5.4 6.9v8.2h-4.6v-7.3c0-1.7 0-4-2.4-4s-2.8 1.9-2.8 3.9v7.4H7.8V8z"/></svg><span data-en="LinkedIn — /in/amirmotefaker">لینکدین امیر متفکر</span></a>
+      <a class="fbtn" href="https://amirmotefaker.ir" target="_blank" rel="noopener"><span>🌐</span><span data-en="Personal website — amirmotefaker.ir">وب‌سایت شخصی</span></a>
+    </div>
   </div>
 </div>
+</div></section>
+
+<section class="alt"><div class="container center">
+  <div class="cta-box reveal">
+    <h2 class="sec-title" data-en="Want to build <span class='grad-txt'>with us</span>?">می‌خواهید با ما <span class="grad-txt">بسازید</span>؟</h2>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px">
+      <a class="btn btn-primary" href="join.html" data-en="Apply for membership →">درخواست عضویت ←</a>
+      <a class="btn btn-ghost" href="contact.html" data-en="Talk to us directly">مستقیم با ما حرف بزنید</a>
+    </div>
+  </div>
 </div></section>
 '''
 
 # =============== CONTACT ===============
 CONTACT_BODY = f'''
-<header class="page-head"><div class="container">
+<style>.contact-page p{{text-align:justify;text-justify:inter-word;line-height:2}}.contact-page .card p{{color:var(--muted);font-size:.92rem}}</style>
+<header class="page-head contact-page"><div class="container">
 <span class="kicker reveal" data-en="CONTACT">تماس با ما</span>
 <h1 class="reveal" data-en="Talk to us <span class='grad-txt'>directly</span> — we answer personally">مستقیم <span class="grad-txt">با ما صحبت کنید</span> — شخصاً پاسخ می‌دهیم</h1>
 <p class="hero-sub reveal" data-en="Questions about membership, events, partnership or corporate plans? Pick the fastest channel.">سؤالی دربارهٔ عضویت، رویدادها، همکاری یا پلن‌های سازمانی دارید؟ سریع‌ترین کانال را انتخاب کنید.</p>
