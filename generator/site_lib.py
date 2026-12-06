@@ -375,6 +375,12 @@ html[dir="ltr"] .price .pbadge{transform:translateX(-50%)}
 @media(max-width:960px){.nav-links.open{display:flex}
 .burger{display:block}
 .nav-cta .btn{display:none}}
+/* ---- v2.14.0: partner program + brand store + media (roadmap phase 5) ---- */
+.cart-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+.cart-row:last-child{border-bottom:none}
+.cart-row p{margin:0}
+.qty{display:flex;align-items:center;gap:10px}
+.qty b{min-width:28px;text-align:center;color:var(--text)}
 /* ---- v2.13.0: pilot event calendar + 4-level academy (roadmap phase 4) ---- */
 .ev-cap{height:8px;border-radius:6px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:10px 0 4px}
 .ev-cap-bar{height:100%;background:var(--grad);transition:width .4s}
@@ -676,7 +682,7 @@ JS = '''
 })();
 '''
 
-SITE_VER = "2.13.0"  # bump on every release — asset cache-busting
+SITE_VER = "2.14.0"  # bump on every release — asset cache-busting
 
 def head(title_fa, desc_fa, path, ogtype='website', extra_jsonld=''):
     return f'''<meta charset="UTF-8">
@@ -736,6 +742,9 @@ NAV_LINKS = [  # kept for footer
     ('members.html', 'دایرکتوری اعضا', 'Member Directory'),
     ('referral.html', 'موتور ارجاع', 'Referral Engine'),
     ('president.html', 'داشبورد رئیس فصل', 'President Dashboard'),
+    ('partner.html', 'برنامهٔ پارتنر', 'Partner Program'),
+    ('store.html', 'فروشگاه برندینگ', 'Brand Store'),
+    ('media.html', 'رسانه و خبر', 'Media & Press'),
     ('about.html', 'دربارهٔ ما', 'About'),
     ('contact.html', 'تماس', 'Contact'),
     ('privacy.html', 'حریم خصوصی', 'Privacy'),
@@ -763,6 +772,9 @@ NAV_GROUPS = [
                           ('members.html', 'دایرکتوری اعضا', 'Member Directory')]),
     ('مدیریت فصل', 'Chapter Ops', [('referral.html', 'موتور ارجاع', 'Referral Engine'),
                           ('president.html', 'داشبورد رئیس فصل', 'President Dashboard')]),
+    ('برند', 'Brand', [('partner.html', 'برنامهٔ پارتنر', 'Partner Program'),
+                          ('store.html', 'فروشگاه برندینگ', 'Brand Store'),
+                          ('media.html', 'رسانه و خبر', 'Media & Press')]),
     (None, 'join.html', 'عضویت', 'Join'),
 ]
 

@@ -147,6 +147,7 @@ MEMBER_BODY = f'''
 <p style="color:var(--muted);font-size:.85rem;margin-top:12px" data-en="Book your 20-minute verification interview to lock your exclusive industry seat.">مصاحبهٔ اعتبارسنجی ۲۰ دقیقه‌ای خود را رزرو کنید تا صندلی انحصاری صنعت‌تان نهایی شود.</p>
 <a class="btn btn-ghost" href="find-a-chapter.html" data-en="Pick my chapter">انتخاب فصل من</a>
 <a class="btn btn-ghost" href="referral.html" data-en="Register a referral">ثبت ارجاع</a>
+<a class="btn btn-ghost" href="store.html" data-en="Brand store">فروشگاه برندینگ</a>
 </div>
 <form class="visit-form reveal" onsubmit="return saveGains(event)">
 <p style="margin:0 0 12px;font-weight:700;color:var(--accText)" data-en="GAINS — the five keys of a powerful referral profile">GAINS — پنج کلید پروفایل ارجاع قدرتمند</p>

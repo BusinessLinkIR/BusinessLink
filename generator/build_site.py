@@ -17,6 +17,7 @@ import site_pages9 as P9
 import site_pages10 as P10
 import site_pages11 as P11
 import site_pages12 as P12
+import site_pages13 as P13
 from datetime import datetime
 import articles_reg as R
 import article_lib as AL
@@ -132,6 +133,18 @@ PAGES = [
      'داشبورد رئیس فصل هم‌افزا — حضور، تراز ارجاع، گزارش ماهانه — BusinessLink.ir',
      'داشبورد رئیس فصل هم‌افزا برای فصل بنیان‌گذار قزوین: حضور هفتگی، ارجاع‌های داده/گرفته، چراغ‌های فرصت و گزارش ماهانهٔ قابل ذخیره به PDF.',
      P11.PRESIDENT_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('president.html', 'داشبورد رئیس فصل', 'President Dashboard')),
+    ('partner.html',
+     'برنامهٔ پارتنر هم‌افزا — ارجاع در مقیاس برای برندها — BusinessLink.ir',
+     'برندها برای دسترسی به جریان ارجاع از پیش تأییدشدهٔ شبکهٔ هم‌افزا پول می‌دهند: ۴ گام عضویت پارتنر، پکیج‌های اسپانسری برنزی/نقره‌ای/طلایی و گزارش ماهانهٔ تراز ارجاع.',
+     P13.PARTNER_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('partner.html', 'برنامهٔ پارتنر', 'Partner Program')),
+    ('store.html',
+     'فروشگاه برندینگ هم‌افزا — پوشاک، استند فصل، هدایای ارجاع — BusinessLink.ir',
+     'کاتالوگ برندینگ فصل‌های پایلوت هم‌افزا: ت‌شرت و پولوشرت، استند پارچه‌ای فصل، نشان صندلی صنعت و هدایای ارجاع — سفارش آنلاین، پرداخت و تحویل حضوری.',
+     P13.STORE_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('store.html', 'فروشگاه برندینگ', 'Brand Store')),
+    ('media.html',
+     'رسانه و خبر هم‌افزا — سرگذشت پروژه، پادکست، کیت رسانه‌ای — BusinessLink.ir',
+     'اتاق خبر هم‌افزا: نقاط عطف واقعی پروژه، برنامهٔ پادکست ده‌اپیزودی و کیت رسانه‌ای با لوگوهای رسمی.',
+     P13.MEDIA_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('media.html', 'رسانه و خبر', 'Media & Press')),
     ('academy.html',
      'آکادمی هم‌افزا — آموزش شبکه‌سازی ساختارمند و مسیر اتصال‌گر ارشد — BusinessLink.ir',
      'آکادمی هم‌افزا: مسیر یادگیری ۴ سطحی از مهمان تا اتصال‌گر ارشد، کارگاه GAINS، مقالات هفتگی، گفتگوهای تخصصی و نشست‌های صنایع — آموزش جزء عضویت است.',
