@@ -370,6 +370,50 @@ html[dir="ltr"] .price .pbadge{transform:translateX(-50%)}
 @media(max-width:960px){.nav-links.open{display:flex}
 .burger{display:block}
 .nav-cta .btn{display:none}}
+/* ---- v2.12.0: referral engine + president dashboard (roadmap phase 3) ---- */
+.pipe{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.pd{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;color:var(--dim);background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:3px 10px}
+.pd i{width:8px;height:8px;border-radius:50%;background:var(--line);display:inline-block}
+.pd.done{color:var(--accText);border-color:var(--accText)}
+.pd.done i{background:var(--accText)}
+.pd.active{color:var(--text);border-color:var(--acc);background:var(--accBg)}
+.pd.active i{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.own-in{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font:inherit;flex:1;min-width:120px}
+.btn-sm{padding:8px 14px;font-size:.82rem}
+.urg-row{display:flex;gap:10px;flex-wrap:wrap}
+.urg{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-size:.85rem;cursor:pointer;background:var(--bg)}
+.urg input{accent-color:var(--acc)}
+.u-now{border-color:#ff8a80;color:#ff8a80}
+.u-week{border-color:#ffd54f;color:#ffd54f}
+.u-later{border-color:#69f0ae;color:#69f0ae}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.kpi{text-align:center;padding:22px 14px}
+.kpi .ic{font-size:1.6rem;margin-bottom:6px}
+.kpi-n{font-size:1.9rem;font-weight:900;color:var(--accText);margin:0}
+.light-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line)}
+.light-item:last-child{border-bottom:none}
+.light-item .lg{font-size:1.2rem;line-height:1.2}
+.light-item p{margin:0;color:var(--muted);font-size:.9rem}
+.att-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.att-row b{min-width:140px}
+.att-weeks{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+.wk-btn{width:34px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--dim);cursor:pointer;font:inherit;font-size:.8rem}
+.wk-btn.on{background:var(--acc);border-color:var(--acc);color:#04121C;font-weight:800}
+.att-rate{color:var(--accText);font-size:.8rem;font-weight:700}
+.report-sheet{background:#fff;color:#111;border-radius:var(--radius);padding:36px}
+.report-sheet h2{color:#0a2540;margin:0 0 4px}
+.report-sheet h3{color:#0a2540;margin:20px 0 8px;font-size:1rem}
+.report-sheet p{color:#333;margin:2px 0}
+.report-sheet .rep-meta{font-size:.8rem;color:#666!important}
+.rep-table{width:100%;border-collapse:collapse;margin-top:16px;background:#fff!important}
+.rep-table td{background:#fff!important}
+.rep-table th,.rep-table td{border:1px solid #cbd5e1!important;padding:8px 10px;font-size:.85rem;color:#111!important}
+.rep-table th{background:#f1f5f9;color:#0a2540!important}
+.report-sheet ul{margin:8px 0 0;padding-inline-start:20px}
+.report-sheet li{color:#333;font-size:.85rem;margin:4px 0}
+.report-sheet .rep-foot{margin-top:18px;font-size:.75rem;color:#666!important;border-top:1px solid #e2e8f0;padding-top:10px}
+@media print{body{background:#fff!important}nav,footer,.page-head,.no-print{display:none!important}main{padding:0!important}.report-sheet{border-radius:0;padding:10px}}
+.rep-wrap{overflow-x:auto}
 /* ---- v2.11.0: member portal + directory (roadmap phase 2) ---- */
 .visit-form textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font:inherit;margin:4px 0 12px;resize:vertical;font-family:inherit}
 .visit-form label{margin-top:6px}

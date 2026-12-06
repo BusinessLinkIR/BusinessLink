@@ -15,6 +15,7 @@ import site_pages6 as P6
 import site_pages8 as P8
 import site_pages9 as P9
 import site_pages10 as P10
+import site_pages11 as P11
 from datetime import datetime
 import articles_reg as R
 import article_lib as AL
@@ -122,6 +123,14 @@ PAGES = [
      'دایرکتوری اعضای تأییدشدهٔ هم‌افزا — از هر صنعت یک نفر — BusinessLink.ir',
      'دایرکتوری اعضای تأییدشدهٔ هم‌افزا با جست‌وجو: نام کوچک، صنعت و فصل — شروع با فصل بنیان‌گذار قزوین. شمارهٔ تماس هرگز منتشر نمی‌شود.',
      P10.DIRECTORY_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('members.html', 'دایرکتوری اعضا', 'Member Directory')),
+    ('referral.html',
+     'موتور ارجاع هم‌افزا — ارجاع ۳۰ ثانیه‌ای، ردیابی تا قرارداد — BusinessLink.ir',
+     'موتور ارجاع «هم‌افزا لایت»: فرم ثبت ارجاع ۳۰ ثانیه‌ای (چه کسی، چه نیاز، چه فوریت) و مسیر پیگیری ۴ مرحله‌ای با مالک مشخص: تماس ← جلسه ← پیش‌فاکتور ← قرارداد. بدون کاغذ و بدون تلگرام.',
+     P11.REFERRAL_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('referral.html', 'موتور ارجاع', 'Referral Engine')),
+    ('president.html',
+     'داشبورد رئیس فصل هم‌افزا — حضور، تراز ارجاع، گزارش ماهانه — BusinessLink.ir',
+     'داشبورد رئیس فصل هم‌افزا برای فصل بنیان‌گذار قزوین: حضور هفتگی، ارجاع‌های داده/گرفته، چراغ‌های فرصت و گزارش ماهانهٔ قابل ذخیره به PDF.',
+     P11.PRESIDENT_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('president.html', 'داشبورد رئیس فصل', 'President Dashboard')),
     ('academy.html',
      'آکادمی هم‌افزا — آموزش شبکه‌سازی ساختارمند و مسیر اتصال‌گر ارشد — BusinessLink.ir',
      'آکادمی هم‌افزا: مسیر یادگیری ۴ سطحی از مهمان تا اتصال‌گر ارشد، کارگاه GAINS، مقالات هفتگی، گفتگوهای تخصصی و نشست‌های صنایع — آموزش جزء عضویت است.',
