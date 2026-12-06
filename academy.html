@@ -31,7 +31,7 @@
 <meta name="twitter:description" content="آکادمی هم‌افزا: مسیر یادگیری ۴ سطحی از مهمان تا اتصال‌گر ارشد، کارگاه گینز، مقالات هفتگی، گفتگوهای تخصصی و نشست‌های صنایع ، آموزش جزء عضویت است.">
 <meta name="twitter:image" content="https://businesslink.ir/og-image.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-<link rel="stylesheet" href="/assets/style.css?v=2.12.0">
+<link rel="stylesheet" href="/assets/style.css?v=2.13.0">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://businesslink.ir/#org","name":"هم‌افزا (HAMAFZA)","alternateName":["HamAfza","BusinessLink.ir"],"url":"https://businesslink.ir/","logo":"https://businesslink.ir/logo/logo-mark-512.png","image":"https://businesslink.ir/og-image.png","description":"بزرگ‌ترین سازمان شبکه‌سازی کسب‌وکار ایران ، جامعهٔ حرفه‌ای اعتبارسنجی‌شده، مرکز فرصت‌های B2B، تطبیق هدفمند انسانی و رویدادهای شبکه‌سازی.","founder":{"@id":"https://amirmotefaker.ir/#person"},"contactPoint":{"@type":"ContactPoint","telephone":"+98-912-789-3644","contactType":"customer service","availableLanguage":["fa","en"]},"sameAs":["https://t.me/AmirMotefaker","https://amirmotefaker.ir"]},
@@ -171,6 +171,111 @@
 </div>
 </section>
 
+<section class="alt"><div class="container">
+<span class="eyebrow reveal" data-en="THE 4-LEVEL PATH">مسیر ۴ سطحی</span>
+<h2 class="sec-title reveal" data-en-html="From guest to <span class='grad-txt'>mentor ,  inside this site</span>">از مهمان تا <span class="grad-txt">مربی ، در همین سایت</span></h2>
+<p class="reveal" style="color:var(--muted);text-align:justify" data-en="Four levels, a 3-question quiz per level, and a badge that appears in your member portal. Every new member completes the whole training path right here ,  no external platform, no cost.">چهار سطح، سه سؤال کوتاه برای هر سطح، و نسلی که در پورتال عضو نمایش داده می‌شود. هر عضو جدید مسیر آموزش را کامل در همین سایت طی می‌کند ، بدون پلتفرم جانبی، بدون هزینه.</p>
+<div class="kpi-row reveal" style="max-width:420px;margin:16px 0 0">
+<div class="card kpi"><div class="ic">🎖</div><p class="kpi-n" id="acProg">۰ از ۴</p><p style="color:var(--muted)" data-en="Badges earned">نشان‌های گرفته‌شده</p></div>
+</div>
+<div class="ac-chips reveal" id="acChips"></div>
+<div class="grid g2" id="lvGrid" style="margin-top:18px"></div>
+<p class="qres no-print" id="acResult" style="display:none;text-align:center"></p>
+<div class="center no-print" style="margin-top:14px"><button class="btn btn-ghost btn-sm" onclick="resetAc()" data-en="Reset my badges">پاک‌کردن نشان‌ها</button></div>
+</div></section>
+
+<script>
+/* v2.13.0 ,  structured 4-level academy with quizzes and badges (phase 4) */
+var LV=[
+ {id:'lv1', t:'سطح ۱ ، شروع', badge:'🌱', en:'Start',
+  les:['دستور جلسهٔ ۶۰ دقیقه‌ای و چراییِ ساختار','اصل «از هر صنعت یک نفر» و صندلی انحصاری صنعت','دو جلسهٔ مهمان رایگان و مسیر عضویت'],
+  qs:[{q:'هر جلسهٔ هم‌افزا چقدر طول می‌کشد؟',o:['۶۰ دقیقه','۹۰ دقیقه','۲ ساعت'],a:0},
+      {q:'اصل «از هر صنعت یک نفر» یعنی چه؟',o:['اعضای هر صنعت با هم رقابت می‌کنند','از هر صنعت فقط یک صندلی وجود دارد','عضویت بدون محدودیت است'],a:1},
+      {q:'قبل از عضویت چه فرصتی دارید؟',o:['یک تماس تلفنی','تخفیف عضویت','دو جلسهٔ مهمان رایگان'],a:2}]},
+ {id:'lv2', t:'سطح ۲ ، ارجاع‌دهنده', badge:'🤝', en:'Referrer',
+  les:['پروفایل GAINS: پنج کلید ارجاع‌پذیری','فرم ۳۰ ثانیه‌ای: چه کسی، چه نیاز، چه فوریت','مسیر پیگیری ۴ مرحله‌ای: تماس ← جلسه ← پیش‌فاکتور ← قرارداد'],
+  qs:[{q:'فرم ثبت ارجاع ۳۰ ثانیه‌ای از کدام فیلدها تشکیل شده است؟',o:['چه کسی، چه نیاز، چه فوریت','نام شرکت و سمت','شمارهٔ قرارداد و مبلغ'],a:0},
+      {q:'اولین مرحلهٔ مسیر پیگیری ارجاع چیست؟',o:['پیش‌فاکتور','تماس','امضای قرارداد'],a:1},
+      {q:'پنج کلید پروفایل GAINS کدام‌اند؟',o:['اهداف، دستاوردها، علایق، شبکه‌ها، مهارت‌ها','قیمت، محصول، بازار، رقیب، برند','حضور، ارجاع، قرارداد، پیگیری، گزارش'],a:0}]},
+ {id:'lv3', t:'سطح ۳ ، رئیس فصل', badge:'📊', en:'Chapter President',
+  les:['حضور هفتگی و چراغ‌های فرصت داشبورد','تراز ارجاع: داده در برابر گرفته','گزارش ماهانهٔ فصل و ذخیرهٔ PDF'],
+  qs:[{q:'چراغ قرمز فرصت در داشبورد رئیس فصل یعنی چه؟',o:['ارجاعی بیش از ۷ روز در مرحلهٔ «تماس» متوقف مانده','ظرفیت رویداد پر شده','حضور ۱۰۰٪ است'],a:0},
+      {q:'ابزار ثبت حضور هفتگی کجاست؟',o:['دایرکتوری اعضا','داشبورد رئیس فصل','پورتال عضو'],a:1},
+      {q:'گزارش ماهانهٔ فصل چگونه به PDF تبدیل می‌شود؟',o:['با دکمهٔ «چاپ / ذخیره به PDF»','با ارسال ایمیل','با تلگرام'],a:0}]},
+ {id:'lv4', t:'سطح ۴ ، مربی', badge:'🎓', en:'Mentor',
+  les:['اعتبارسنجی انسانی: مصاحبهٔ ۲۰ دقیقه‌ای GAINS','آموزش اعضا و ساخت ویدئوی ۶۰ ثانیه‌ای داستان','انتقال فصل به راهبر مؤسس بعدی'],
+  qs:[{q:'اعتبارسنجی اعضای پایلوت چگونه انجام می‌شود؟',o:['با فرم خودکار','با مصاحبهٔ انسانی ۲۰ دقیقه‌ای','با پیامک'],a:1},
+      {q:'ویدئوی ۶۰ ثانیه‌ای داستان هر عضو چه ساختاری دارد؟',o:['من کی‌ام، چه می‌خواهم، چه می‌دهم','رزومهٔ کامل','معرفی شرکت'],a:0},
+      {q:'وقتی صندلی یک صنعت پر می‌شود، متقاضی بعدی چه می‌شود؟',o:['رد می‌شود','در همان فصل عضو می‌شود','به لیست انتظار می‌رود'],a:2}]}
+];
+function jg(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function jw(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function badges(){return jg('bl_badges',[])}
+function startQuiz(id){
+  document.getElementById('quiz-'+id).style.display='block';
+  document.getElementById('start-'+id).style.display='none';
+  return false;
+}
+function gradeQuiz(e,id){
+  e.preventDefault();
+  var lv=LV.find(function(x){return x.id===id});
+  var ok=0;
+  lv.qs.forEach(function(q,i){
+    var c=document.querySelector('input[name=q-'+id+'-'+i+']:checked');
+    if(c && +c.value===q.a) ok++;
+  });
+  var B=badges();
+  var msg, good;
+  if(ok===lv.qs.length){
+    if(B.indexOf(id)<0){B.push(id);jw('bl_badges',B)}
+    good=true;
+    msg='✓ '+ok+' از '+lv.qs.length+' ,  نشان «'+lv.t+'» صادر شد و در پورتال عضو نمایش داده می‌شود';
+  }else{
+    good=false;
+    msg='✗ '+ok+' از '+lv.qs.length+' ,  درس‌ها را بخوانید و دوباره تلاش کنید (قبولی: هر سه پاسخ درست)';
+  }
+  paintAc();
+  var box=document.getElementById('acResult');
+  box.style.color=good?'var(--accText)':'#ff8a80';
+  box.textContent=msg;
+  box.style.display='block';
+  box.scrollIntoView({block:'nearest'});
+  return false;
+}
+function resetAc(){
+  if(!confirm('همهٔ نشان‌ها پاک شوند؟'))return;
+  jw('bl_badges',[]); paintAc();
+}
+function paintAc(){
+  var B=badges();
+  document.getElementById('acProg').textContent=B.length+' از ۴';
+  document.getElementById('acChips').innerHTML=LV.map(function(l){
+    var on=B.indexOf(l.id)>-1;
+    return '<span class="badge-chip'+(on?' on':'')+'">'+l.badge+' '+l.t+(on?' ✓':'')+'</span>';
+  }).join('');
+  document.getElementById('lvGrid').innerHTML=LV.map(function(l){
+    var passed=B.indexOf(l.id)>-1;
+    return '<article class="ch-card lv-card">'
+      +'<div class="ch-top"><h3>'+l.t+'</h3><span class="lv-num">'+l.badge+'</span></div>'
+      +'<ul class="les">'+l.les.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'
+      +(passed
+        ?'<p style="color:var(--accText);font-weight:700">✓ نشان این سطح را دارید</p>'
+        :'<button class="btn btn-primary" id="start-'+l.id+'" onclick="return startQuiz(\''+l.id+'\')">آزمون کوتاه این سطح (۳ سؤال)</button>')
+      +(passed?'':'<form class="visit-form quiz" id="quiz-'+l.id+'" style="display:none" onsubmit="return gradeQuiz(event,\''+l.id+'\')">'
+        +l.qs.map(function(q,i){
+          return '<p class="qq">'+(i+1)+'. '+q.q+'</p>'
+            +'<div class="qo">'+q.o.map(function(o,j){
+              return '<label><input type="radio" name="q-'+l.id+'-'+i+'" value="'+j+'"> '+o+'</label>';
+            }).join('')+'</div>';
+        }).join('')
+        +'<button class="btn btn-primary" type="submit">پایان آزمون</button>'
+        +'<p class="qres" id="res-'+l.id+'" style="display:none"></p></form>')
+      +'</article>';
+  }).join('');
+}
+window.addEventListener('DOMContentLoaded',paintAc);
+</script>
+
 </main>
 <footer>
 <div class="container">
@@ -223,7 +328,7 @@ function newsOK(e){e.preventDefault();
   f.replaceWith(m);}
 </script>
 </footer>
-<script src="/assets/app.js?v=2.12.0" defer></script>
+<script src="/assets/app.js?v=2.13.0" defer></script>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </body>
 </html>

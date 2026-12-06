@@ -370,6 +370,25 @@ html[dir="ltr"] .price .pbadge{transform:translateX(-50%)}
 @media(max-width:960px){.nav-links.open{display:flex}
 .burger{display:block}
 .nav-cta .btn{display:none}}
+/* ---- v2.13.0: pilot event calendar + 4-level academy (roadmap phase 4) ---- */
+.ev-cap{height:8px;border-radius:6px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:10px 0 4px}
+.ev-cap-bar{height:100%;background:var(--grad);transition:width .4s}
+.reg-panel{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.my-reg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+.my-reg:last-child{border-bottom:none}
+.my-reg p{margin:0}
+.lv-num{font-size:1.6rem}
+.lv-card .les{margin:0 0 14px;padding-inline-start:20px;color:var(--muted);font-size:.85rem}
+.lv-card .les li{margin:6px 0}
+.ac-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.badge-chip{display:inline-flex;align-items:center;gap:4px;border:1px dashed var(--line);border-radius:20px;padding:5px 12px;font-size:.8rem;color:var(--dim)}
+.badge-chip.on{border-style:solid;border-color:var(--accText);color:var(--accText);background:var(--accBg);font-weight:700}
+.quiz{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.quiz .qq{font-weight:700;margin:12px 0 6px;color:var(--text)}
+.qo{display:grid;gap:6px}
+.qo label{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.85rem;cursor:pointer}
+.qo input{accent-color:var(--acc)}
+.qres{margin-top:10px;font-size:.85rem;font-weight:700}
 /* ---- v2.12.0: referral engine + president dashboard (roadmap phase 3) ---- */
 .pipe{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
 .pd{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;color:var(--dim);background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:3px 10px}

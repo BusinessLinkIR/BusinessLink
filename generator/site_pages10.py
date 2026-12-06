@@ -1,3 +1,4 @@
+import site_pages12 as P12
 """Pages part 10 (v2.11.0, ROADMAP phase 2): member.html (پورتال عضو) + members.html (دایرکتوری اعضا).
 Zero-cost permanent infrastructure: GitHub Pages (static) + browser localStorage + Telegram (free).
 Designed so the OTP channel can later switch to a free-tier worker/Telegram bot without page changes."""
@@ -142,6 +143,7 @@ MEMBER_BODY = f'''
 <h3 id="cardName" style="margin:0 0 4px">—</h3>
 <p style="color:var(--dim);margin:0" id="cardMobile">—</p>
 <span class="ch-chip" style="margin:10px auto 0;display:inline-block" data-en="Awaiting human verification">در انتظار اعتبارسنجی انسانی</span>
+<div id="cardBadges" style="display:contents"></div>
 <p style="color:var(--muted);font-size:.85rem;margin-top:12px" data-en="Book your 20-minute verification interview to lock your exclusive industry seat.">مصاحبهٔ اعتبارسنجی ۲۰ دقیقه‌ای خود را رزرو کنید تا صندلی انحصاری صنعت‌تان نهایی شود.</p>
 <a class="btn btn-ghost" href="find-a-chapter.html" data-en="Pick my chapter">انتخاب فصل من</a>
 <a class="btn btn-ghost" href="referral.html" data-en="Register a referral">ثبت ارجاع</a>
@@ -174,7 +176,7 @@ MEMBER_BODY = f'''
 <p class="reveal" style="color:var(--muted);text-align:justify" data-en="After your verification interview, your pilot profile (small name, industry, chapter) appears in the member directory — searchable by every verified member. Phone numbers are never published.">پس از مصاحبهٔ اعتبارسنجی، پروفایل پایلوت شما (نام کوچک، صنعت، فصل) در دایرکتوری اعضا با جست‌وجوی داخلی منتشر می‌شود — فقط برای اعضای تأییدشده. شمارهٔ تماس هرگز منتشر نمی‌شود.</p>
 <div class="center" style="margin-top:20px"><a class="btn btn-primary" href="members.html" data-en="Open the directory →">دایرکتوری اعضا ←</a></div>
 </div></section>
-{PORTAL_JS}'''
+{PORTAL_JS}{P12.PORTAL_BADGE_JS}'''
 
 DIRECTORY_JS = '''
 <script>

@@ -16,6 +16,7 @@ import site_pages8 as P8
 import site_pages9 as P9
 import site_pages10 as P10
 import site_pages11 as P11
+import site_pages12 as P12
 from datetime import datetime
 import articles_reg as R
 import article_lib as AL
@@ -86,7 +87,7 @@ PAGES = [
     ('events.html',
      'رویدادها، نشست‌های تخصصی و گفتگوهای تخصصی هم‌افزا — BusinessLink.ir',
      'ایونت شبکه‌سازی ماهانه، نشست تخصصی صنایع، گفتگوی تخصصی با متخصصان و جلسات هفتگی فصل‌ها — تقویم پایلوت ۹۰ روزه و دستور جلسهٔ ۶۰ دقیقه‌ای.',
-     P1.EVENTS_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('events.html', 'رویدادها', 'Events')),
+     P1.EVENTS_BODY + P12.EVENTS_CAL, 'website', ORG_JSONLD + '\n' + breadcrumb('events.html', 'رویدادها', 'Events')),
     ('knowledge.html',
      'پایگاه دانش هم‌افزا — مقالات هفتگی شبکه‌سازی B2B به قلم امیر متفکر — BusinessLink.ir',
      'مقالات هفتگی هم‌افزا دربارهٔ توسعهٔ کسب‌وکار B2B، شبکه‌سازی ساختارمند و رشد فروش در بازار ایران؛ نوشتهٔ امیر متفکر، بنیان‌گذار هم‌افزا.',
@@ -134,7 +135,7 @@ PAGES = [
     ('academy.html',
      'آکادمی هم‌افزا — آموزش شبکه‌سازی ساختارمند و مسیر اتصال‌گر ارشد — BusinessLink.ir',
      'آکادمی هم‌افزا: مسیر یادگیری ۴ سطحی از مهمان تا اتصال‌گر ارشد، کارگاه GAINS، مقالات هفتگی، گفتگوهای تخصصی و نشست‌های صنایع — آموزش جزء عضویت است.',
-     P4.ACADEMY_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('academy.html', 'آکادمی', 'Academy')),
+     P4.ACADEMY_BODY + P12.ACADEMY_PATH, 'website', ORG_JSONLD + '\n' + breadcrumb('academy.html', 'آکادمی', 'Academy')),
     ('guide.html',
      'شبکه‌سازی B2B در ایران — راهنمای کامل و عملی ۱۴۰۵ — BusinessLink.ir',
      'راهنمای کامل شبکه‌سازی B2B ایران: چرا ارجاع از سرد تماس قوی‌تر است، مقایسهٔ تلگرام/لینکدین/رویداد، روش پروفایل GAINS، چرخهٔ پیگیری ۴ تماس و چک‌لیست عملی همین هفته.',

@@ -31,7 +31,7 @@
 <meta name="twitter:description" content="پورتال عضو پایلوت هم‌افزا: ورود با شمارهٔ موبایل و کد تأیید، پروفایل گینز قابل ویرایش (اهداف، دستاوردها، علایق، شبکه‌ها، مهارت‌ها) و خروجی JSON برای مصاحبهٔ اعتبارسنجی.">
 <meta name="twitter:image" content="https://businesslink.ir/og-image.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-<link rel="stylesheet" href="/assets/style.css?v=2.12.0">
+<link rel="stylesheet" href="/assets/style.css?v=2.13.0">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://businesslink.ir/#org","name":"هم‌افزا (HAMAFZA)","alternateName":["HamAfza","BusinessLink.ir"],"url":"https://businesslink.ir/","logo":"https://businesslink.ir/logo/logo-mark-512.png","image":"https://businesslink.ir/og-image.png","description":"بزرگ‌ترین سازمان شبکه‌سازی کسب‌وکار ایران ، جامعهٔ حرفه‌ای اعتبارسنجی‌شده، مرکز فرصت‌های B2B، تطبیق هدفمند انسانی و رویدادهای شبکه‌سازی.","founder":{"@id":"https://amirmotefaker.ir/#person"},"contactPoint":{"@type":"ContactPoint","telephone":"+98-912-789-3644","contactType":"customer service","availableLanguage":["fa","en"]},"sameAs":["https://t.me/AmirMotefaker","https://amirmotefaker.ir"]},
@@ -103,6 +103,7 @@
 <h3 id="cardName" style="margin:0 0 4px">،</h3>
 <p style="color:var(--dim);margin:0" id="cardMobile">،</p>
 <span class="ch-chip" style="margin:10px auto 0;display:inline-block" data-en="Awaiting human verification">در انتظار اعتبارسنجی انسانی</span>
+<div id="cardBadges" style="display:contents"></div>
 <p style="color:var(--muted);font-size:.85rem;margin-top:12px" data-en="Book your 20-minute verification interview to lock your exclusive industry seat.">مصاحبهٔ اعتبارسنجی ۲۰ دقیقه‌ای خود را رزرو کنید تا صندلی انحصاری صنعت‌تان نهایی شود.</p>
 <a class="btn btn-ghost" href="find-a-chapter.html" data-en="Pick my chapter">انتخاب فصل من</a>
 <a class="btn btn-ghost" href="referral.html" data-en="Register a referral">ثبت ارجاع</a>
@@ -225,6 +226,19 @@ window.addEventListener('DOMContentLoaded',function(){
 });
 </script>
 
+<script>
+/* v2.13.0 ,  academy badges in the member portal */
+window.addEventListener('DOMContentLoaded',function(){
+  function jg(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+  var B=jg('bl_badges',[]), box=document.getElementById('cardBadges');
+  if(!box) return;
+  var L={lv1:'🌱 شروع',lv2:'🤝 ارجاع‌دهنده',lv3:'📊 رئیس فصل',lv4:'🎓 مربی'};
+  box.innerHTML = B.length
+    ? '<div style="margin-top:10px">'+B.map(function(b){return '<span class="badge-chip on">'+(L[b]||b)+' ✓</span>'}).join('')+'</div>'
+    : '<p style="color:var(--dim);font-size:.8rem;margin-top:10px">هنوز نسلی ندارید ، <a href="academy.html" style="color:var(--accText)">مسیر ۴ سطحی آکادمی</a> از سطح «شروع» باز است.</p>';
+});
+</script>
+
 </main>
 <footer>
 <div class="container">
@@ -277,7 +291,7 @@ function newsOK(e){e.preventDefault();
   f.replaceWith(m);}
 </script>
 </footer>
-<script src="/assets/app.js?v=2.12.0" defer></script>
+<script src="/assets/app.js?v=2.13.0" defer></script>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </body>
 </html>
