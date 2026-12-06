@@ -1,3 +1,4 @@
+import site_pages14 as P14
 #!/usr/bin/env python3
 """Shared design system + page shell for the HamAfza/BusinessLink site."""
 
@@ -682,7 +683,7 @@ JS = '''
 })();
 '''
 
-SITE_VER = "2.14.0"  # bump on every release — asset cache-busting
+SITE_VER = "2.15.0"  # bump on every release — asset cache-busting
 
 def head(title_fa, desc_fa, path, ogtype='website', extra_jsonld=''):
     return f'''<meta charset="UTF-8">
@@ -743,6 +744,7 @@ NAV_LINKS = [  # kept for footer
     ('referral.html', 'موتور ارجاع', 'Referral Engine'),
     ('president.html', 'داشبورد رئیس فصل', 'President Dashboard'),
     ('partner.html', 'برنامهٔ پارتنر', 'Partner Program'),
+    ('regional.html', 'رشد منطقه‌ای', 'Regional Growth'),
     ('store.html', 'فروشگاه برندینگ', 'Brand Store'),
     ('media.html', 'رسانه و خبر', 'Media & Press'),
     ('about.html', 'دربارهٔ ما', 'About'),
@@ -755,7 +757,8 @@ NAV_GROUPS = [
     (None, 'index.html', 'خانه', 'Home'),
     ('سازمان', 'Organization', [('why.html', 'چرا هم‌افزا', 'Why HamAfza'),
                                  ('about.html', 'دربارهٔ ما', 'About'),
-                                 ('contact.html', 'تماس با ما', 'Contact')]),
+                                 ('contact.html', 'تماس با ما', 'Contact'),
+                                 ('regional.html', 'رشد منطقه‌ای', 'Regional Growth')]),
     ('خدمات', 'Services', [('features.html', 'امکانات', 'Features'),
                             ('chapters.html', 'فصل‌ها', 'Chapters'),
                             ('find-a-chapter.html', 'فصل خود را پیدا کنید', 'Find a Chapter'),
@@ -845,6 +848,7 @@ def footer():
 </div>
 </div>
 <div class="foot-legal"><div class="container" style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:center">
+<button id="installBtn" class="btn btn-ghost btn-sm" style="display:none" onclick="return doInstall()" data-en="📱 Install the app on your phone">📱 نصب اپ روی گوشی</button>
 <a href="privacy.html" data-en="Privacy Policy">سیاست حفظ حریم خصوصی</a>
 <a href="terms.html" data-en="Terms &amp; Conditions">قوانین و شرایط استفاده</a>
 <a href="privacy.html#cookies" data-en="Cookie Policy">سیاست کوکی</a>
@@ -858,7 +862,7 @@ function newsOK(e){{e.preventDefault();
   m.style.color=\'var(--accText)\'; m.style.fontSize=\'.85rem\';
   f.replaceWith(m);}}
 </script>
-</footer>'''
+</footer>{P14.PWA_REG_JS}'''
 
 
 # full-screen hero image per dedicated page (v2.7 — all images our own, watermarked)

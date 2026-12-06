@@ -1,20 +1,24 @@
 {
   "name": "هم‌افزا | HamAfza — BusinessLink.ir",
   "short_name": "هم‌افزا",
+  "id": "/",
+  "scope": "/",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#070B14",
   "theme_color": "#85ced1",
+  "lang": "fa",
+  "dir": "rtl",
+  "description": "شبکهٔ کسب‌وکار ایرانی با اصل «از هر صنعت یک نفر» — ارجاع ثبت‌شده و قابل ردیابی تا قرارداد",
+  "categories": ["business", "networking"],
   "icons": [
-    {
-      "src": "/favicon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/apple-touch-icon.png",
-      "sizes": "180x180",
-      "type": "image/png"
-    }
+    {"src": "/logo/logo-mark-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/logo/logo-mark-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/logo/logo-mark-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "پورتال عضو", "url": "/member.html", "description": "پروفایل GAINS و نشان‌های آکادمی"},
+    {"name": "ثبت ارجاع", "url": "/referral.html", "description": "فرم ۳۰ ثانیه‌ای ارجاع"},
+    {"name": "تقویم رویداد", "url": "/events.html", "description": "ثبت‌نام جلسهٔ مهمان و کارگاه‌ها"}
   ]
 }

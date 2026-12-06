@@ -1,3 +1,4 @@
+import site_pages14 as P14
 import site_pages12 as P12
 """Pages part 10 (v2.11.0, ROADMAP phase 2): member.html (پورتال عضو) + members.html (دایرکتوری اعضا).
 Zero-cost permanent infrastructure: GitHub Pages (static) + browser localStorage + Telegram (free).
@@ -177,7 +178,7 @@ MEMBER_BODY = f'''
 <p class="reveal" style="color:var(--muted);text-align:justify" data-en="After your verification interview, your pilot profile (small name, industry, chapter) appears in the member directory — searchable by every verified member. Phone numbers are never published.">پس از مصاحبهٔ اعتبارسنجی، پروفایل پایلوت شما (نام کوچک، صنعت، فصل) در دایرکتوری اعضا با جست‌وجوی داخلی منتشر می‌شود — فقط برای اعضای تأییدشده. شمارهٔ تماس هرگز منتشر نمی‌شود.</p>
 <div class="center" style="margin-top:20px"><a class="btn btn-primary" href="members.html" data-en="Open the directory →">دایرکتوری اعضا ←</a></div>
 </div></section>
-{PORTAL_JS}{P12.PORTAL_BADGE_JS}'''
+{PORTAL_JS}{P12.PORTAL_BADGE_JS}{P14.REMIND_CARD}{P14.REMIND_JS}'''
 
 DIRECTORY_JS = '''
 <script>

@@ -18,6 +18,7 @@ import site_pages10 as P10
 import site_pages11 as P11
 import site_pages12 as P12
 import site_pages13 as P13
+import site_pages14 as P14
 from datetime import datetime
 import articles_reg as R
 import article_lib as AL
@@ -133,6 +134,10 @@ PAGES = [
      'داشبورد رئیس فصل هم‌افزا — حضور، تراز ارجاع، گزارش ماهانه — BusinessLink.ir',
      'داشبورد رئیس فصل هم‌افزا برای فصل بنیان‌گذار قزوین: حضور هفتگی، ارجاع‌های داده/گرفته، چراغ‌های فرصت و گزارش ماهانهٔ قابل ذخیره به PDF.',
      P11.PRESIDENT_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('president.html', 'داشبورد رئیس فصل', 'President Dashboard')),
+    ('regional.html',
+     'رشد منطقه‌ای هم‌افزا — مدل National Director برای شرق‌میانه و ترکیه — BusinessLink.ir',
+     'هم‌افزا در دو زبان عربی و ترکی: مدل فرنشایز National Director — حق انحصار تأسیس و بهره‌برداری از شبکه در هر کشور، با آموزش کامل، پورتال عضو، موتور ارجاع و داشبورد رئیس فصل.',
+     P14.REGIONAL_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('regional.html', 'رشد منطقه‌ای', 'Regional Growth')),
     ('partner.html',
      'برنامهٔ پارتنر هم‌افزا — ارجاع در مقیاس برای برندها — BusinessLink.ir',
      'برندها برای دسترسی به جریان ارجاع از پیش تأییدشدهٔ شبکهٔ هم‌افزا پول می‌دهند: ۴ گام عضویت پارتنر، پکیج‌های اسپانسری برنزی/نقره‌ای/طلایی و گزارش ماهانهٔ تراز ارجاع.',
@@ -335,6 +340,12 @@ adm, n = pat.subn(lambda m: BL_INLINE.format(w=m.group('w')), adm)
 print('  admin.html: replaced', n, 'logo marks with BL')
 adm = fa_sanitize(adm)          # visible fa text: Persian digits + no dashes
 open(adm_path, 'w', encoding='utf-8').write(adm)
+
+# ---------- PWA files (phase 6) ----------
+import shutil
+for f in ['manifest.json', 'sw.js', 'offline.html']:
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pwa', f), os.path.join(D, f))
+print('PWA files copied')
 
 # ---------- sanity checks ----------
 print('=== sanity ===')
