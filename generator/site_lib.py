@@ -175,6 +175,10 @@ footer{border-top:1px solid var(--line);padding:clamp(36px,6vw,60px) 0 28px;back
 .hs-dots{position:absolute;bottom:26px;inset-inline-start:50%;transform:translateX(50%);z-index:4;display:flex;gap:10px;transform:translateX(50%)}
 [dir="ltr"] .hs-dots{inset-inline-start:50%;transform:translateX(-50%)}
 .hs-dot{width:26px;height:5px;border-radius:99px;border:0;background:rgba(255,255,255,.35);cursor:pointer;transition:.3s;padding:0}
+/* v2.9.4 — BNI-style video hero */
+.hero-video{position:relative;height:100svh;min-height:620px;overflow:hidden;display:flex;align-items:flex-end}
+.hero-video video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero-video .hv-shade{position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;background:linear-gradient(to top,rgba(4,10,18,.96) 0%,rgba(4,10,18,.78) 38%,rgba(7,11,20,.58) 68%,rgba(7,11,20,.46) 100%)}
 .hs-dot.active{background:var(--accText);width:44px}
 .hs-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(10,22,34,.45);backdrop-filter:blur(6px);color:#fff;font-size:1.15rem;cursor:pointer;display:grid;place-items:center;transition:.2s}
 .hs-arrow:hover{background:var(--accText);color:#04121C;border-color:transparent}
