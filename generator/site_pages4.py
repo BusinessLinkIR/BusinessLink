@@ -8,8 +8,8 @@ CHAPTERS_BODY = f'''
 <h1 class="reveal" data-en-html="Find your <span class='grad-txt'>exclusive seat</span> in a HamAfza chapter">صندلی <span class="grad-txt">انحصاری</span> خود را در یک فصل هم‌افزا پیدا کنید</h1>
 <p class="hero-sub reveal" data-en="The proven chapter model — built for Iran: one weekly meeting, one member per industry per chapter. When your seat is taken, your competitor cannot follow you in.">مدل فصل اثبات‌شدهٔ جهانی — ساخته‌شده برای ایران: یک جلسهٔ هفتگی، از هر صنعت فقط یک عضو در هر فصل. وقتی صندلی شما پر شود، رقیبتان نمی‌تواند دنبال شما بیاید.</p>
 <div class="hero-cta reveal">
-<a class="btn btn-primary" href="join.html" data-en="Request an invitation →">درخواست دعوت‌نامه ←</a>
-<a class="btn btn-ghost" href="#start" data-en="Start a chapter in your city">فصل شهر خود را راه بیندازید</a>
+<a class="btn btn-primary" href="find-a-chapter.html" data-en="Find your chapter →">فصل خود را پیدا کنید ←</a>
+<a class="btn btn-ghost" href="start-a-chapter.html" data-en="Start a chapter in your city">فصل شهر خود را راه بیندازید</a>
 </div>
 </div></header>
 
@@ -55,7 +55,7 @@ CHAPTERS_BODY = f'''
 <li data-en="Invite 8–15 verified professionals with our invitation kit.">۸ تا ۱۵ متخصص تأییدشده را با کیت دعوت ما دعوت کنید.</li>
 <li data-en="Run the first meeting with the standard 60-minute agenda.">اولین جلسه را با دستور جلسهٔ استاندارد ۶۰ دقیقه‌ای برگزار کنید.</li>
 </ol>
-<a class="btn btn-primary" href="contact.html" style="margin-top:16px" data-en="Talk to the founder →">صحبت با بنیان‌گذار ←</a>
+<a class="btn btn-primary" href="start-a-chapter.html" style="margin-top:16px" data-en="Four steps in detail →">چهار گام به تفصیل ←</a>
 </div>
 </div>
 </div>

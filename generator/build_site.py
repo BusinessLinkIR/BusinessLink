@@ -13,6 +13,7 @@ import site_pages4 as P4
 import site_pages5 as P5
 import site_pages6 as P6
 import site_pages8 as P8
+import site_pages9 as P9
 from datetime import datetime
 import articles_reg as R
 import article_lib as AL
@@ -100,6 +101,18 @@ PAGES = [
      'فصل‌های هم‌افزا — صندلی انحصاری صنعت و جلسات هفتگی ارجاع — BusinessLink.ir',
      'فصل‌های هفتگی هم‌افزا با ساختار جهانی برای ایران: صندلی انحصاری هر صنعت، نور نیاز هفتگی، گفتگوهای ۱-۲-۱، نقشهٔ فصل‌های پایلوت (تهران، اصفهان، شیراز) و راه‌اندازی فصل در شهر شما.',
      P4.CHAPTERS_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('chapters.html', 'فصل‌ها', 'Chapters')),
+    ('find-a-chapter.html',
+     'فصل خود را پیدا کنید — یابندهٔ تعاملی فصل‌های هم‌افزا — BusinessLink.ir',
+     'فیلتر فصل‌های هم‌افزا بر اساس شهر، صنعت، روز و نوع جلسه؛ نقشهٔ پایلوت ایران و فرم مهمانی رایگان دو جلسه.',
+     P9.FIND_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('find-a-chapter.html', 'فصل خود را پیدا کنید', 'Find a Chapter')),
+    ('experience.html',
+     'تجربهٔ هم‌افزا — سه راه تجربه قبل از عضویت — BusinessLink.ir',
+     'سه راه تجربهٔ هم‌افزا قبل از عضویت: مهمانی دو جلسهٔ رایگان، مصاحبهٔ اعتبارسنجی ۲۰ دقیقه‌ای و شبیه‌سازی نور نیاز — دستور جلسهٔ ۶۰ دقیقه‌ای فصل.',
+     P9.EXPERIENCE_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('experience.html', 'تجربهٔ هم‌افزا', 'Experience')),
+    ('start-a-chapter.html',
+     'تأسیس فصل هم‌افزا در شهر شما — BusinessLink.ir',
+     'چهار گام تأسیس فصل هم‌افزا: گفت‌وگو با تیم بنیان‌گذار، جلسهٔ علاقه‌مندان، هستهٔ راه‌اندازی ۶ هفته‌ای و لانچ رسمی — درخواست راهبری شهر.',
+     P9.START_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('start-a-chapter.html', 'تأسیس فصل', 'Start a Chapter')),
     ('academy.html',
      'آکادمی هم‌افزا — آموزش شبکه‌سازی ساختارمند و مسیر اتصال‌گر ارشد — BusinessLink.ir',
      'آکادمی هم‌افزا: مسیر یادگیری ۴ سطحی از مهمان تا اتصال‌گر ارشد، کارگاه GAINS، مقالات هفتگی، گفتگوهای تخصصی و نشست‌های صنایع — آموزش جزء عضویت است.',

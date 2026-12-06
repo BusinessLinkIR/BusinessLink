@@ -375,6 +375,35 @@ html[dir="ltr"] .price .pbadge{transform:translateX(-50%)}
 @media(max-width:960px){.nav-links.open{display:flex}
 .burger{display:block}
 .nav-cta .btn{display:none}}
+/* ---- v2.10.0: chapter finder, Iran map, visit form (roadmap phase 1) ---- */
+.finder-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0}
+.fb-field{display:flex;flex-direction:column;gap:6px}
+.fb-field label{font-size:.8rem;color:var(--dim)}
+.fb-field select{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}
+.fb-check{display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--muted);grid-column:1/-1}
+.fb-check input{accent-color:var(--accText);width:16px;height:16px}
+.ch-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+.ch-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ch-top h3{margin:0}
+.ch-chip{font-size:.72rem;color:var(--accText);border:1px solid var(--accText);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.ch-meta{color:var(--muted);font-size:.9rem;margin:0}
+.ch-seats{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:.85rem}
+.ch-seats b{color:var(--text)}
+.ch-forming{font-size:.72rem;color:var(--dim)}
+.ch-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.map-wrap{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+@media (max-width:760px){.map-wrap{grid-template-columns:1fr}}
+.map-legend{display:flex;flex-direction:column;gap:12px;font-size:.85rem;color:var(--muted)}
+.map-legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-inline-end:8px;vertical-align:-2px}
+.map-wrap .pin circle{transition:.25s}
+.map-wrap .pin:hover circle,.map-wrap .pin:focus circle{filter:brightness(1.3)}
+.map-wrap .pin:hover text{fill:var(--accText)}
+.visit-form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:16px}
+.visit-form label{display:block;font-size:.8rem;color:var(--dim);margin-bottom:6px}
+.visit-form input,.visit-form select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font:inherit}
+.vf-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}
+@media (max-width:640px){.vf-row{grid-template-columns:1fr}}
+.step-n{font-size:1.3rem;color:var(--accText);font-weight:800}
 /* ---- v2.9: Business Model Canvas — classic Osterwalder poster board ---- */
 .bmc-poster{background:var(--surface);border:2px solid var(--bmc-edge,var(--line));border-radius:20px;padding:clamp(14px,2.5vw,26px);margin:34px 0 10px;box-shadow:0 24px 70px rgba(0,0,0,.28)}
 [data-theme="light"] .bmc-poster{box-shadow:0 24px 70px rgba(30,42,60,.12)}
@@ -579,7 +608,7 @@ JS = '''
 })();
 '''
 
-SITE_VER = "2.9.3"  # bump on every release — asset cache-busting
+SITE_VER = "2.10.0"  # bump on every release — asset cache-busting
 
 def head(title_fa, desc_fa, path, ogtype='website', extra_jsonld=''):
     return f'''<meta charset="UTF-8">
@@ -627,6 +656,9 @@ NAV_LINKS = [  # kept for footer
     ('why.html', 'چرا هم‌افزا', 'Why HamAfza'),
     ('features.html', 'امکانات', 'Features'),
     ('chapters.html', 'فصل‌ها', 'Chapters'),
+    ('find-a-chapter.html', 'فصل خود را پیدا کنید', 'Find a Chapter'),
+    ('experience.html', 'تجربهٔ هم‌افزا', 'Experience'),
+    ('start-a-chapter.html', 'تأسیس فصل', 'Start a Chapter'),
     ('events.html', 'رویدادها', 'Events'),
     ('academy.html', 'آکادمی', 'Academy'),
     ('knowledge.html', 'پایگاه دانش', 'Knowledge'),
@@ -645,6 +677,9 @@ NAV_GROUPS = [
                                  ('contact.html', 'تماس با ما', 'Contact')]),
     ('خدمات', 'Services', [('features.html', 'امکانات', 'Features'),
                             ('chapters.html', 'فصل‌ها', 'Chapters'),
+                            ('find-a-chapter.html', 'فصل خود را پیدا کنید', 'Find a Chapter'),
+                            ('experience.html', 'تجربهٔ هم‌افزا', 'Experience'),
+                            ('start-a-chapter.html', 'تأسیس فصل', 'Start a Chapter'),
                             ('events.html', 'رویدادها', 'Events'),
                             ('academy.html', 'آکادمی', 'Academy')]),
     ('منابع', 'Resources', [('knowledge.html', 'پایگاه دانش', 'Knowledge'),
