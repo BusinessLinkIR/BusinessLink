@@ -375,6 +375,11 @@ html[dir="ltr"] .price .pbadge{transform:translateX(-50%)}
 @media(max-width:960px){.nav-links.open{display:flex}
 .burger{display:block}
 .nav-cta .btn{display:none}}
+/* ---- v2.11.0: member portal + directory (roadmap phase 2) ---- */
+.visit-form textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font:inherit;margin:4px 0 12px;resize:vertical;font-family:inherit}
+.visit-form label{margin-top:6px}
+.finder-bar input{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}
+.mem-card .ch-top h3{font-size:1.02rem}
 /* ---- v2.10.0: chapter finder, Iran map, visit form (roadmap phase 1) ---- */
 .finder-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0}
 .fb-field{display:flex;flex-direction:column;gap:6px}
@@ -608,7 +613,7 @@ JS = '''
 })();
 '''
 
-SITE_VER = "2.10.0"  # bump on every release — asset cache-busting
+SITE_VER = "2.11.0"  # bump on every release — asset cache-busting
 
 def head(title_fa, desc_fa, path, ogtype='website', extra_jsonld=''):
     return f'''<meta charset="UTF-8">
@@ -664,6 +669,8 @@ NAV_LINKS = [  # kept for footer
     ('knowledge.html', 'پایگاه دانش', 'Knowledge'),
     ('business.html', 'بیزینس پلن', 'Business Plan'),
     ('join.html', 'عضویت', 'Join'),
+    ('member.html', 'پورتال عضو', 'Member Portal'),
+    ('members.html', 'دایرکتوری اعضا', 'Member Directory'),
     ('about.html', 'دربارهٔ ما', 'About'),
     ('contact.html', 'تماس', 'Contact'),
     ('privacy.html', 'حریم خصوصی', 'Privacy'),
@@ -687,6 +694,8 @@ NAV_GROUPS = [
                              ('canvas.html', 'بوم مدل کسب‌وکار', 'Business Model Canvas'),
                              ('business.html', 'بیزینس پلن', 'Business Plan'),
                              ('marketing.html', 'مارکتینگ پلن', 'Marketing Plan')]),
+    ('اعضا', 'Members', [('member.html', 'پورتال عضو', 'Member Portal'),
+                          ('members.html', 'دایرکتوری اعضا', 'Member Directory')]),
     (None, 'join.html', 'عضویت', 'Join'),
 ]
 

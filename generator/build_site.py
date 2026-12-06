@@ -14,6 +14,7 @@ import site_pages5 as P5
 import site_pages6 as P6
 import site_pages8 as P8
 import site_pages9 as P9
+import site_pages10 as P10
 from datetime import datetime
 import articles_reg as R
 import article_lib as AL
@@ -99,7 +100,7 @@ PAGES = [
      P2.ABOUT_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('about.html', 'دربارهٔ ما', 'About')),
     ('chapters.html',
      'فصل‌های هم‌افزا — صندلی انحصاری صنعت و جلسات هفتگی ارجاع — BusinessLink.ir',
-     'فصل‌های هفتگی هم‌افزا با ساختار جهانی برای ایران: صندلی انحصاری هر صنعت، نور نیاز هفتگی، گفتگوهای ۱-۲-۱، نقشهٔ فصل‌های پایلوت (تهران، اصفهان، شیراز) و راه‌اندازی فصل در شهر شما.',
+     'فصل‌های هفتگی هم‌افزا با ساختار جهانی برای ایران: صندلی انحصاری هر صنعت، نور نیاز هفتگی، گفتگوهای ۱-۲-۱، نقشهٔ ۸ فصل پایلوت در ۷ شهر (قزوین — شهر بنیان‌گذار، تهران ×۲، اصفهان، شیراز، مشهد، تبریز، البرز) و راه‌اندازی فصل در شهر شما.',
      P4.CHAPTERS_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('chapters.html', 'فصل‌ها', 'Chapters')),
     ('find-a-chapter.html',
      'فصل خود را پیدا کنید — یابندهٔ تعاملی فصل‌های هم‌افزا — BusinessLink.ir',
@@ -113,6 +114,14 @@ PAGES = [
      'تأسیس فصل هم‌افزا در شهر شما — BusinessLink.ir',
      'چهار گام تأسیس فصل هم‌افزا: گفت‌وگو با تیم بنیان‌گذار، جلسهٔ علاقه‌مندان، هستهٔ راه‌اندازی ۶ هفته‌ای و لانچ رسمی — درخواست راهبری شهر.',
      P9.START_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('start-a-chapter.html', 'تأسیس فصل', 'Start a Chapter')),
+    ('member.html',
+     'پورتال عضو هم‌افزا — ورود با موبایل و پروفایل GAINS — BusinessLink.ir',
+     'پورتال عضو پایلوت هم‌افزا: ورود با شمارهٔ موبایل و کد تأیید، پروفایل GAINS قابل ویرایش (اهداف، دستاوردها، علایق، شبکه‌ها، مهارت‌ها) و خروجی JSON برای مصاحبهٔ اعتبارسنجی.',
+     P10.MEMBER_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('member.html', 'پورتال عضو', 'Member Portal')),
+    ('members.html',
+     'دایرکتوری اعضای تأییدشدهٔ هم‌افزا — از هر صنعت یک نفر — BusinessLink.ir',
+     'دایرکتوری اعضای تأییدشدهٔ هم‌افزا با جست‌وجو: نام کوچک، صنعت و فصل — شروع با فصل بنیان‌گذار قزوین. شمارهٔ تماس هرگز منتشر نمی‌شود.',
+     P10.DIRECTORY_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('members.html', 'دایرکتوری اعضا', 'Member Directory')),
     ('academy.html',
      'آکادمی هم‌افزا — آموزش شبکه‌سازی ساختارمند و مسیر اتصال‌گر ارشد — BusinessLink.ir',
      'آکادمی هم‌افزا: مسیر یادگیری ۴ سطحی از مهمان تا اتصال‌گر ارشد، کارگاه GAINS، مقالات هفتگی، گفتگوهای تخصصی و نشست‌های صنایع — آموزش جزء عضویت است.',
