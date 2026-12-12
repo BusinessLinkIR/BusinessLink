@@ -285,3 +285,90 @@ def body_04():
              'فارسی ملاک اعتبار محلی است و انگلیسی دسترسی بین‌المللی می‌دهد؛ پروفایل دوزبانه در فصل‌های خارجی هم قابل معرفی است. هم‌افزا با همین استاندارد کار می‌کند.','Persian is the local authority layer and English extends reach; a bilingual profile is introducible in international chapters too. HamAfza works to the same standard.'),
         ],
         body=body)
+
+def body_05():
+    from article_lib import meta_chips, art_hero, figure, quote, info_grid
+    dt = datetime(2026, 12, 12, 8, 0, tzinfo=TEHRAN)
+    chips = meta_chips(dt, 9, ('مقالهٔ ۰۵', 'Article 05'))
+    head = art_hero('/assets/img/hero-handshake.jpg',
+        'تنهایی حرفه‌ای، بیماری خاموش فروش B2B — نسخهٔ داده‌محور گالوپ',
+        "Professional loneliness, the silent B2B sales disease — Gallup's data-driven prescription",
+        '۱ از هر ۵ کارمند جهان احساس تنهایی می‌کند و درگیری جهانی به ۲۰٪ رسیده است؛ دادهٔ تازهٔ گالوپ و نسخهٔ عملی شبکه‌سازی ساختارمند برای کارآفرینان ایرانی.',
+        "1 in 5 employees worldwide feels lonely and global engagement has slid to 20% — Gallup's fresh data and a practical structured-networking prescription for Iranian entrepreneurs.",
+        chips, 'دستدادن حرفه‌ای در جلسهٔ شبکه‌سازی')
+    body = f'''
+{head}
+<section id="art-body"><div class="container art-wrap">
+<div class="art-tldr reveal">
+<h3 data-en="⚡ TL;DR — for entrepreneurs and managers">⚡ خلاصهٔ مقاله برای کارآفرینان و مدیران</h3>
+<ul>
+<li data-en="Gallup: only 20% of employees worldwide are engaged, and disengagement costs the world economy about $10 trillion a year.">گالوپ: فقط ۲۰٪ کارکنان جهان «درگیرِ کار»ند و بی‌درگیری سالانه حدود ۱۰ تریلیون دلار به اقتصاد جهانی هزینه می‌زند.</li>
+<li data-en="1 in 5 employees feels lonely on a typical day; loneliness is 25% among fully remote workers and 21% in hybrid work.">۱ از هر ۵ کارمند در یک روز عادی احساس تنهایی می‌کند؛ این عدد در کار کاملاً دورکاری ۲۵٪ و در کار ترکیبی ۲۱٪ است.</li>
+<li data-en="Employees with a best friend at work are 7× more likely to be engaged — and the figure is tied to profitability and quality.">کارکنانی که «بهترین دوست» در کار دارند ۷ برابر بیشتر درگیر کار می‌شوند؛ این شاخص با سودآوری و کیفیت هم گره خورده است.</li>
+<li data-en="The prescription is structural, not motivational: a weekly referral chapter manufactures the exact touchpoints that loneliness has removed.">نسخه، ساختاری است نه انگیزشی: فصل هفتگی ارجاع، دقیقاً همان نقاط تماسی را بازسازی می‌کند که دورکاری و تنهایی حذفشان کرده‌اند.</li>
+</ul>
+</div>
+
+<h2 class="art-h2" data-en="1 · The silent epidemic behind B2B sales">۱ · اپیدمی خاموشی که فروش B2B را می‌خورَد</h2>
+<p data-en="In the remote-first decade, the informal hallway touchpoints where trust used to grow have quietly disappeared. Gallup's global wellbeing data now puts daily loneliness at 1 in 5 employees — 25% among fully remote and 21% among hybrid workers. For a B2B founder this is not an HR footnote: referrals are born from repeated human contact, and when contact dies, so does the referral pipeline. The loneliest salesperson in your market is also the least referred one.">در دههٔ دورکاری‌محور، همان نقاط تماس غیررسمی که اعتماد در آن‌ها رشد می‌کرد بی‌سر‌و‌صدا حذف شدند. دادهٔ جهانی گالوپ حالا تنهایی روزانه را ۱ از هر ۵ کارمند ثبت می‌کند — ۲۵٪ در کار کاملاً دورکاری و ۲۱٪ در کار ترکیبی. برای بنیان‌گذار B2B این یک یادداشت منابع انسانی نیست: ارجاع از «تماس انسانی تکراری» زاده می‌شود و وقتی تماس می‌میرد، خط لولهٔ ارجاع هم می‌میرد. تنها‌ترین فروشندهٔ بازار شما، کمترین ارجاع را هم می‌گیرد.</p>
+
+{info_grid([
+ ('۲۰٪','20%','کارکنان درگیر در سطح جهان — گزارش محیط کار جهانی گالوپ ۲۰۲۶','Engaged employees worldwide — Gallup State of the Global Workplace 2026'),
+ ('۱۰ تریلیون دلار','$10T','هزینهٔ سالانهٔ بی‌درگیری برای اقتصاد جهانی','Annual cost of disengagement to the global economy'),
+ ('۲۵٪','25%','تنهایی روزانه در کار کاملاً دورکاری (گالوپ)','Daily loneliness in fully remote work (Gallup)'),
+ ('۷×','7×','درگیری بیشتر وقتی بهترین دوست در کار داری','Higher engagement with a best friend at work'),
+])}
+
+<h2 class="art-h2" data-en="2 · The numbers, in one picture">۲ · اعداد، در یک تصویر</h2>
+<p data-en="Three Gallup figures frame the problem precisely: global engagement has slid to 20% of employees; loneliness concentrates in the most «connected-by-tools» work modes; and managers account for at least 70% of the variance in team engagement. In other words: software alone does not create connection, and the person who orchestrates the rhythm owns the outcome. That is exactly the logic of a chapter president.">سه عدد گالوپ مسئله را دقیق قاب می‌گیرد: درگیری جهانی به ۲۰٪ کارکنان رسیده؛ تنهایی در حالت‌های «ابزارمحورترینِ» کار متمرکز است؛ و مدیران دست‌کم ۷۰٪ نوسان درگیری تیم را توضیح می‌دهند. یعنی نرم‌افزار به‌تنهایی اتصال نمی‌سازد و کسی که ریتم را هدایت می‌کند، مالک نتیجه است — دقیقاً منطقِ رئیسِ فصل.</p>
+
+<figure class="art-fig reveal">
+<svg class="art-chart" viewBox="0 0 640 300" role="img" aria-label="تنهایی روزانه کارکنان بر اساس حالت کار — دادهٔ گالوپ">
+<text x="320" y="28" font-size="15" font-weight="800" text-anchor="middle" opacity=".9">تنهایی روزانهٔ کارکنان به تفکیک حالت کار — دادهٔ گالوپ</text>
+<g transform="translate(0,60)" font-size="13.5" opacity=".95">
+<text x="150" y="30" text-anchor="end">همهٔ کارکنان جهان</text>
+<rect x="160" y="14" width="360" height="30" rx="7" fill="#85ced1" opacity=".9"/>
+<text x="532" y="35" font-weight="800">۲۰٪</text>
+<text x="150" y="95" text-anchor="end">کار ترکیبی</text>
+<rect x="160" y="79" width="378" height="30" rx="7" fill="#4FA8F8" opacity=".9"/>
+<text x="550" y="100" font-weight="800">۲۱٪</text>
+<text x="150" y="160" text-anchor="end">دورکاری کامل</text>
+<rect x="160" y="144" width="450" height="30" rx="7" fill="#F8B84F" opacity=".9"/>
+<text x="530" y="165" font-weight="800">۲۵٪</text>
+</g>
+<text x="320" y="252" font-size="12.5" text-anchor="middle" opacity=".55">۱ از هر ۵ کارمند در یک روز عادی احساس تنهایی می‌کند — Gallup ۲۰۲۵</text>
+<text x="320" y="280" font-size="12.5" text-anchor="middle" opacity=".55">هرچه تماس انسانی کمتر، تنهایی بیشتر — و خط ارجاع ضعیف‌تر</text>
+</svg>
+</figure>
+
+<h2 class="art-h2" data-en="3 · The 7× trust effect">۳ · اثر ۷ برابری اعتماد</h2>
+<p data-en="Gallup's long-running «best friend at work» research sounds soft until you read the numbers: only 3 in 10 employees strongly agree they have a best friend at work, yet those who do are seven times as likely to be engaged — with the same figure tied to profitability, safety and work quality. Trust at work is not a nice-to-have; it is an input variable of performance. A referral chapter industrializes exactly this variable: twenty-five peers who know your goals, your GAINS profile and your current offer, every single week.">پژوهش چندسالهٔ «بهترین دوست در کار» گالوپ تا وقتی اعدادش را نخوانید نرم به نظر می‌رسد: فقط ۳ از ۱۰ کارمند تأیید می‌کنند بهترین دوست در کار دارند، اما همین گروه ۷ برابر بیشتر درگیر کار می‌شوند و این شاخص با سودآوری، ایمنی و کیفیت کار هم گره خورده است. اعتماد در کار لوکس نیست؛ «متغیر ورودی» عملکرد است. فصل ارجاع، دقیقاً همین متغیر را صنعتی می‌کند: بیست‌و‌پنج هم‌صنعت که هر هفته اهداف، پروفایل GAINS و پیشنهادِ جاری شما را می‌دانند.</p>
+
+{quote('تنهایی حرفه‌ای با انگیزه درمان نمی‌شود؛ با ریتم درمان می‌شود. ریتم جلسهٔ هفتگی، تقویم تک‌به‌تک و فرم ارجاع، سه چیز است که هیچ تقویمِ شخصی به‌تنهایی نمی‌سازد.',
+'Professional loneliness is not cured by motivation; it is cured by rhythm. The weekly meeting, the 1-2-1 calendar and the referral slip are three things no personal planner builds alone.',
+'— درس دادهٔ گالوپ برای شبکه‌سازان','— Gallup\'s lesson for networkers')}
+
+<h2 class="art-h2" data-en="4 · The 70% lesson: your chapter president is your manager">۴ · درس ۷۰٪: رئیس فصل، مدیرِ شماست</h2>
+<p data-en="Gallup has repeated for years that managers account for at least 70% of the variance in team engagement. Translate that into networking: an orphaned member — one who joins a community and is left to «network whenever possible» — will fade. The members who get referrals are the ones inside a rhythm someone owns: a president who runs the six-part weekly agenda, chases follow-ups in public, and tracks the Power of One. When Iranian SME owners evaluate «joining a business community», the real question is not the price; it is who owns the rhythm.">گالوپ سال‌هاست تکرار می‌کند که مدیران دست‌کم ۷۰٪ نوسان درگیری تیم را توضیح می‌دهند. این را به شبکه‌سازی ترجمه کنید: عضوِ بی‌سرپرست — کسی که به جامعه می‌پیوندد و رها می‌شود تا «هر وقت شد» شبکه‌سازی کند — کم‌رنگ می‌شود. اعضایی که ارجاع می‌گیرند، درون ریتمی هستند که کسی مالکیتش را برعهده دارد: رئیسی که دستور جلسهٔ شش‌بخشی را می‌چرخاند، پیگیری را علنی می‌پرسد و «قانون یک» را اندازه می‌گیرد. وقتی صاحب SME ایرانی «عضویت در جامعهٔ کسب‌وکاری» را ارزیابی می‌کند، سؤال واقعی قیمت نیست؛ این است که ریتم مالکِ کیست.</p>
+
+<h2 class="art-h2" data-en="5 · The 30-day connectivity prescription">۵ · نسخهٔ ۳۰ روزهٔ اتصال</h2>
+<p data-en="Week 1 — audit your touchpoints: count the people who know exactly what you sell; if it is fewer than fifteen, you are networking on hope. Week 2 — one structured weekly meeting with the same faces; repeat contact, not variety, builds trust. Week 3 — two GAINS 1-2-1s; document each other's networks so introductions become specific. Week 4 — give before you ask: pass one qualified referral and report it in front of the room. Gallup's data says loneliness is the default of modern work; the antidote is a rhythm with owners, scores and follow-ups — which is what HamAfza chapters are built to run.">هفتهٔ ۱ — شمارش نقاط تماس: کسانی را بشمارید که دقیقاً می‌دانند چه می‌فروشید؛ اگر کمتر از پانزده نفر است، شما با «شانس» شبکه‌سازی می‌کنید. هفتهٔ ۲ — یک جلسهٔ ساختارمند هفتگی با همان چهره‌ها؛ اعتماد از «تماس تکراری» می‌آید نه از «تنوع». هفتهٔ ۳ — دو تک‌به‌تک GAINS؛ شبکهٔ همدیگر را مستند کنید تا معرفی‌ها دقیق شوند. هفتهٔ ۴ — قبل از درخواست، بدهید: یک ارجاع واجد شرایط بدهید و همان را جلوی جمع گزارش کنید. دادهٔ گالوپ می‌گوید تنهایی، پیش‌فرض کار مدرن است؛ پادزهرش ریتمی است با مالک، نمره و پیگیری — همان چیزی که فصل‌های هم‌افزا برای اجرایش ساخته شده‌اند.</p>
+</div></section>'''
+    return dict(slug='gallup-social-capital', old='article-5', special=('مقالهٔ ۰۵', 'Article 05'), pub=dt, read=9, editorial='۴٫۸',
+        title_fa='تنهایی حرفه‌ای، بیماری خاموش فروش B2B — نسخهٔ داده‌محور گالوپ',
+        title_en="Professional loneliness, the silent B2B sales disease — Gallup's data-driven prescription",
+        desc_fa='دادهٔ تازهٔ گالوپ: درگیری جهانی ۲۰٪، تنهایی روزانه ۱ از هر ۵ کارمند و اثر ۷ برابری دوستِ کار؛ نسخهٔ عملی: فصل هفتگی ارجاع، تک‌به‌تک GAINS و قانون یک برای کارآفرینان ایرانی.',
+        desc_en="Gallup's fresh data: 20% global engagement, daily loneliness at 1 in 5 employees, and the 7× best-friend effect; the practical prescription — weekly referral chapters, GAINS 1-2-1s and the Power of One for Iranian entrepreneurs.",
+        img='/assets/img/hero-handshake.jpg',
+        tags=[TAG_TAX['gallup-research'], TAG_TAX['social-capital'], TAG_TAX['business-trust'], TAG_TAX['referral-economics'], TAG_TAX['structured-networking'], TAG_TAX['b2b-sales']],
+        faq=[
+            ('تنهایی حرفه‌ای چه ربطی به فروش B2B دارد؟','What does professional loneliness have to do with B2B sales?',
+             'ارجاع، محصول تماس انسانی تکراری است؛ دادهٔ گالوپ نشان می‌دهد ۱ از هر ۵ کارمند روزانه احساس تنهایی می‌کند و این عدد در دورکاری کامل ۲۵٪ است — یعنی خط ارجاع خیلی از کسب‌وکارها بی‌سرو‌صدا خشک شده است.','Referrals are the product of repeated human contact; Gallup shows 1 in 5 employees feels lonely daily and 25% in fully remote work — meaning many referral pipelines have quietly dried up.'),
+            ('عدد ۷× گالوپ یعنی چه؟','What does Gallup\'s 7× figure mean?',
+             'کارکنانی که بهترین دوست در کار دارند ۷ برابر بیشتر احتمال دارد «درگیرِ کار» باشند؛ درگیری با سودآوری و کیفیت هم گره خورده است. در فصل ارجاع، همین رابطهٔ اعتماد به سطح کسب‌وکار منتقل می‌شود.','Employees with a best friend at work are 7× more likely to be engaged, and engagement is tied to profitability and quality. In a referral chapter, that same trust relation is moved up to the business level.'),
+            ('دورکاری یعنی پایان شبکه‌سازی؟','Does remote work mean the end of networking?',
+             'نه؛ یعنی پایان شبکه‌سازی اتفاقی. دورکاری تماس‌های غیررسمی را حذف کرده و جای آن‌ها را باید اتصال ساختارمند بگیرد: جلسهٔ هفتگی ثابت، تک‌به‌تک برنامه‌ریزی‌شده و ثبت ارجاع.','No; it means the end of accidental networking. Remote work removed the informal touchpoints and structured connection must replace them: a fixed weekly meeting, planned 1-2-1s and recorded referrals.'),
+            ('نسخهٔ ۳۰ روزهٔ این مقاله چیست؟','What is this article\'s 30-day prescription?',
+             'هفتهٔ ۱ شمارش نقاط تماس، هفتهٔ ۲ یک جلسهٔ ساختارمند ثابت، هفتهٔ ۳ دو تک‌به‌تک GAINS و هفتهٔ ۴ دادن یک ارجاع واجد شرایط و گزارش آن در جمع — ریتمی با مالک، نمره و پیگیری.','Week 1 count your touchpoints, week 2 one fixed structured meeting, week 3 two GAINS 1-2-1s, week 4 give one qualified referral and report it to the group — a rhythm with an owner, a score and follow-up.'),
+        ],
+        body=body)

@@ -212,6 +212,51 @@ window.addEventListener('DOMContentLoaded',paintAc);
 </script>
 '''
 
+MSP2_JS = '''
+<script>
+/* v2.16.0 — MSP 7-step path + 60-second builder (BNI-style onboarding) */
+var MK='bl_msp7', S60='bl_60s';
+var MSP=[
+ 'پیام چشم‌انداز بنیان‌گذار را دیدید و اصل «از هر صنعت یک نفر» را می‌دانید',
+ 'پروفایل کامل + GAINS در پورتال عضو تکمیل شد',
+ 'سطح ۱ آکادمی (شروع) با آزمون گذرانده شد',
+ 'الگوی ۶۰ ثانیه را ساختید و یک بار بلند تمرین کردید',
+ 'اولین تک‌به‌تک ثبت‌شده با کاربرگ GAINS داشتید',
+ 'سه کاربرگ تک‌به‌تک (بیو، حلقهٔ تماس، ده مشتری برتر) پر شد',
+ 'اولین بازدیدکننده را به جلسه آوردید'];
+function jg17(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function jw17(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function paintMSP(){
+  var st=jg17(MK,[]), n=st.length;
+  document.getElementById('mspProg').textContent=n.toLocaleString('fa-IR')+' از ۷';
+  document.getElementById('mspBox').innerHTML=MSP.map(function(t,i){
+    return '<label style="display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:'+(i?'1px solid var(--line)':'none')+';cursor:pointer">'
+      +'<input type="checkbox" '+(st.indexOf(i)>-1?'checked':'')+' onchange="tgMSP('+i+')" style="margin-top:4px">'
+      +'<span style="color:'+(st.indexOf(i)>-1?'var(--accText)':'var(--txt)')+'">'+(i+1).toLocaleString('fa-IR')+'. '+t+'</span></label>';
+  }).join('')
+  +(n===7?'<p style="color:var(--accText);font-weight:800;margin-top:12px">🎉 MSP کامل شد — آمادهٔ نوبت ارائهٔ شاخص فصل هستید (قاعدهٔ BNI: بدون MSP، ارائهٔ شاخص ممنوع)</p>':'');
+}
+function tgMSP(i){var st=jg17(MK,[]);var p=st.indexOf(i);p>-1?st.splice(p,1):st.push(i);jw17(MK,st);paintMSP()}
+function save60(e){
+  e.preventDefault();
+  var d={a:document.getElementById('s60a').value,b:document.getElementById('s60b').value,c:document.getElementById('s60c').value};
+  jw17(S60,d); prev60();
+  return false;
+}
+function prev60(){
+  var d=jg17(S60,null); if(!d)return;
+  var el=document.getElementById('s60prev');
+  if(el) el.textContent='من '+d.a+' هستم. این هفته دنبال این ارجاع هستم: '+d.b+' و در عوض، '+d.c;
+}
+function copy60(){
+  var t=document.getElementById('s60prev').textContent;
+  if(navigator.clipboard) navigator.clipboard.writeText(t);
+  alert('متن ارائه کپی شد — به جلسه بیاورید و ۶۰ ثانیه اجرا کنید');
+}
+window.addEventListener('DOMContentLoaded',function(){paintMSP();prev60()});
+</script>
+'''
+
 ACADEMY_PATH = f'''
 <section class="alt"><div class="container">
 <span class="eyebrow reveal" data-en="THE 4-LEVEL PATH">مسیر ۴ سطحی</span>
@@ -225,7 +270,53 @@ ACADEMY_PATH = f'''
 <p class="qres no-print" id="acResult" style="display:none;text-align:center"></p>
 <div class="center no-print" style="margin-top:14px"><button class="btn btn-ghost btn-sm" onclick="resetAc()" data-en="Reset my badges">پاک‌کردن نشان‌ها</button></div>
 </div></section>
-{AC_JS}'''
+<section><div class="container" style="max-width:880px">
+<span class="eyebrow reveal" data-en="MEMBER SUCCESS PROGRAM — MSP">دورهٔ موفقیت عضو — MSP هم‌افزا</span>
+<h2 class="sec-title reveal" data-en-html="The <span class='grad-txt'>7-step new-member path</span>">مسیر <span class="grad-txt">۷ گام عضو جدید</span></h2>
+<p class="reveal" style="color:var(--muted);text-align:justify" data-en="BNI's rule, adapted for HamAfza: only members who complete the Member Success Program get their turn for the chapter's featured presentation. Finish the 7 steps here — each check is stored in your browser and shown in the portal.">قاعدهٔ BNI، ایرانی‌شده برای هم‌افزا: فقط اعضایی که دورهٔ موفقیت عضو را کامل کرده‌اند نوبت ارائهٔ شاخص فصل می‌گیرند. هفت گام را همین‌جا کامل کنید — هر تیک در مرورگر شما ذخیره می‌شود و در پورتال نمایش داده می‌شود.</p>
+<div class="kpi-row reveal" style="max-width:420px;margin:16px 0 0">
+<div class="card kpi"><div class="ic">🧭</div><p class="kpi-n" id="mspProg">۰ از ۷</p><p style="color:var(--muted)" data-en="Steps done">گام کامل‌شده</p></div>
+</div>
+<div class="ch-card reveal" id="mspBox" style="margin-top:16px"></div>
+</div></section>
+
+<section class="alt"><div class="container" style="max-width:880px">
+<span class="eyebrow reveal" data-en="60-SECOND BUILDER">سازندهٔ ارائهٔ ۶۰ ثانیه‌ای</span>
+<h2 class="sec-title reveal" data-en-html="Your weekly <span class='grad-txt'>60 seconds</span>, built here">ارائهٔ <span class="grad-txt">۶۰ ثانیه‌ای</span> هفتگی‌تان را همین‌جا بسازید</h2>
+<p class="reveal" style="color:var(--muted);text-align:justify" data-en="Who I am · what referral I want this week · what I give. Write it, read it aloud twice, and bring the text to the meeting — the best 60-seconds ask for a SPECIFIC referral.">من کی‌ام · این هفته چه ارجاعی می‌خواهم · چه می‌دهم. بنویسید، دو بار بلند بخوانید و متن را به جلسه بیاورید — بهترین ارائهٔ ۶۰ ثانیه، یک ارجاع «مشخص» درخواست می‌کند.</p>
+<div class="grid g2" style="align-items:start;margin-top:16px">
+<form class="visit-form reveal" onsubmit="return save60(event)">
+<label data-en="Who I am — one line">من کی‌ام — یک خط</label>
+<textarea id="s60a" rows="2" placeholder="مثلاً: بیمه‌گر متخصص صنعت غذایی در قزوین"></textarea>
+<label data-en="The referral I want this week — be specific">ارجاعی که این هفته می‌خواهم — مشخص بگویید</label>
+<textarea id="s60b" rows="2" placeholder="مثلاً: مدیر رستوران‌های ۳ شعبه‌ای که بیمهٔ مسئولیت تمدید می‌کند"></textarea>
+<label data-en="What I give — your give-first line">چه می‌دهم — جملهٔ «اول بدهم»</label>
+<textarea id="s60c" rows="2" placeholder="مثلاً: امسال برای هر معرفیِ موفق، چک‌لیست ارزیابی ریسک آشپزخانه می‌دهم"></textarea>
+<button class="btn btn-primary" type="submit" style="margin-top:12px" data-en="Save & build preview">ذخیره و ساخت پیش‌نمایش</button>
+</form>
+<div class="ch-card reveal">
+<div class="ic">⏱</div><h3 data-en="Preview">پیش‌نمایش</h3>
+<div id="s60prev" style="color:var(--muted);line-height:2;font-size:.92rem;margin:10px 0;white-space:pre-wrap">پس از ذخیره، متن ارائه‌تان اینجا ساخته می‌شود.</div>
+<button class="btn btn-ghost btn-sm" onclick="copy60()" data-en="Copy text">کپی متن</button>
+</div>
+</div>
+</div></section>
+
+<section><div class="container" style="max-width:880px">
+<span class="eyebrow reveal" data-en="EDUCATION MOMENT LIBRARY">کتابخانهٔ لحظهٔ آموزشی</span>
+<h2 class="sec-title reveal" data-en-html="Six ready <span class='grad-txt'>5-minute lessons</span> for your chapter">شش درس آمادهٔ <span class="grad-txt">۵ دقیقه‌ای</span> برای فصل شما</h2>
+<p class="reveal" style="color:var(--muted);text-align:justify" data-en="Rotate the education moment between members every week — pick one of these six, read it aloud in 5 minutes, and ask one question to the room.">لحظهٔ آموزشی را هر هفته بین اعضا بچرخانید — یکی از این شش را بردارید، ۵ دقیقه بلند بخوانید و یک پرسش از جمع بپرسید.</p>
+<div class="grid g2" style="margin-top:16px">
+<div class="ch-card reveal"><div class="ic">✅</div><h3>ارجاع واجد شرایط چیست؟</h3><p style="color:var(--muted);font-size:.9rem">فردی که مالکش منتظر تماس است، نه «آشنایی مبهم». تمرین: هر عضو یک ارجاع واقعی این هفته را تعریف کند؛ جمع با سه پرسش (کی، چه نیاز، چرا الان؟) کیفیت‌سنجی می‌کند.</p></div>
+<div class="ch-card reveal"><div class="ic">🚦</div><h3>چراغ‌های نیاز هفتگی</h3><p style="color:var(--muted);font-size:.9rem">هر عضو در ارائهٔ ۶۰ ثانیه، رنگ هفته‌اش را اعلام می‌کند: سبز (پذیرای تماس)، زرد (با برنامه‌ریزی)، قرمز (فعلاً نه) — ارجاع دقیق‌تر می‌شود و بی‌سرگردانی حذف.</p></div>
+<div class="ch-card reveal"><div class="ic">📞</div><h3>فن پیگیری ۴ تماس</h3><p style="color:var(--muted);font-size:.9rem">تماس ۱: سلام و هم‌صحبتی. تماس ۲: نیاز را دقیق کنید. تماس ۳: جلسه را ببندید. تماس ۴: بعد از قرارداد، بازخورد به معرف بدهید — بستهٔ اعتماد کامل می‌شود.</p></div>
+<div class="ch-card reveal"><div class="ic">🧩</div><h3>ساخت حلقهٔ تماس</h3><p style="color:var(--muted);font-size:.9rem">۳ تا ۵ صنعت مکمل بنویسید که مشتری‌هایشان طبیعتاً به شما نیاز دارند و برعکس — در پورتال عضو کاربرگش آماده است؛ در تک‌به‌تک بعدی، حلقهٔ هم‌صنفی‌تان را کامل کنید.</p></div>
+<div class="ch-card reveal"><div class="ic">🧠</div><h3>GAINS در عمل</h3><p style="color:var(--muted);font-size:.9rem">در تک‌به‌تک، پنج کلید طرف مقابل را پر کنید: اهداف، دستاوردها، علایق، شبکه‌ها، مهارت‌ها — بعد بپرسید: «امسال مهم‌ترین عدد تو چیست؟» همان‌جا ارجاع مشخص زاده می‌شود.</p></div>
+<div class="ch-card reveal"><div class="ic">🚪</div><h3>دعوت بازدیدکننده در ۳ قدم</h3><p style="color:var(--muted);font-size:.9rem">۱) یکی از مشتری‌های سابقِ راضی را فهرست کنید. ۲) پیام شخصی: «جلسهٔ ما X است، یک بار رایگان ببین». ۳) او را همان صبح به رئیس معرفی کنید — بازدیدکنندهٔ امروز، عضو صندلی خالی فردا.</p></div>
+</div>
+</div></section>
+
+{AC_JS}{MSP2_JS}'''
 
 PORTAL_BADGE_JS = '''
 <script>

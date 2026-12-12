@@ -96,6 +96,91 @@ window.addEventListener('DOMContentLoaded',function(){
 </script>
 '''
 
+MEMBER2_JS = '''
+<script>
+/* v2.16.0 — BNI modules: membership funnel + 1-2-1 scheduler + worksheets (per-member, local-only) */
+var FK='bl_121s', DK='bl_121docs';
+var FUNNEL=['بازدیدکننده','درخواست','مصاحبهٔ اعتبارسنجی','تأیید در جلسه','عضو تأییدشده'];
+function jg16(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function js16(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc16(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function myStage(){
+  var me=jg16('bl_member',null); if(!me) return 0;
+  if(me.verified) return 4;
+  var g=jg16('bl_gains',{}), B=jg16('bl_badges',[]);
+  if(B.indexOf('lv1')>-1) return 3;
+  if(g.goals&&g.network) return 2;
+  return 1;
+}
+function pipe16(stage){
+  var h='<div class="pipe">';
+  FUNNEL.forEach(function(s,i){ h+='<span class="pd '+(i<stage?'done':(i===stage?'active':''))+'"><i></i>'+s+'</span>'; });
+  return h+'</div>';
+}
+function paintFunnel(){
+  var st=myStage(), box=document.getElementById('funnelBox');
+  if(box) box.innerHTML=pipe16(st)+'<p style="color:var(--dim);font-size:.82rem;margin:12px 0 0">گام جاری: <b style="color:var(--accText)">'+FUNNEL[st]+'</b> — تکمیل پروفایل GAINS و گذراندن سطح ۱ آکادمی، وضعیت شما را در پایلوت جلو می‌برد؛ تأیید نهایی با کمیتهٔ عضویت است.</p>';
+  var chip=document.getElementById('cardStatusChip');
+  if(chip){ chip.style.display='inline-block'; chip.textContent='وضعیت: '+FUNNEL[st]; chip.setAttribute('data-en','Status: '+FUNNEL[st]); }
+}
+function last7_16(d){ try{ return (Date.now()-new Date(d).getTime())<=7*24*3600*1000 }catch(e){ return false } }
+function add121(e){
+  e.preventDefault();
+  var who=document.getElementById('dWho').value.trim();
+  if(!who){alert('نام عضو لازم است');return false}
+  var a=jg16(FK,[]);
+  a.unshift({who:who, when:document.getElementById('dWhen').value, note:document.getElementById('dNote').value.trim(), at:Date.now()});
+  js16(FK,a); document.getElementById('dWho').value=''; document.getElementById('dNote').value='';
+  paint121(); return false;
+}
+function del121(at){ js16(FK,jg16(FK,[]).filter(function(x){return x.at!==at})); paint121(); }
+function paint121(){
+  var a=jg16(FK,[]);
+  var wk=a.filter(function(x){return x.when&&last7_16(x.when)}).length;
+  var kw=document.getElementById('k121Week'), kt=document.getElementById('k121Total');
+  if(kw) kw.textContent=wk.toLocaleString('fa-IR');
+  if(kt) kt.textContent=a.length.toLocaleString('fa-IR');
+  var box=document.getElementById('d121List'); if(!box) return;
+  box.innerHTML = a.length? a.map(function(x){
+    var d=''; try{ d=new Date(x.when).toLocaleDateString('fa-IR') }catch(e){}
+    return '<div style="border-bottom:1px solid var(--line);padding:10px 0">'
+      +'<b>'+esc16(x.who)+'</b> <span style="color:var(--dim);font-size:.78rem">— '+d+'</span>'
+      +'<p style="margin:6px 0 0;color:var(--muted);font-size:.85rem">'+esc16(x.note||'')+'</p>'
+      +'<button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="del121('+x.at+')">حذف</button></div>';
+  }).join('') : '<p style="color:var(--dim);font-size:.85rem;margin:0">هنوز تک‌به‌تکی ثبت نشده — هفته‌ای یکی شروع کنید؛ هدف «قانون یک»: ۱ تک‌به‌تک در هفته.</p>';
+}
+var DOCS16=jg16(DK,{bio:'',sphere:[],top10:''});
+function paintSphere(){
+  var el=document.getElementById('sphereList'); if(!el) return;
+  el.innerHTML = (DOCS16.sphere||[]).length? DOCS16.sphere.map(function(s,i){
+    return '<span class="ch-chip" style="cursor:pointer" title="حذف" onclick="delSphere('+i+')">'+esc16(s)+' ×</span>';
+  }).join('') : '<span style="color:var(--dim);font-size:.8rem">حلقهٔ تماس خالی است — ۳ تا ۵ صنعت مکمل اضافه کنید.</span>';
+}
+function addSphere(){
+  var v=document.getElementById('wSphere').value.trim(); if(!v)return;
+  DOCS16.sphere=DOCS16.sphere||[]; DOCS16.sphere.push(v); document.getElementById('wSphere').value='';
+  js16(DK,DOCS16); paintSphere();
+}
+function delSphere(i){ DOCS16.sphere.splice(i,1); js16(DK,DOCS16); paintSphere(); }
+function saveDoc(kind){
+  if(kind==='bio') DOCS16.bio=document.getElementById('wBio').value;
+  if(kind==='top10') DOCS16.top10=document.getElementById('wTop10').value;
+  js16(DK,DOCS16);
+  var m=document.getElementById('docMsg');
+  m.textContent='✓ ذخیره شد — کاربرگ‌ها در مصاحبهٔ اعتبارسنجی و تک‌به‌تک‌ها استفاده می‌شوند';
+  m.setAttribute('data-en','✓ Saved — used in the validation interview and your 1-2-1s');
+  m.style.display='block';
+}
+window.addEventListener('DOMContentLoaded',function(){
+  paintFunnel(); paint121();
+  var b=document.getElementById('wBio'), t=document.getElementById('wTop10');
+  if(b) b.value=DOCS16.bio||'';
+  if(t) t.value=DOCS16.top10||'';
+  paintSphere();
+});
+</script>
+'''
+
 MEMBER_BODY = f'''
 <header class="page-head"><div class="container">
 <span class="kicker reveal" data-en="MEMBER PORTAL">پورتال عضو</span>
@@ -143,7 +228,8 @@ MEMBER_BODY = f'''
 <div id="cardAvatar" style="width:72px;height:72px;line-height:72px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-size:2rem;font-weight:800;margin:0 auto 12px">؟</div>
 <h3 id="cardName" style="margin:0 0 4px">—</h3>
 <p style="color:var(--dim);margin:0" id="cardMobile">—</p>
-<span class="ch-chip" style="margin:10px auto 0;display:inline-block" data-en="Awaiting human verification">در انتظار اعتبارسنجی انسانی</span>
+<span class="ch-chip" style="margin:10px auto 0;display:inline-block;display:none" id="cardStatusChip">در انتظار اعتبارسنجی انسانی</span>
+<div id="cardFunnel" style="margin:12px 0 0"></div>
 <div id="cardBadges" style="display:contents"></div>
 <p style="color:var(--muted);font-size:.85rem;margin-top:12px" data-en="Book your 20-minute verification interview to lock your exclusive industry seat.">مصاحبهٔ اعتبارسنجی ۲۰ دقیقه‌ای خود را رزرو کنید تا صندلی انحصاری صنعت‌تان نهایی شود.</p>
 <a class="btn btn-ghost" href="find-a-chapter.html" data-en="Pick my chapter">انتخاب فصل من</a>
@@ -178,7 +264,65 @@ MEMBER_BODY = f'''
 <p class="reveal" style="color:var(--muted);text-align:justify" data-en="After your verification interview, your pilot profile (small name, industry, chapter) appears in the member directory — searchable by every verified member. Phone numbers are never published.">پس از مصاحبهٔ اعتبارسنجی، پروفایل پایلوت شما (نام کوچک، صنعت، فصل) در دایرکتوری اعضا با جست‌وجوی داخلی منتشر می‌شود — فقط برای اعضای تأییدشده. شمارهٔ تماس هرگز منتشر نمی‌شود.</p>
 <div class="center" style="margin-top:20px"><a class="btn btn-primary" href="members.html" data-en="Open the directory →">دایرکتوری اعضا ←</a></div>
 </div></section>
-{PORTAL_JS}{P12.PORTAL_BADGE_JS}{P14.REMIND_CARD}{P14.REMIND_JS}'''
+<section class="alt"><div class="container" style="max-width:920px">
+<span class="eyebrow reveal" data-en="MEMBERSHIP FUNNEL">قیف عضویت</span>
+<h2 class="sec-title reveal" data-en-html="Your <span class='grad-txt'>membership status</span> — visitor to verified member">وضعیت <span class="grad-txt">عضویت شما</span> — از بازدیدکننده تا عضو تأییدشده</h2>
+<p class="reveal" style="color:var(--muted);text-align:justify" data-en="The BNI-style funnel runs in five stages: Visitor → Application → 20-minute validation interview → Approval in the meeting → Verified member with an exclusive seat. Your stage advances when each step is done — in the pilot, the president and membership committee confirm every transition.">قیف به سبک BNI پنج مرحله دارد: بازدیدکننده ← درخواست ← مصاحبهٔ اعتبارسنجی ۲۰ دقیقه‌ای ← تأیید در جلسه ← عضو تأییدشده با صندلی انحصاری. وضعیت شما با انجام هر گام جلو می‌رود — در پایلوت، رئیس و کمیتهٔ عضویت هر گذار را تأیید می‌کنند.</p>
+<div class="ch-card reveal" id="funnelBox" style="margin-top:18px"></div>
+<div class="hero-cta reveal" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">
+<a class="btn btn-primary" href="join.html" data-en="Submit application →">ثبت درخواست عضویت ←</a>
+<a class="btn btn-ghost" href="contact.html" data-en="Book the 20-min interview">رزرو مصاحبهٔ ۲۰ دقیقه‌ای</a>
+</div>
+</div></section>
+
+<section><div class="container" style="max-width:920px">
+<span class="eyebrow reveal" data-en="1-2-1 SCHEDULER">تک‌به‌تک</span>
+<h2 class="sec-title reveal" data-en-html="The weekly <span class='grad-txt'>1-2-1</span> — the GAINS referral strategy session">تک‌به‌تک <span class="grad-txt">هفتگی</span> — جلسهٔ راهبردی ارجاع</h2>
+<p class="reveal" style="color:var(--muted);text-align:justify" data-en="BNI's engine: one 1-2-1 per week, built on the GAINS exchange and four worksheets. Plan it, log it and count it — the Power of One bar tracks your last 7 days.">موتور BNI: هر هفته یک تک‌به‌تک بر پایهٔ تبادل GAINS و چهار کاربرگ. برنامه‌ریزی کنید، ثبت کنید و بشمارید — نوار «قانون یک» هفت روز گذشته شما را ردیابی می‌کند.</p>
+<div class="kpi-row reveal" style="margin-top:14px">
+<div class="card kpi"><div class="ic">🎯</div><p class="kpi-n" id="k121Week">۰</p><p style="color:var(--muted)" data-en="This week (goal: 1)">این هفته (هدف: ۱)</p></div>
+<div class="card kpi"><div class="ic">📅</div><p class="kpi-n" id="k121Total">۰</p><p style="color:var(--muted)" data-en="Total logged">مجموع ثبت‌شده</p></div>
+</div>
+<div class="grid g2" style="align-items:start;margin-top:16px">
+<form class="visit-form reveal" onsubmit="return add121(event)">
+<label for="dWho" data-en="With which member?">با کدام عضو؟</label>
+<input id="dWho" type="text" required placeholder="نام عضو" data-en-ph="Member name" style="margin:6px 0 10px">
+<label for="dWhen" data-en="Date">تاریخ</label>
+<input id="dWhen" type="date" required style="margin:6px 0 10px">
+<label for="dNote" data-en="Agenda — what did you exchange?">دستور جلسه — چه تبادلی داشتید؟</label>
+<textarea id="dNote" rows="2" placeholder="مثلاً: تبادل GAINS و کاربرگ ده مشتری برتر" data-en-ph="e.g. GAINS exchange + top-10 customers"></textarea>
+<button class="btn btn-primary" type="submit" style="margin-top:12px" data-en="Log the 1-2-1">ثبت تک‌به‌تک</button>
+</form>
+<div class="ch-card reveal" id="d121List" style="max-height:340px;overflow:auto"></div>
+</div>
+</div></section>
+
+<section class="alt"><div class="container" style="max-width:920px">
+<span class="eyebrow reveal" data-en="1-2-1 WORKSHEETS">کاربرگ‌های تک‌به‌تک</span>
+<h2 class="sec-title reveal" data-en-html="Bio, <span class='grad-txt'>contact sphere</span> &amp; top-10 customers">بیو، <span class="grad-txt">حلقهٔ تماس</span> و ده مشتری برتر</h2>
+<p class="reveal" style="color:var(--muted);text-align:justify" data-en="The three BNI worksheets that make introductions precise: your one-paragraph bio, your contact sphere (industries whose customers naturally need you), and your best-10 customers — the profile of the referral you actually want.">سه کاربرگ BNI که معرفی‌ها را دقیق می‌کند: بیوی یک‌پاراگرافی، حلقهٔ تماس (صنایعی که مشتری‌شان طبیعتاً به شما نیاز دارد) و ده مشتری برتر — پروفایلِ ارجاعی که واقعاً می‌خواهید.</p>
+<div class="grid g3" style="align-items:start;margin-top:16px">
+<div class="ch-card reveal">
+<div class="ic">📖</div><h3 data-en="Bio">بیو</h3>
+<textarea id="wBio" rows="5" placeholder="یک پاراگراف: چه می‌کنید، برای چه کسی، تفاوت شما" data-en-ph="One paragraph: what you do, for whom, your edge" style="margin:10px 0"></textarea>
+<button class="btn btn-ghost btn-sm" onclick="saveDoc('bio')" data-en="Save">ذخیره</button>
+</div>
+<div class="ch-card reveal">
+<div class="ic">🔗</div><h3 data-en="Contact sphere">حلقهٔ تماس</h3>
+<div id="sphereList" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"></div>
+<input id="wSphere" type="text" placeholder="صنعت + اینتر (مثلاً: تأسیسات ساختمان)" data-en-ph="Industry + Enter" style="margin-bottom:10px" onkeydown="if(event.key==='Enter'){{event.preventDefault();addSphere()}}">
+<button class="btn btn-ghost btn-sm" onclick="saveDoc('sphere')" data-en="Save">ذخیره</button>
+</div>
+<div class="ch-card reveal">
+<div class="ic">⭐</div><h3 data-en="Top-10 customers">ده مشتری برتر</h3>
+<textarea id="wTop10" rows="5" placeholder="۱۰ خط: بهترین مشتری‌های تاریخ شما (حجم، صنعت، چرا عالی بودند)" data-en-ph="10 lines: your best-ever customers" style="margin:10px 0"></textarea>
+<button class="btn btn-ghost btn-sm" onclick="saveDoc('top10')" data-en="Save">ذخیره</button>
+</div>
+</div>
+<p id="docMsg" style="display:none;color:var(--accText);font-size:.85rem;margin-top:12px"></p>
+</div></section>
+
+{PORTAL_JS}{P12.PORTAL_BADGE_JS}{P14.REMIND_CARD}{P14.REMIND_JS}{MEMBER2_JS}'''
 
 DIRECTORY_JS = '''
 <script>

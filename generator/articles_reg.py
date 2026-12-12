@@ -58,7 +58,7 @@ ARTICLES = [
         hero_sub_fa='اوراکل اوماها در اول دسامبر ۲۰۲۶ در ۹۶ سالگی آرام از دنیا رفت — مروری جامع بر زندگی، اعداد و درس‌های شبکه‌سازی‌ای که برای کارآفرینان ایرانی به جا می‌گذارد.',
         hero_sub_en="The Oracle of Omaha passed away peacefully on December 1, 2026, at 96 — a comprehensive look at his life, numbers and the networking lessons he leaves for Iranian entrepreneurs.",
         body=lambda: P6.BUFFETT_BODY),
-    P7.body_02(), P7.body_03(), P7.body_04(),
+    P7.body_02(), P7.body_03(), P7.body_04(), P7.body_05(),
 ]
 
 def _split_header(body):

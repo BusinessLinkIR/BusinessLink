@@ -67,6 +67,8 @@ TAG_TAX = {s: (fa, en, s) for s, (fa, en) in {
     'investing': ('سرمایه‌گذاری', 'Investing'),
     'leadership': ('رهبری', 'Leadership'),
     'thought-leadership': ('مرجعیت صنعتی', 'Thought Leadership'),
+    'gallup-research': ('پژوهش گالوپ', 'Gallup Research'),
+    'social-capital': ('سرمایهٔ اجتماعی', 'Social Capital'),
 }.items()}
 
 def meta_chips(dt, read_min, special=None):

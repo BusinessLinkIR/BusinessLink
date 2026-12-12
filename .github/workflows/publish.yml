@@ -3,8 +3,14 @@ name: Scheduled article publishing (Sat/Mon/Wed 08:00 Tehran)
 on:
   schedule:
     # 04:35 UTC = 08:05 Tehran — 5 minutes after each publication slot
-    - cron: '35 4 * * *'
+    - cron: '35 4 * * 6,1,3'
+    # backup slot (GitHub schedule runs are occasionally skipped under load): 06:55 UTC = 10:25 Tehran
+    - cron: '55 6 * * 6,1,3'
   workflow_dispatch:
+
+concurrency:
+  group: hamafza-publish
+  cancel-in-progress: false
 
 jobs:
   publish:

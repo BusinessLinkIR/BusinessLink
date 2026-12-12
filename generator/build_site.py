@@ -19,7 +19,8 @@ import site_pages11 as P11
 import site_pages12 as P12
 import site_pages13 as P13
 import site_pages14 as P14
-from datetime import datetime
+import site_pages15 as P15
+from datetime import datetime, timedelta
 import articles_reg as R
 import article_lib as AL
 from article_lib import TEHRAN as _TZ
@@ -72,6 +73,46 @@ WEBSITE_JSONLD = ("""<script type="application/ld+json">
 </script>""" % (SITE, SITE))
 
 
+def events_jsonld():
+    """GEO: Event schema for the next chapter sessions — refreshed on every build (auto-publish keeps it fresh)."""
+    import json as _json
+    def next_sat(after):
+        d = after + timedelta(days=((5 - after.weekday() + 7) % 7 or 7))
+        return d
+    evs = []
+    d = next_sat(NOW)
+    for i in range(2):
+        evs.append(_json.dumps({'@type': 'Event', 'name': 'جلسهٔ هفتگی فصل قزوین هم‌افزا',
+            'startDate': d.strftime('%Y-%m-%dT10:00:00+03:30'), 'endDate': d.strftime('%Y-%m-%dT11:00:00+03:30'),
+            'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+            'eventStatus': 'https://schema.org/EventScheduled',
+            'location': {'@type': 'Place', 'name': 'فصل بنیان‌گذار قزوین', 'address': {'@type': 'PostalAddress', 'addressLocality': 'قزوین', 'addressCountry': 'IR'}},
+            'organizer': {'@id': 'https://businesslink.ir/#org'},
+            'description': 'جلسهٔ ۶۰ دقیقه‌ای ارجاع با دستور جلسهٔ ساختارمند — از هر صنعت یک نفر، دو جلسهٔ مهمان رایگان.'}, ensure_ascii=False))
+        d += timedelta(days=7)
+    # first Saturday of the month after NOW
+    nxt = (NOW.replace(day=28) + timedelta(days=6)).replace(day=1)
+    d2 = next_sat(nxt)
+    evs.append(_json.dumps({'@type': 'Event', 'name': 'نشست ماهانهٔ شبکه‌سازی هم‌افزا',
+        'startDate': d2.strftime('%Y-%m-%dT17:00:00+03:30'), 'endDate': d2.strftime('%Y-%m-%dT19:00:00+03:30'),
+        'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+        'eventStatus': 'https://schema.org/EventScheduled',
+        'location': {'@type': 'Place', 'name': 'قزوین', 'address': {'@type': 'PostalAddress', 'addressLocality': 'قزوین', 'addressCountry': 'IR'}},
+        'organizer': {'@id': 'https://businesslink.ir/#org'},
+        'description': 'ایونت ماهانهٔ شبکه‌سازی ساختارمند با ثبت‌نام واقعی و ظرفیت محدود.'}, ensure_ascii=False))
+    return ('<script type="application/ld+json">\n{"@context":"https://schema.org","@type":"ItemList",'
+            '"itemListElement":[' + ','.join(evs) + ']}\n</script>')
+
+
+def academy_jsonld():
+    return ('<script type="application/ld+json">\n{"@context":"https://schema.org","@type":"Course",'
+            '"name":"آکادمی هم‌افزا — مسیر ۴ سطحی شبکه‌سازی ارجاع‌محور",'
+            '"description":"دورهٔ آموزشی چهار سطحی: شروع، ارجاع‌دهنده، رئیس فصل و مربی؛ هر سطح با آزمون و نشان — نسخهٔ ایرانی برنامهٔ موفقیت عضو (MSP) با الهام از استاندارد جهانی BNI.",'
+            '"provider":{"@id":"https://businesslink.ir/#org"},"inLanguage":"fa",'
+            '"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online",'
+            '"courseWorkload":"PT4H"}}\n</script>')
+
+
 PAGES = [
     # (file, title_fa, desc_fa, body, ogtype, extra_jsonld)
     ('index.html',
@@ -82,6 +123,10 @@ PAGES = [
      'چرا هم‌افزا؟ مقایسهٔ شفاف با گروه‌های تلگرامی و لینکدین — BusinessLink.ir',
      'چرا هم‌افزا از گروه‌های تلگرامی، لینکدین و رویدادهای حضوری مؤثرتر است؟ مقایسهٔ فیچر به فیچر + موتور هم‌افزایی ۱+۱>۲ و سیستم پیگیری ۴ تماس.',
      P1.WHY_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('why.html', 'چرا هم‌افزا', 'Why HamAfza')),
+    ('zero-to-hundred.html',
+     'صفر تا صد هم‌افزا؛ نقشهٔ پیاده‌سازی مدل BNI روی پلتفرم — BusinessLink.ir',
+     'نقشهٔ گرافیکی ۷ گامی راه‌اندازی فصل ارجاع: هستهٔ اولیه، قیف عضویت و صندلی انحصاری، آموزش ورود، جلسهٔ هفتگی، ماشین ارجاع و TYFCB، تک‌به‌تک GAINS و چراغ فعالیت — benchmark روی BNI جهانی، اجرای نرم‌افزارمحور روی هم‌افزا.',
+     P15.zero_body(), 'article', ORG_JSONLD + '\n' + P15.zero_jsonld() + '\n' + breadcrumb('zero-to-hundred.html', 'صفر تا صد هم‌افزا', 'Zero to Hundred')),
     ('features.html',
      'امکانات هم‌افزا — مرکز فرصت، تطبیق انسانی، جلسات ارجاع و آکادمی — BusinessLink.ir',
      'ده امکان کاربردی هم‌افزا: مرکز فرصت B2B ساختارمند، دایرکتوری اعتبارسنجی‌شده، تطبیق انسانی، جلسات هفتگی ارجاع، صندلی انحصاری صنعت، پروفایل GAINS، پرسش‌وپاسخ، Smart Connect، رویدادها و آکادمی.',
@@ -89,7 +134,7 @@ PAGES = [
     ('events.html',
      'رویدادها، نشست‌های تخصصی و گفتگوهای تخصصی هم‌افزا — BusinessLink.ir',
      'ایونت شبکه‌سازی ماهانه، نشست تخصصی صنایع، گفتگوی تخصصی با متخصصان و جلسات هفتگی فصل‌ها — تقویم پایلوت ۹۰ روزه و دستور جلسهٔ ۶۰ دقیقه‌ای.',
-     P1.EVENTS_BODY + P12.EVENTS_CAL, 'website', ORG_JSONLD + '\n' + breadcrumb('events.html', 'رویدادها', 'Events')),
+     P1.EVENTS_BODY + P12.EVENTS_CAL, 'website', ORG_JSONLD + '\n' + events_jsonld() + '\n' + breadcrumb('events.html', 'رویدادها', 'Events')),
     ('knowledge.html',
      'پایگاه دانش هم‌افزا — مقالات هفتگی شبکه‌سازی B2B به قلم امیر متفکر — BusinessLink.ir',
      'مقالات هفتگی هم‌افزا دربارهٔ توسعهٔ کسب‌وکار B2B، شبکه‌سازی ساختارمند و رشد فروش در بازار ایران؛ نوشتهٔ امیر متفکر، بنیان‌گذار هم‌افزا.',
@@ -153,7 +198,7 @@ PAGES = [
     ('academy.html',
      'آکادمی هم‌افزا — آموزش شبکه‌سازی ساختارمند و مسیر اتصال‌گر ارشد — BusinessLink.ir',
      'آکادمی هم‌افزا: مسیر یادگیری ۴ سطحی از مهمان تا اتصال‌گر ارشد، کارگاه GAINS، مقالات هفتگی، گفتگوهای تخصصی و نشست‌های صنایع — آموزش جزء عضویت است.',
-     P4.ACADEMY_BODY + P12.ACADEMY_PATH, 'website', ORG_JSONLD + '\n' + breadcrumb('academy.html', 'آکادمی', 'Academy')),
+     P4.ACADEMY_BODY + P12.ACADEMY_PATH, 'website', ORG_JSONLD + '\n' + academy_jsonld() + '\n' + breadcrumb('academy.html', 'آکادمی', 'Academy')),
     ('guide.html',
      'شبکه‌سازی B2B در ایران — راهنمای کامل و عملی ۱۴۰۵ — BusinessLink.ir',
      'راهنمای کامل شبکه‌سازی B2B ایران: چرا ارجاع از سرد تماس قوی‌تر است، مقایسهٔ تلگرام/لینکدین/رویداد، روش پروفایل GAINS، چرخهٔ پیگیری ۴ تماس و چک‌لیست عملی همین هفته.',
@@ -240,10 +285,10 @@ open(f'{D}/404.html', 'w', encoding='utf-8').write(err)
 print('  404.html built')
 
 # ---------- sitemap ----------
-urls = ['index.html', 'why.html', 'features.html', 'chapters.html', 'events.html', 'academy.html',
+urls = ['index.html', 'why.html', 'zero-to-hundred.html', 'features.html', 'chapters.html', 'events.html', 'academy.html',
         'knowledge.html', 'guide.html', 'canvas.html', 'business.html', 'marketing.html', 'join.html',
         'about.html', 'contact.html', 'privacy.html', 'terms.html'] + ART_FILES
-pri = {'index.html': '1.0', 'why.html': '0.9', 'join.html': '0.9', 'business.html': '0.9', 'marketing.html': '0.8',
+pri = {'index.html': '1.0', 'why.html': '0.9', 'zero-to-hundred.html': '0.9', 'join.html': '0.9', 'business.html': '0.9', 'marketing.html': '0.8',
        'chapters.html': '0.9', 'academy.html': '0.8', 'guide.html': '0.9'}
 byfile = {a['slug'] + '.html': a for a in R.ARTICLES}
 items = []
@@ -273,10 +318,10 @@ for a in sorted(R.ARTICLES, key=lambda x: x['pub']):
     st = 'منتشرشده' if a['pub'] <= NOW else 'زمان‌بندی‌شده'
     art_lines.append(f"- [/{a['slug']}]({SITE}/{a['slug']}.html): {a['title_fa']} ({st} — {AL.fa_date(a['pub'])})")
 marker = '## مقالات پایگاه دانش'
-block = marker + '\n' + '\n'.join(art_lines) + '\n\n## صفحات'
+block = marker + '\n' + '\n'.join(art_lines)   # '## صفحات' heading that follows stays untouched
 if marker in llm:
     i2 = llm.index(marker); j2 = llm.index('\n## ', i2 + len(marker))
-    llm = llm[:i2] + block + llm[j2 + 1:]
+    llm = llm[:i2] + block + llm[j2:]
 else:
     llm = llm.replace('+ [/article-1](https://businesslink.ir/article-1.html): سری مقالات هفتگی شبکه‌سازی B2B',
                       '+ مقالات پایگاه دانش (انتشار خودکار: شنبه/دوشنبه/چهارشنبه ساعت ۰۸:۰۰ تهران)')
@@ -343,8 +388,11 @@ open(adm_path, 'w', encoding='utf-8').write(adm)
 
 # ---------- PWA files (phase 6) ----------
 import shutil
+_pwa_src = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pwa')
+if not os.path.isdir(_pwa_src):
+    _pwa_src = os.path.dirname(os.path.abspath(__file__))  # fallback: files live in generator/
 for f in ['manifest.json', 'sw.js', 'offline.html']:
-    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pwa', f), os.path.join(D, f))
+    shutil.copy(os.path.join(_pwa_src, f), os.path.join(D, f))
 print('PWA files copied')
 
 # ---------- sanity checks ----------

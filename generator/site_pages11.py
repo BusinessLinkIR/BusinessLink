@@ -38,10 +38,31 @@ function addRef(e){
 }
 function advance(id){
   var a=rget();
-  a.forEach(function(r){ if(r.id===id && r.stage<4){ r.stage++; r.history.push({s:r.stage,at:Date.now()}); }});
+  a.forEach(function(r){ if(r.id===id && r.stage<4){ r.stage++; r.history.push({s:r.stage,at:Date.now()});
+    if(r.stage===4 && r.value===undefined){
+      var v=prompt('TYFCB — ممنون از کسب‌وکار بسته‌شده!\\nارزش قرارداد را به تومان وارد کنید (اختیاری — اینتر = بدون مبلغ):');
+      r.value=parseVal(v); r.tycfb=Date.now();
+    } }});
   rset(a); paint();
 }
+function parseVal(s){
+  if(!s) return 0;
+  s=String(s).replace(/[۰-۹]/g,function(c){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)}).replace(/[^0-9]/g,'');
+  return s? parseInt(s,10):0;
+}
+function fmtVal(v){
+  if(!v) return '';
+  if(v>=1e9) return '≈ '+parseFloat((v/1e9).toFixed(1)).toLocaleString('fa-IR')+' میلیارد تومان';
+  if(v>=1e6) return '≈ '+parseFloat((v/1e6).toFixed(1)).toLocaleString('fa-IR')+' میلیون تومان';
+  return '≈ '+v.toLocaleString('fa-IR')+' تومان';
+}
 function delRef(id){ if(!confirm('این ارجاع حذف شود؟'))return; rset(rget().filter(function(r){return r.id!==id})); paint(); }
+function editVal(id){
+  var v=prompt('ارزش قرارداد (تومان) — خالی = صفر:');
+  var a=rget();
+  a.forEach(function(r){ if(r.id===id){ r.value=parseVal(v); if(r.value) r.tycfb=Date.now(); }});
+  rset(a); paint();
+}
 function setOwner(id,v){ var a=rget(); a.forEach(function(r){ if(r.id===id) r.owner=v.trim(); }); rset(a); }
 function pipe(r){
   var h='<div class="pipe">';
@@ -64,17 +85,20 @@ function paint(){
       +'<p class="ch-meta" style="color:var(--dim);font-size:.75rem">ثبت: '+faDate(r.created)+' · بدون کاغذ، بدون تلگرام — قابل ردیابی</p>'
       +pipe(r)
       +(done
-        ?'<div class="ch-actions"><span class="ch-chip" style="color:var(--accText);border-color:var(--accText)">✓ قرارداد بسته شد — مسیر کامل شد</span></div>'
+        ?'<div class="ch-actions"><span class="ch-chip" style="color:var(--accText);border-color:var(--accText)">✓ قرارداد بسته شد — مسیر کامل شد</span>'
+        +(r.value?'<span class="ch-chip" style="color:#2DD4A8;border-color:#2DD4A8">💰 TYFCB: '+fmtVal(r.value)+'</span>':'')
+        +'<button class="btn btn-ghost btn-sm" onclick="editVal('+r.id+')">ویرایش ارزش</button></div>'
         :'<div class="ch-actions"><input class="own-in" type="text" placeholder="مالک این مرحله" value="'+esc(r.owner)+'" onchange="setOwner('+r.id+',this.value)">'
         +'<button class="btn btn-primary btn-sm" onclick="advance('+r.id+')">مرحلهٔ بعد ← '+STAGES[r.stage+1]+'</button></div>')
       +'<div class="ch-actions"><button class="btn btn-ghost btn-sm" onclick="delRef('+r.id+')">حذف</button></div>'
       +'</article>';
   }).join('') : '<div class="card" style="grid-column:1/-1;text-align:center"><div class="ic">🤝</div><h3>هنوز ارجاعی ثبت نشده</h3><p style="color:var(--muted)">اولین ارجاع ۳۰ ثانیه‌ای را با فرم بالا ثبت کنید و مسیر آن را تا قرارداد ردیابی کنید.</p></div>';
-  var all=rget(), w=0, c=0;
-  all.forEach(function(r){ if(r.stage<4)w++; if(r.stage===4)c++; });
+  var all=rget(), w=0, c=0, sum=0;
+  all.forEach(function(r){ if(r.stage<4)w++; if(r.stage===4)c++; sum+=(r.value||0); });
   document.getElementById('stTotal').textContent=all.length;
   document.getElementById('stLive').textContent=w;
   document.getElementById('stDone').textContent=c;
+  document.getElementById('stTyc').textContent=sum? sum.toLocaleString('fa-IR'):0;
   if(me) document.getElementById('rFrom').value=me.name;
 }
 window.addEventListener('DOMContentLoaded',paint);
@@ -118,6 +142,7 @@ REFERRAL_BODY = f'''
 <div class="card kpi"><div class="ic">🤝</div><p class="kpi-n" id="stTotal">۰</p><p style="color:var(--muted)" data-en="Referrals">ارجاع</p></div>
 <div class="card kpi"><div class="ic">⏳</div><p class="kpi-n" id="stLive">۰</p><p style="color:var(--muted)" data-en="In the pipeline">در جریان</p></div>
 <div class="card kpi"><div class="ic">📜</div><p class="kpi-n" id="stDone">۰</p><p style="color:var(--muted)" data-en="Contracts">قرارداد</p></div>
+<div class="card kpi"><div class="ic">💰</div><p class="kpi-n" id="stTyc">۰</p><p style="color:var(--muted)" data-en="TYFCB — closed business value">TYFCB — ارزش کسب‌وکار بسته‌شده</p></div>
 </div>
 <div class="finder-bar no-print reveal" style="margin-top:16px">
 <div class="fb-field"><label for="rFilter" data-en="Filter">فیلتر</label>
@@ -209,6 +234,7 @@ function paint(){
       +'</span><span class="att-rate">'+attRate(n)+'/۸</span><button class="btn btn-ghost btn-sm" onclick="delMember(\\''+esc(n)+'\\')">✕</button></div>';
   }).join('');
   buildReport(r,m);
+  if(typeof paintTL==='function')paintTL();
 }
 function memberStats(r,name){
   var g=0,t=0,c=0;
@@ -233,6 +259,65 @@ function exportAll(){
   a.download='hamafza-chapter-qazvin.json'; a.click();
 }
 window.addEventListener('DOMContentLoaded',paint);
+</script>
+'''
+
+PRES_BNI_JS = '''
+<script>
+/* v2.16.0 — per-member traffic lights (Power of One) + live meeting run-sheet */
+var AGKEY='bl_agenda_wk';
+var AGENDA=[
+  ['🌐','شبکه‌سازی آزاد','۱۵ دقیقه — میزبانان مهمان‌ها را معرفی می‌کنند؛ فرم‌ها از قبل پر شده‌اند'],
+  ['🎓','لحظهٔ آموزشی','۵ دقیقه — یک مهارت شبکه‌سازی از آموزش‌دهندهٔ هفته'],
+  ['📋','گزارش تیم راهبری','۵ دقیقه — ارجاع‌ها و تک‌به‌تک‌ها، وضعیت صندلی‌ها'],
+  ['🎤','ارائهٔ ۶۰ ثانیه‌ای همهٔ اعضا','۱۵ دقیقه — من کی‌ام، چه می‌خواهم، چه می‌دهم'],
+  ['🤝','ثبت ارجاع‌ها و واقعیت‌سنجی','۱۵ دقیقه — فرم‌ها خوانده می‌شوند؛ پیگیری هفتهٔ قبل پرسیده می‌شود'],
+  ['📣','اعلانات و بستن جلسه','۵ دقیقه — تشویق برگزیدهٔ هفته و بستن سر وقت'],
+];
+function jg16(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function js16(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function last7_16(t){return (Date.now()-t)<=7*24*3600*1000}
+function weekKey16(){var d=new Date(),day=(d.getDay()+1)%7;d.setDate(d.getDate()-day);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function tlFor(name){
+  var refs=jg16('bl_refs',[]), a=jg16('bl_att',{}), m=jg16('bl_members',[]);
+  var given=refs.filter(function(x){return x.from===name&&x.created&&last7_16(x.created)}).length;
+  var t121=jg16('bl_121s',[]).filter(function(x){return (x.who===name)&&x.when&&(Date.now()-new Date(x.when).getTime())<=7*24*3600*1000}).length;
+  var wk=weekKey16(), attNow=!!(a[wk]&&a[wk][name]);
+  var pts=(given>0?1:0)+(t121>0?1:0)+(attNow?1:0);
+  var col=pts===3?['🟢','سبز','var(--accText)']:(pts>=1?['🟡','زرد','#F6B352']:['🔴','قرمز','var(--red)']);
+  return {col:col,given:given,t121:t121,attNow:attNow,pts:pts};
+}
+function paintTL(){
+  var m=jg16('bl_members',[]); if(!m.length)m=['بنیان‌گذار — امیر متفکر'];
+  var box=document.getElementById('tlList'); if(!box)return;
+  box.innerHTML=m.map(function(n){
+    var t=tlFor(n);
+    var bar='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:.75rem">'
+      +'<span style="color:'+(t.given?'var(--accText)':'var(--dim)')+'">'+(t.given?'✓':'○')+' ارجاع/هفته</span>'
+      +'<span style="color:'+(t.t121?'var(--accText)':'var(--dim)')+'">'+(t.t121?'✓':'○')+' تک‌به‌تک/هفته</span>'
+      +'<span style="color:'+(t.attNow?'var(--accText)':'var(--dim)')+'">'+(t.attNow?'✓':'○')+' حضور هفته</span></div>';
+    return '<div class="ch-card" style="border-inline-start:4px solid '+(t.pts===3?'var(--accText)':t.pts>=1?'#F6B352':'var(--red)')+'">'
+      +'<div class="ch-top"><h3>'+n+'</h3><span class="ch-chip" style="color:'+t.col[2]+';border-color:'+t.col[2]+'">'+t.col[0]+' '+t.col[1]+' ('+t.pts+'/۳)</span></div>'
+      +bar+'</div>';
+  }).join('');
+}
+function paintAgenda(){
+  var st=jg16(AGKEY,{});
+  var done=AGENDA.filter(function(x,i){return st[i]}).length;
+  var box=document.getElementById('agendaBox'); if(!box)return;
+  box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">'
+    +'<b>پیشرفت جلسه: '+done.toLocaleString('fa-IR')+'/۶</b>'
+    +'<div style="flex:1;min-width:120px;height:8px;background:var(--surface2);border-radius:8px;overflow:hidden"><div style="width:'+(done*100/6)+'%;height:100%;background:linear-gradient(90deg,#2DD4A8,#4FA8F8)"></div></div>'
+    +'<button class="btn btn-ghost btn-sm" onclick="resetAgenda()">ریست برای شنبهٔ بعد</button></div>'
+    +AGENDA.map(function(a,i){
+      return '<label style="display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);cursor:pointer">'
+        +'<input type="checkbox" '+(st[i]?'checked':'')+' onchange="tgAgenda('+i+')" style="margin-top:4px">'
+        +'<span><b>'+a[0]+' '+a[1]+'</b> <span style="color:var(--dim);font-size:.78rem">· '+a[2]+'</span></span></label>';
+    }).join('');
+}
+function tgAgenda(i){var st=jg16(AGKEY,{});st[i]=!st[i];js16(AGKEY,st);paintAgenda()}
+function resetAgenda(){js16(AGKEY,{});paintAgenda()}
+window.addEventListener('DOMContentLoaded',function(){paintTL();paintAgenda()});
 </script>
 '''
 
@@ -291,4 +376,19 @@ PRESIDENT_BODY = f'''
 <p class="rep-foot">این گزارش از ثبت ارجاع تا قرارداد بدون کاغذ و بدون تلگرام تولید شده است — زیرساخت دائمی رایگان هم‌افزا.</p>
 </div>
 </div></section>
-{PRES_JS}'''
+
+<section><div class="container" style="max-width:860px">
+<span class="eyebrow reveal no-print" data-en="MEMBER TRAFFIC LIGHTS">چراغ فعالیت اعضا</span>
+<h2 class="sec-title reveal no-print" data-en-html="Green, yellow, red — <span class='grad-txt'>the Power of One</span>">سبز، زرد، قرمز — <span class="grad-txt">قانون یک</span></h2>
+<p class="reveal no-print" style="color:var(--muted);text-align:justify" data-en="BNI's accountability engine, per member: green = the Power of One met (1 referral in the last 7 days, 1 logged 1-2-1 in the last 7 days, attendance marked this week). Yellow = one bar missing. Red = the membership committee talks to the member. The measure is behaviour, not results — behaviour is what the member controls.">موتور پاسخ‌گویی BNI به تفکیک عضو: سبز = رعایت قانون یک (۱ ارجاع در ۷ روز گذشته، ۱ تک‌به‌تک ثبت‌شده در ۷ روز گذشته، حضور هفتهٔ جاری). زرد = یک معیار جا افتاده. قرمز = موضوع گفت‌وگوی کمیتهٔ عضویت. معیار، رفتار است نه نتیجه — چون رفتار در اختیار خود عضو است.</p>
+<div class="grid g2" id="tlList" style="margin-top:16px"></div>
+<p class="reveal no-print" style="color:var(--dim);font-size:.78rem;margin-top:10px">دادهٔ تک‌به‌تک‌ها از «پورتال عضو» خوانده می‌شود (همان مرورگر) — معیار هر عضو، بازهٔ ۷ روز گذشته است.</p>
+</div></section>
+
+<section class="alt"><div class="container" style="max-width:820px">
+<span class="eyebrow reveal no-print" data-en="MEETING RUN-SHEET">اجراکنندهٔ جلسه</span>
+<h2 class="sec-title reveal no-print" data-en-html="Run the <span class='grad-txt'>60-minute agenda</span> live">اجراکنندهٔ زندهٔ جلسهٔ <span class="grad-txt">۶۰ دقیقه‌ای</span></h2>
+<p class="reveal no-print" style="color:var(--muted);text-align:justify" data-en="The six-part weekly agenda as a live checklist: check each part as it happens; progress shows live. Reset before next Saturday.">دستور جلسهٔ شش‌بخشی هفتگی به‌صورت چک‌لیست زنده: هر بخش را که اجرا شد تیک بزنید تا پیشرفت جلسه دیده شود؛ قبل از شنبهٔ بعد ریست کنید.</p>
+<div class="card reveal no-print" id="agendaBox" style="margin-top:16px"></div>
+</div></section>
+{PRES_JS}{PRES_BNI_JS}'''

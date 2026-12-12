@@ -320,6 +320,18 @@ WHY_BODY = '''
   </div>
 </section>
 
+<section class="alt">
+  <div class="container">
+    <span class="eyebrow reveal" data-en="ZERO TO HUNDRED">از صفر تا صد</span>
+    <h2 class="sec-title reveal" data-en-html="The full <span class='grad-txt'>zero-to-hundred</span> map — benchmarked on BNI, built for Iran">نقشهٔ کامل <span class="grad-txt">صفر تا صد</span> — benchmark روی BNI، ساخته برای ایران</h2>
+    <p class="reveal" style="color:var(--muted);text-align:justify" data-en="Seven steps, from the founding core group to traffic-light accountability: chapter birth, the membership funnel, the Member Success Program, the 60-minute weekly meeting, the referral machine with TYFCB, GAINS 1-2-1s, and the Power of One. Every step runs on a live tool of this platform.">هفت گام، از هستهٔ اولیه تا چراغ فعالیت: تولد فصل، قیف عضویت، دورهٔ موفقیت عضو، جلسهٔ هفتگی ۶۰ دقیقه‌ای، ماشین ارجاع با TYFCB، تک‌به‌تک GAINS و قانون یک. هر گام روی یک ابزار زندهٔ همین پلتفرم اجرا می‌شود.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+      <a class="btn btn-primary" href="zero-to-hundred.html" data-en="Open the zero-to-hundred map →">بازکردن نقشهٔ صفر تا صد ←</a>
+      <a class="btn btn-ghost" href="chapters.html" data-en="Chapter seats">صندلی‌های فصل</a>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="container">
     <div class="grid g2" style="align-items:center">
