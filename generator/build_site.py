@@ -300,8 +300,8 @@ sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sit
 open(f'{D}/sitemap.xml', 'w', encoding='utf-8').write(sitemap)
 open(f'{D}/rss.xml', 'w', encoding='utf-8').write(R.rss(NOW))
 
-# dash-free rule also applies to feed / llms.txt text (URLs contain no dashes)
-for txt_fn in ('rss.xml', 'llms.txt'):
+# dash-free rule also applies to feed text (URLs contain no dashes)
+for txt_fn in ('rss.xml',):
     p = os.path.join(D, txt_fn)
     if os.path.exists(p):
         t = open(p, encoding='utf-8').read()
@@ -311,23 +311,31 @@ for txt_fn in ('rss.xml', 'llms.txt'):
         open(p, 'w', encoding='utf-8').write(t)
 print('  sitemap.xml:', len(urls), 'urls · rss.xml:', len(published), 'items')
 
-# ---------- llms.txt: dynamic article index ----------
-llm = open(f'{D}/llms.txt', encoding='utf-8').read() if os.path.exists(f'{D}/llms.txt') else ''
+# ---------- llms.txt: deterministic generation (header + articles + pages) ----------
+# بخش «صفحات» از رجیستری PAGES ساخته می‌شود؛ دیگر به حالت فایل خروجی قبلی وابسته نیست.
 art_lines = []
 for a in sorted(R.ARTICLES, key=lambda x: x['pub']):
     st = 'منتشرشده' if a['pub'] <= NOW else 'زمان‌بندی‌شده'
     art_lines.append(f"- [/{a['slug']}]({SITE}/{a['slug']}.html): {a['title_fa']} ({st} — {AL.fa_date(a['pub'])})")
-marker = '## مقالات پایگاه دانش'
-block = marker + '\n' + '\n'.join(art_lines)   # '## صفحات' heading that follows stays untouched
-if marker in llm:
-    i2 = llm.index(marker); j2 = llm.index('\n## ', i2 + len(marker))
-    llm = llm[:i2] + block + llm[j2:]
-else:
-    llm = llm.replace('+ [/article-1](https://businesslink.ir/article-1.html): سری مقالات هفتگی شبکه‌سازی B2B',
-                      '+ مقالات پایگاه دانش (انتشار خودکار: شنبه/دوشنبه/چهارشنبه ساعت ۰۸:۰۰ تهران)')
-    llm = llm.rstrip() + '\n\n' + block + '\n'
+
+page_lines = []
+for fn, _t, _d, _body, _og, _jl in PAGES:
+    if fn == 'index.html':
+        page_lines.append('- [/](https://businesslink.ir/): معرفی سازمان، ICP دقیق (به درد چه کسانی می‌خورد و چه کسانی نمی‌خورد)، اهداف عددی، امکانات، رویدادها، FAQ')
+    else:
+        slug = fn[:-len('.html')]
+        page_lines.append(f"- [/{slug}]({SITE}/{fn}): {_d}")
+
+llm = (
+    '# هم‌افزا (HamAfza) — BusinessLink.ir\n\n'
+    '> هم‌افزا سازمان شبکه‌سازی B2B ایران به سبک BNI: فصل‌های هفتگی ارجاع با صندلی انحصاری صنعت، '
+    'موتور ارجاع با چرخهٔ پیگیری ۴ تماس، تک‌به‌تک GAINS، آکادمی شبکه‌سازی و داشبورد رئیس فصل — '
+    'دوزبانه (فارسی/انگلیسی). دامنهٔ رسمی: businesslink.ir — بنیان‌گذار: امیر متفکر.\n\n'
+    '## مقالات پایگاه دانش\n' + '\n'.join(art_lines) + '\n\n'
+    '## صفحات\n' + '\n'.join(page_lines) + '\n'
+)
 open(f'{D}/llms.txt', 'w', encoding='utf-8').write(llm)
-print('  llms.txt: article index updated,', len(art_lines), 'articles')
+print('  llms.txt: deterministic build,', len(art_lines), 'articles,', len(page_lines), 'pages')
 
 # ---------- robots (keep AI-crawler-friendly version) ----------
 open(f'{D}/robots.txt', 'w').write('''# هم‌افزا (HamAfza) — BusinessLink.ir
