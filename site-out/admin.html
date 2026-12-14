@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پنل مدیریت هم‌افزا ، سی‌آر‌ام نسخهٔ ۲</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+:root{--bg:#070B14;--bg2:#0B1220;--surface:#0E1626;--surface2:#131E33;--line:rgba(148,163,199,.14);
+--txt:#EAF0FA;--muted:#9AA7BF;--dim:#6B7A96;--acc:#85ced1;--acc2:#4FA8F8;--acc3:#8B7CF8;--amber:#F6B352;--red:#E5484D;
+--grad:linear-gradient(90deg,#85ced1,#4FA8F8 55%,#8B7CF8);--r:14px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Vazirmatn,system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.8;overflow-x:hidden}
+input,select,textarea,button{font-family:inherit}
+input,select,textarea{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--txt);width:100%;font-size:.92rem}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:10px;font-weight:700;font-size:.9rem;cursor:pointer;border:1px solid var(--line);background:var(--surface2);color:var(--txt);transition:.2s}
+.btn-p{background:var(--grad);color:#04121C;border:none}
+.btn-p:hover,.btn:hover{transform:translateY(-1px)}
+.btn-danger{border-color:rgba(229,72,77,.4);color:#E5626E}
+.btn-sm{padding:6px 12px;font-size:.8rem;border-radius:8px}
+.gate{min-height:100vh;display:grid;place-items:center;padding:20px}
+.gate-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:44px 38px;max-width:420px;width:100%;text-align:center}
+.gate-card img{width:64px;height:64px;border-radius:16px;margin-bottom:14px}
+.gate-card h1{font-size:1.3rem;margin-bottom:6px}
+.gate-card .sub{color:var(--muted);font-size:.88rem;margin-bottom:22px}
+.gate-err{color:#E5626E;font-size:.85rem;margin-top:10px;display:none}
+.gate-note,.gate-tip{color:var(--dim);font-size:.78rem;margin-top:12px;text-align:right}
+.shell{display:none;max-width:1280px;margin:0 auto;padding:18px clamp(12px,3vw,24px) 60px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 0 18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.top .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.05rem}
+.top .logo img{width:40px;height:40px;border-radius:12px}
+.top .spacer{flex:1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.tab{padding:9px 18px;border-radius:10px;background:var(--surface2);border:1px solid var(--line);color:var(--muted);cursor:pointer;font-weight:700;font-size:.88rem;transition:.2s}
+.tab:hover{color:var(--txt)}
+.tab.on{background:var(--grad);color:#04121C;border-color:transparent}
+.pane{display:none}.pane.on{display:block}
+h2.pt{font-size:1.15rem;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:22px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;text-align:center}
+.kpi b{display:block;font-size:1.7rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.kpi span{color:var(--muted);font-size:.8rem}
+.funnel{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:22px}
+.fstage{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:center}
+.fstage b{color:var(--acc);font-size:1.3rem}
+.fstage span{display:block;color:var(--dim);font-size:.78rem}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.dash-grid{grid-template-columns:1fr}}
+.cardbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.cardbox h3{font-size:.95rem;margin-bottom:12px;color:var(--acc2)}
+.cardbox ul{list-style:none}
+.cardbox li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:.86rem;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.cardbox li:last-child{border-bottom:none}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar input,.toolbar select{width:auto;min-width:160px;flex:1}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;min-width:720px;background:var(--surface);font-size:.88rem}
+th,td{padding:10px 14px;text-align:start;border-bottom:1px solid var(--line);color:var(--muted);white-space:nowrap}
+th{background:var(--surface2);color:var(--txt);font-weight:800}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(133,206,209,.04)}
+.badge{display:inline-block;padding:3px 12px;border-radius:100px;font-size:.74rem;font-weight:700}
+.b-ok{background:rgba(133,206,209,.15);color:var(--acc)}
+.b-wait{background:rgba(246,179,82,.15);color:var(--amber)}
+.b-off{background:rgba(148,163,199,.12);color:var(--dim)}
+.b-red{background:rgba(229,72,77,.15);color:#E5626E}
+.b-blue{background:rgba(79,168,248,.15);color:var(--acc2)}
+.b-purple{background:rgba(139,124,248,.15);color:var(--acc3)}
+.rowact{display:flex;gap:6px}
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;overflow-x:auto}
+@media(max-width:1000px){.pipe{grid-template-columns:repeat(5,minmax(220px,1fr))}}
+.pcol{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:12px;min-height:180px}
+.pcol h4{font-size:.85rem;margin-bottom:10px;display:flex;justify-content:space-between;color:var(--txt)}
+.pcol h4 small{color:var(--dim);font-weight:600}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:.82rem}
+.pcard b{display:block;color:var(--txt);font-size:.88rem}
+.pcard .pv{color:var(--acc);font-weight:700}
+.pcard .pm{display:flex;gap:6px;margin-top:8px}
+.empty{color:var(--dim);font-size:.8rem;text-align:center;padding:16px 0}
+.mask{position:fixed;inset:0;background:rgba(4,8,16,.7);backdrop-filter:blur(4px);display:none;place-items:center;z-index:60;padding:16px}
+.mask.on{display:grid}
+.modal{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;width:100%;max-width:560px;max-height:88vh;overflow-y:auto}
+.modal h3{margin-bottom:16px;font-size:1.05rem}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.mgrid{grid-template-columns:1fr}}
+.mgrid label{font-size:.8rem;color:var(--muted);display:block;margin-bottom:5px}
+.mgrid .full{grid-column:1/-1}
+.mact{display:flex;gap:10px;margin-top:18px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--surface2);border:1px solid rgba(133,206,209,.4);color:var(--txt);padding:11px 22px;border-radius:12px;font-size:.88rem;z-index:99;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.foot{color:var(--dim);font-size:.75rem;margin-top:34px;text-align:center}
+.foot a{color:var(--acc)}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <img src="/logo/logo-tile.svg" alt="لوگوی هم‌افزا BL">
+    <h1>پنل مدیریت هم‌افزا ، سی‌آر‌ام نسخهٔ ۲</h1>
+    <div class="sub">دسترسی فقط برای مدیر ، ورود با رمز عبور</div>
+    <input type="password" id="pw" placeholder="رمز عبور" autocomplete="current-password">
+    <div class="gate-err" id="gerr">رمز عبور نادرست است.</div>
+    <div style="margin-top:16px"><button class="btn btn-p" style="width:100%;justify-content:center" onclick="tryLogin()">ورود به پنل</button></div>
+    <div class="gate-note">🔒 داده‌های سی‌آر‌ام فقط در مرورگر همین دستگاه ذخیره می‌شود و روی سرور منتشر نمی‌شود.</div>
+    <div class="gate-tip">💡 رمز را می‌توانید از بخش «تنظیمات» عوض کنید.</div>
+  </div>
+</div>
+
+<div class="shell" id="shell">
+  <div class="top">
+    <div class="logo"><img src="/logo/logo-tile.svg" alt="BL">هم‌افزا · سی‌آر‌ام</div>
+    <div class="spacer"></div>
+    <a class="btn btn-sm" href="/" target="_blank">مشاهدهٔ سایت ↗</a>
+    <button class="btn btn-sm btn-danger" onclick="logout()">خروج</button>
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-t="dash">📊 داشبورد</button>
+    <button class="tab" data-t="mem">🏢 اعضا</button>
+    <button class="tab" data-t="opp">🎯 فرصت‌ها و پایپ‌لاین</button>
+    <button class="tab" data-t="ref">🔁 ارجاع‌ها</button>
+    <button class="tab" data-t="evt">🎪 رویدادها</button>
+    <button class="tab" data-t="set">⚙️ تنظیمات</button>
+  </div>
+
+  <div class="pane on" id="p-dash">
+    <div class="kpis" id="kpis"></div>
+    <h2 class="pt">قیف فرصت‌ها</h2>
+    <div class="funnel" id="funnel"></div>
+    <div class="dash-grid">
+      <div class="cardbox"><h3>آخرین فرصت‌ها</h3><ul id="d-opps"></ul></div>
+      <div class="cardbox"><h3>آخرین ارجاع‌ها</h3><ul id="d-refs"></ul></div>
+    </div>
+  </div>
+
+  <div class="pane" id="p-mem">
+    <h2 class="pt">اعضا <span id="memCount" style="color:var(--dim);font-size:.85rem"></span></h2>
+    <div class="toolbar">
+      <input id="mQ" placeholder="🔍 جست‌وجو (نام، کسب‌وکار، شهر…)" oninput="renderMem()">
+      <select id="mStatus" onchange="renderMem()">
+        <option value="">همهٔ وضعیت‌ها</option><option>فعال</option><option>در انتظار بررسی</option><option>معلق</option>
+      </select>
+      <button class="btn btn-p" onclick="memModal()">＋ عضو جدید</button>
+      <button class="btn" onclick="exportCSV('members')">خروجی CSV</button>
+    </div>
+    <div class="tbl-wrap"><table id="t-mem"></table></div>
+  </div>
+
+  <div class="pane" id="p-opp">
+    <h2 class="pt">پایپ‌لاین فرصت‌ها ، ارزش کل: <span id="oppValue" style="color:var(--acc)"></span></h2>
+    <div class="toolbar">
+      <input id="oQ" placeholder="🔍 جست‌وجوی فرصت" oninput="renderPipe()">
+      <button class="btn btn-p" onclick="oppModal()">＋ فرصت جدید</button>
+      <button class="btn" onclick="exportCSV('opportunities')">خروجی CSV</button>
+    </div>
+    <div class="pipe" id="pipe"></div>
+  </div>
+
+  <div class="pane" id="p-ref">
+    <h2 class="pt">دفتر ارجاع‌ها</h2>
+    <div class="toolbar">
+      <input id="rQ" placeholder="🔍 جست‌وجو" oninput="renderRef()">
+      <button class="btn btn-p" onclick="refModal()">＋ ارجاع جدید</button>
+      <button class="btn" onclick="exportCSV('referrals')">خروجی CSV</button>
+    </div>
+    <div class="tbl-wrap"><table id="t-ref"></table></div>
+  </div>
+
+  <div class="pane" id="p-evt">
+    <h2 class="pt">رویدادها و ثبت‌نام‌ها</h2>
+    <div class="toolbar">
+      <button class="btn btn-p" onclick="evtModal()">＋ رویداد جدید</button>
+      <button class="btn" onclick="exportCSV('events')">خروجی CSV</button>
+    </div>
+    <div class="tbl-wrap"><table id="t-evt"></table></div>
+  </div>
+
+  <div class="pane" id="p-set">
+    <h2 class="pt">تنظیمات</h2>
+    <div class="dash-grid">
+      <div class="cardbox">
+        <h3>🔑 تغییر رمز عبور</h3>
+        <div style="display:grid;gap:10px;max-width:380px">
+          <input type="password" id="pwCur" placeholder="رمز فعلی">
+          <input type="password" id="pwNew" placeholder="رمز جدید (حداقل ۸ کاراکتر)">
+          <button class="btn btn-p" onclick="changePw()">تغییر رمز</button>
+        </div>
+      </div>
+      <div class="cardbox">
+        <h3>💾 پشتیبان‌گیری و بازیابی</h3>
+        <div style="display:grid;gap:10px">
+          <button class="btn" onclick="exportJSON()">دانلود پشتیبان JSON</button>
+          <label class="btn" style="justify-content:center">بازیابی از فایل<input type="file" id="impFile" accept=".json" style="display:none" onchange="importJSON(this)"></label>
+          <button class="btn" onclick="seedDemo()">بارگذاری دادهٔ نمونه (دمو)</button>
+          <button class="btn btn-danger" onclick="wipeAll()">پاک‌سازی کامل داده‌ها</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">سی‌آر‌ام هم‌افزا نسخهٔ ۲ ، ذخیره‌سازی محلی (localStorage) · <a href="/" target="_blank">businesslink.ir</a> · ساخته شده با ❤️ برای ایران توسط امیر متفکر</div>
+</div>
+
+<div class="mask" id="mask"><div class="modal" id="modalBox"></div></div>
+<div id="toast"></div>
+
+<script>
+/* ============ HamAfza CRM v2 ,  local-first ============ */
+var DEFAULT_HASH='5f2be1ffa2693d5eb9e979999f95dd18e8519c1822a4565e35ef03c2f5cd3939';
+var LS_KEY='hamafza_crm_v1';
+var STAGES=['ثبت','تطبیق','معرفی','پیگیری','نتیجه'];
+var db={members:[],opportunities:[],referrals:[],events:[],pwHash:null,seq:1};
+
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(t._x);t._x=setTimeout(function(){t.style.display='none'},2600)}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(db))}catch(e){}}
+function load(){
+  try{var raw=localStorage.getItem(LS_KEY);if(!raw)return;
+    var d=JSON.parse(raw);
+    db.pwHash=d.pwHash||null;
+    if(d.businesses){db.members=d.businesses.map(function(b,i){return {id:i+1,name:b.name||'',business:b.business||'',industry:b.industry||'',city:b.city||'',phone:b.phone||'',tier:'مؤسس',status:'فعال',notes:b.notes||''}});db.seq=Math.max(db.seq,db.members.length+1)}
+    if(d.opportunities){d.opportunities.forEach(function(o){db.opportunities.push({id:db.seq++,title:o.title||'',member:o.member||'',industry:o.industry||'',value:o.value||0,stage:STAGES.indexOf(o.stage)>=0?o.stage:'ثبت',due:o.due||'',notes:o.notes||''})})}
+    if(d.members)db.members=d.members;if(d.referrals)db.referrals=d.referrals;if(d.events)db.events=d.events;
+    if(d.seq)db.seq=Math.max(db.seq,d.seq);
+  }catch(e){}
+}
+async function tryLogin(){
+  var v=document.getElementById('pw').value;
+  if(await sha(v)===(db.pwHash||DEFAULT_HASH)){
+    sessionStorage.setItem('bl_admin','1');openShell();
+  }else{document.getElementById('gerr').style.display='block'}
+}
+function logout(){sessionStorage.removeItem('bl_admin');location.reload()}
+document.getElementById('pw').addEventListener('keydown',function(e){if(e.key==='Enter')tryLogin()});
+
+function openShell(){document.getElementById('gate').style.display='none';document.getElementById('shell').style.display='block';renderAll()}
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});t.classList.add('on');
+  document.querySelectorAll('.pane').forEach(function(p){p.classList.remove('on')});
+  document.getElementById('p-'+t.dataset.t).classList.add('on');
+})});
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function money(n){n=Number(n)||0;return n>=1e9?(n/1e9).toFixed(1)+' میلیارد':n>=1e6?(n/1e6).toFixed(0)+' میلیون':String(n)}
+function stageBadge(s){var m={'ثبت':'b-blue','تطبیق':'b-purple','معرفی':'b-wait','پیگیری':'b-off','نتیجه':'b-ok'};return '<span class="badge '+(m[s]||'b-off')+'">'+esc(s)+'</span>'}
+function statusBadge(s){var m={'فعال':'b-ok','در انتظار بررسی':'b-wait','معلق':'b-red'};return '<span class="badge '+(m[s]||'b-off')+'">'+esc(s)+'</span>'}
+function tierBadge(t){var m={'مؤسس':'b-ok','حرفه‌ای':'b-blue','سازمانی':'b-purple'};return '<span class="badge '+(m[t]||'b-off')+'">'+esc(t)+'</span>'}
+function refBadge(s){var m={'ارسال‌شده':'b-blue','دریافت‌شده':'b-purple','تبدیل‌شده':'b-ok'};return '<span class="badge '+(m[s]||'b-off')+'">'+esc(s)+'</span>'}
+function evtBadge(t){var m={'ایونت':'b-ok','نشست تخصصی':'b-purple','گفتگوی تخصصی':'b-blue','جلسهٔ فصل':'b-wait'};return '<span class="badge '+(m[t]||'b-off')+'">'+esc(t)+'</span>'}
+function modal(html){document.getElementById('modalBox').innerHTML=html;document.getElementById('mask').classList.add('on')}
+function closeModal(){document.getElementById('mask').classList.remove('on')}
+document.getElementById('mask').addEventListener('click',function(e){if(e.target===this)closeModal()});
+
+function renderAll(){renderDash();renderMem();renderPipe();renderRef();renderEvt()}
+function renderDash(){
+  var act=db.members.filter(function(m){return m.status==='فعال'}).length;
+  var open=db.opportunities.filter(function(o){return o.stage!=='نتیجه'}).length;
+  var won=db.opportunities.filter(function(o){return o.stage==='نتیجه'});
+  var refV=db.referrals.reduce(function(a,r){return a+(Number(r.value)||0)},0);
+  var rate=db.opportunities.length?Math.round(won.length/db.opportunities.length*100):0;
+  document.getElementById('kpis').innerHTML=
+    '<div class="kpi"><b>'+db.members.length+'</b><span>کل اعضا ('+act+' فعال)</span></div>'+
+    '<div class="kpi"><b>'+open+'</b><span>فرصت‌های در جریان</span></div>'+
+    '<div class="kpi"><b>'+won.length+'</b><span>فرصت به نتیجه‌رسیده</span></div>'+
+    '<div class="kpi"><b>'+rate+'٪</b><span>نرخ تبدیل پایپ‌لاین</span></div>'+
+    '<div class="kpi"><b>'+money(refV)+'</b><span>ارزش ارجاع‌ها (تومان)</span></div>'+
+    '<div class="kpi"><b>'+db.events.length+'</b><span>رویداد ثبت‌شده</span></div>';
+  document.getElementById('funnel').innerHTML=STAGES.map(function(s){
+    var n=db.opportunities.filter(function(o){return o.stage===s}).length;
+    return '<div class="fstage"><b>'+n+'</b><span>'+s+'</span></div>'}).join('');
+  document.getElementById('d-opps').innerHTML=db.opportunities.slice(-5).reverse().map(function(o){
+    return '<li><span>'+esc(o.title)+'</span>'+stageBadge(o.stage)+'</li>'}).join('')||'<li class="empty">هنوز فرصتی ثبت نشده</li>';
+  document.getElementById('d-refs').innerHTML=db.referrals.slice(-5).reverse().map(function(r){
+    return '<li><span>'+esc(r.fromMember)+' ← '+esc(r.toMember)+'</span>'+refBadge(r.status)+'</li>'}).join('')||'<li class="empty">هنوز ارجاعی ثبت نشده</li>';
+}
+function renderMem(){
+  var q=(document.getElementById('mQ').value||'').toLowerCase(),st=document.getElementById('mStatus').value;
+  var rows=db.members.filter(function(m){
+    if(st&&m.status!==st)return false;
+    return !q||((m.name+' '+m.business+' '+m.city+' '+m.industry).toLowerCase().indexOf(q)>=0)});
+  document.getElementById('memCount').textContent='('+rows.length+' از '+db.members.length+')';
+  document.getElementById('t-mem').innerHTML='<tr><th>نام</th><th>کسب‌وکار</th><th>صنعت</th><th>شهر</th><th>تماس</th><th>سطح</th><th>وضعیت</th><th>عملیات</th></tr>'+
+    rows.map(function(m){return '<tr><td><b>'+esc(m.name)+'</b></td><td>'+esc(m.business)+'</td><td>'+esc(m.industry)+'</td><td>'+esc(m.city)+'</td><td style="direction:ltr">'+esc(m.phone)+'</td><td>'+tierBadge(m.tier)+'</td><td>'+statusBadge(m.status)+'</td><td><div class="rowact"><button class="btn btn-sm" onclick="memModal('+m.id+')">ویرایش</button><button class="btn btn-sm btn-danger" onclick="delRec(\'members\','+m.id+')">حذف</button></div></td></tr>'}).join('')||'<tr><td colspan="8" class="empty">عضوی ثبت نشده ، «＋ عضو جدید» را بزنید</td></tr>';
+}
+function memModal(id){
+  var m=db.members.find(function(x){return x.id===id})||{};
+  modal('<h3>'+(id?'ویرایش عضو':'عضو جدید')+'</h3><div class="mgrid">'+
+  '<div><label>نام و نام خانوادگی</label><input id="f_name" value="'+esc(m.name)+'"></div>'+
+  '<div><label>کسب‌وکار</label><input id="f_business" value="'+esc(m.business)+'"></div>'+
+  '<div><label>صنعت</label><input id="f_industry" value="'+esc(m.industry)+'"></div>'+
+  '<div><label>شهر</label><input id="f_city" value="'+esc(m.city)+'"></div>'+
+  '<div><label>تلفن</label><input id="f_phone" value="'+esc(m.phone)+'" style="direction:ltr"></div>'+
+  '<div><label>سطح عضویت</label><select id="f_tier"><option'+(m.tier==='مؤسس'?' selected':'')+'>مؤسس</option><option'+(m.tier==='حرفه‌ای'?' selected':'')+'>حرفه‌ای</option><option'+(m.tier==='سازمانی'?' selected':'')+'>سازمانی</option></select></div>'+
+  '<div><label>وضعیت</label><select id="f_status"><option'+(m.status==='فعال'?' selected':'')+'>فعال</option><option'+(m.status==='در انتظار بررسی'?' selected':'')+'>در انتظار بررسی</option><option'+(m.status==='معلق'?' selected':'')+'>معلق</option></select></div>'+
+  '<div class="full"><label>یادداشت (خلاصهٔ GAINS)</label><textarea id="f_notes" rows="2">'+esc(m.notes)+'</textarea></div></div>'+
+  '<div class="mact"><button class="btn btn-p" onclick="saveMem('+(id||0)+')">ذخیره</button><button class="btn" onclick="closeModal()">انصراف</button></div>');
+}
+function saveMem(id){
+  var g=function(i){return document.getElementById(i).value.trim()};
+  if(!g('f_name')||!g('f_business')){toast('نام و کسب‌وکار الزامی است ⚠️');return}
+  var rec={name:g('f_name'),business:g('f_business'),industry:g('f_industry'),city:g('f_city'),phone:g('f_phone'),tier:g('f_tier'),status:g('f_status'),notes:g('f_notes')};
+  if(id){Object.assign(db.members.find(function(x){return x.id===id}),rec)}
+  else{rec.id=db.seq++;db.members.push(rec)}
+  save();closeModal();renderAll();toast('ذخیره شد ✅');
+}
+function delRec(coll,id){
+  if(!confirm('از حذف این رکورد مطمئنید؟'))return;
+  db[coll]=db[coll].filter(function(x){return x.id!==id});save();renderAll();toast('حذف شد');
+}
+function renderPipe(){
+  var q=(document.getElementById('oQ').value||'').toLowerCase();
+  var list=db.opportunities.filter(function(o){return !q||(o.title+' '+o.member+' '+o.industry).toLowerCase().indexOf(q)>=0});
+  var tot=db.opportunities.reduce(function(a,o){return a+(Number(o.value)||0)},0);
+  document.getElementById('oppValue').textContent=money(tot)+' تومان';
+  document.getElementById('pipe').innerHTML=STAGES.map(function(s){
+    var items=list.filter(function(o){return o.stage===s});
+    var sv=items.reduce(function(a,o){return a+(Number(o.value)||0)},0);
+    return '<div class="pcol"><h4>'+s+' <small>'+items.length+' · '+money(sv)+'</small></h4>'+
+      (items.map(function(o){return '<div class="pcard"><b>'+esc(o.title)+'</b>'+esc(o.member||'نامشخص')+' · '+esc(o.industry||'نامشخص')+
+        (Number(o.value)?'<div class="pv">'+money(o.value)+' تومان</div>':'')+
+        '<div class="pm">'+
+        (s!==STAGES[0]?'<button class="btn btn-sm" onclick="moveStage('+o.id+',-1)">◀</button>':'')+
+        (s!==STAGES[4]?'<button class="btn btn-sm" onclick="moveStage('+o.id+',1)">▶</button>':'')+
+        '<button class="btn btn-sm" onclick="oppModal('+o.id+')">✎</button>'+
+        '<button class="btn btn-sm btn-danger" onclick="delRec(\'opportunities\','+o.id+')">🗑</button></div></div>'}).join('')||'<div class="empty">خالی</div>')+'</div>'}).join('');
+}
+function moveStage(id,d){
+  var o=db.opportunities.find(function(x){return x.id===id});
+  var i=STAGES.indexOf(o.stage)+d;
+  if(i<0||i>4)return;o.stage=STAGES[i];save();renderAll();
+  if(o.stage==='نتیجه')toast('🎉 تبریک! یک فرصت به نتیجه رسید');
+}
+function oppModal(id){
+  var o=db.opportunities.find(function(x){return x.id===id})||{};
+  var memOpts=db.members.map(function(m){return '<option'+(o.member===m.name?' selected':'')+'>'+esc(m.name)+'</option>'}).join('');
+  modal('<h3>'+(id?'ویرایش فرصت':'فرصت جدید')+'</h3><div class="mgrid">'+
+  '<div class="full"><label>عنوان فرصت</label><input id="f_title" value="'+esc(o.title)+'" placeholder="مثلاً: توزیع‌کنندهٔ فارس برای برند X"></div>'+
+  '<div><label>عضو مرتبط</label><select id="f_member"><option value="">انتخاب کنید</option>'+memOpts+'</select></div>'+
+  '<div><label>صنعت</label><input id="f_oindustry" value="'+esc(o.industry)+'"></div>'+
+  '<div><label>ارزش تقریبی (تومان)</label><input id="f_value" type="number" value="'+(o.value||'')+'" style="direction:ltr"></div>'+
+  '<div><label>مرحله</label><select id="f_stage">'+STAGES.map(function(s){return '<option'+(o.stage===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select></div>'+
+  '<div class="full"><label>یادداشت</label><textarea id="f_onotes" rows="2">'+esc(o.notes)+'</textarea></div></div>'+
+  '<div class="mact"><button class="btn btn-p" onclick="saveOpp('+(id||0)+')">ذخیره</button><button class="btn" onclick="closeModal()">انصراف</button></div>');
+}
+function saveOpp(id){
+  var g=function(i){return document.getElementById(i).value.trim()};
+  if(!g('f_title')){toast('عنوان فرصت الزامی است ⚠️');return}
+  var rec={title:g('f_title'),member:g('f_member'),industry:g('f_oindustry'),value:Number(g('f_value'))||0,stage:g('f_stage'),notes:g('f_onotes')};
+  if(id){Object.assign(db.opportunities.find(function(x){return x.id===id}),rec)}
+  else{rec.id=db.seq++;db.opportunities.push(rec)}
+  save();closeModal();renderAll();toast('ذخیره شد ✅');
+}
+function renderRef(){
+  var q=(document.getElementById('rQ').value||'').toLowerCase();
+  var rows=db.referrals.filter(function(r){return !q||((r.fromMember+' '+r.toMember+' '+r.note).toLowerCase().indexOf(q)>=0)});
+  document.getElementById('t-ref').innerHTML='<tr><th>از عضو</th><th>به عضو</th><th>تاریخ</th><th>ارزش (تومان)</th><th>وضعیت</th><th>یادداشت</th><th>عملیات</th></tr>'+
+    rows.map(function(r){return '<tr><td><b>'+esc(r.fromMember)+'</b></td><td>'+esc(r.toMember)+'</td><td>'+esc(r.date)+'</td><td style="direction:ltr">'+(Number(r.value)||0).toLocaleString('fa-IR')+'</td><td>'+refBadge(r.status)+'</td><td>'+esc(r.note)+'</td><td><div class="rowact"><button class="btn btn-sm" onclick="refModal('+r.id+')">ویرایش</button><button class="btn btn-sm btn-danger" onclick="delRec(\'referrals\','+r.id+')">حذف</button></div></td></tr>'}).join('')||'<tr><td colspan="7" class="empty">ارجاعی ثبت نشده</td></tr>';
+}
+function refModal(id){
+  var r=db.referrals.find(function(x){return x.id===id})||{};
+  var memOpts=function(sel){return '<option value="">انتخاب کنید</option>'+db.members.map(function(m){return '<option'+(sel===m.name?' selected':'')+'>'+esc(m.name)+'</option>'}).join('')};
+  modal('<h3>'+(id?'ویرایش ارجاع':'ارجاع جدید')+'</h3><div class="mgrid">'+
+  '<div><label>از عضو</label><select id="f_from">'+memOpts(r.fromMember)+'</select></div>'+
+  '<div><label>به عضو</label><select id="f_to">'+memOpts(r.toMember)+'</select></div>'+
+  '<div><label>تاریخ (مثلاً ۱۴۰۵/۱۰/۰۱)</label><input id="f_rdate" value="'+esc(r.date)+'"></div>'+
+  '<div><label>ارزش (تومان)</label><input id="f_rvalue" type="number" value="'+(r.value||'')+'" style="direction:ltr"></div>'+
+  '<div><label>وضعیت</label><select id="f_rstatus"><option'+(r.status==='ارسال‌شده'?' selected':'')+'>ارسال‌شده</option><option'+(r.status==='دریافت‌شده'?' selected':'')+'>دریافت‌شده</option><option'+(r.status==='تبدیل‌شده'?' selected':'')+'>تبدیل‌شده</option></select></div>'+
+  '<div class="full"><label>یادداشت</label><input id="f_rnote" value="'+esc(r.note)+'"></div></div>'+
+  '<div class="mact"><button class="btn btn-p" onclick="saveRef('+(id||0)+')">ذخیره</button><button class="btn" onclick="closeModal()">انصراف</button></div>');
+}
+function saveRef(id){
+  var g=function(i){return document.getElementById(i).value.trim()};
+  if(!g('f_from')||!g('f_to')){toast('هر دو عضو را انتخاب کنید ⚠️');return}
+  var rec={fromMember:g('f_from'),toMember:g('f_to'),date:g('f_rdate'),value:Number(g('f_rvalue'))||0,status:g('f_rstatus'),note:g('f_rnote')};
+  if(id){Object.assign(db.referrals.find(function(x){return x.id===id}),rec)}
+  else{rec.id=db.seq++;db.referrals.push(rec)}
+  save();closeModal();renderAll();toast('ذخیره شد ✅');
+}
+function renderEvt(){
+  document.getElementById('t-evt').innerHTML='<tr><th>عنوان</th><th>نوع</th><th>تاریخ</th><th>شهر</th><th>ظرفیت</th><th>ثبت‌نام</th><th>عملیات</th></tr>'+
+    db.events.map(function(e){return '<tr><td><b>'+esc(e.title)+'</b></td><td>'+evtBadge(e.type)+'</td><td>'+esc(e.date)+'</td><td>'+esc(e.city)+'</td><td style="direction:ltr">'+(e.capacity||'نامشخص')+'</td><td><b style="color:var(--acc)">'+((e.rsvps||[]).length)+'</b></td><td><div class="rowact"><button class="btn btn-sm" onclick="evtModal('+e.id+')">ویرایش</button><button class="btn btn-sm" onclick="rsvpModal('+e.id+')">ثبت‌نام‌ها</button><button class="btn btn-sm btn-danger" onclick="delRec(\'events\','+e.id+')">حذف</button></div></td></tr>'}).join('')||'<tr><td colspan="7" class="empty">رویدادی ثبت نشده</td></tr>';
+}
+function evtModal(id){
+  var e=db.events.find(function(x){return x.id===id})||{};
+  modal('<h3>'+(id?'ویرایش رویداد':'رویداد جدید')+'</h3><div class="mgrid">'+
+  '<div class="full"><label>عنوان</label><input id="f_etitle" value="'+esc(e.title)+'"></div>'+
+  '<div><label>نوع</label><select id="f_etype"><option'+(e.type==='ایونت'?' selected':'')+'>ایونت</option><option'+(e.type==='نشست تخصصی'?' selected':'')+'>نشست تخصصی</option><option'+(e.type==='گفتگوی تخصصی'?' selected':'')+'>گفتگوی تخصصی</option><option'+(e.type==='جلسهٔ فصل'?' selected':'')+'>جلسهٔ فصل</option></select></div>'+
+  '<div><label>تاریخ</label><input id="f_edate" value="'+esc(e.date)+'"></div>'+
+  '<div><label>شهر</label><input id="f_ecity" value="'+esc(e.city)+'"></div>'+
+  '<div><label>ظرفیت</label><input id="f_ecap" type="number" value="'+(e.capacity||'')+'" style="direction:ltr"></div></div>'+
+  '<div class="mact"><button class="btn btn-p" onclick="saveEvt('+(id||0)+')">ذخیره</button><button class="btn" onclick="closeModal()">انصراف</button></div>');
+}
+function saveEvt(id){
+  var g=function(i){return document.getElementById(i).value.trim()};
+  if(!g('f_etitle')){toast('عنوان الزامی است ⚠️');return}
+  var rec={title:g('f_etitle'),type:g('f_etype'),date:g('f_edate'),city:g('f_ecity'),capacity:Number(g('f_ecap'))||0,rsvps:(db.events.find(function(x){return x.id===id})||{}).rsvps||[]};
+  if(id){Object.assign(db.events.find(function(x){return x.id===id}),rec)}
+  else{rec.id=db.seq++;db.events.push(rec)}
+  save();closeModal();renderAll();toast('ذخیره شد ✅');
+}
+function rsvpModal(id){
+  var e=db.events.find(function(x){return x.id===id});
+  var items=(e.rsvps||[]).map(function(r,i){return '<li style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.88rem;color:var(--muted)"><span>'+esc(r)+'</span><button class="btn btn-sm btn-danger" onclick="delRsvp('+id+','+i+')">حذف</button></li>'}).join('');
+  modal('<h3>ثبت‌نام‌های: '+esc(e.title)+'</h3>'+
+  '<div style="display:flex;gap:8px;margin-bottom:12px"><input id="f_rsvp" placeholder="نام مهمان + شماره تماس"><button class="btn btn-p" onclick="addRsvp('+id+')">افزودن</button></div>'+
+  '<ul style="list-style:none">'+(items||'<li class="empty">هنوز ثبت‌نامی نیست</li>')+'</ul>'+
+  '<div class="mact"><button class="btn" onclick="closeModal()">بستن</button></div>');
+}
+function addRsvp(id){var v=document.getElementById('f_rsvp').value.trim();if(!v)return;
+  var e=db.events.find(function(x){return x.id===id});(e.rsvps=e.rsvps||[]).push(v);save();rsvpModal(id);renderEvt();toast('ثبت شد ✅')}
+function delRsvp(id,i){var e=db.events.find(function(x){return x.id===id});e.rsvps.splice(i,1);save();rsvpModal(id);renderEvt()}
+async function changePw(){
+  var c=document.getElementById('pwCur').value,n=document.getElementById('pwNew').value;
+  if(await sha(c)!==(db.pwHash||DEFAULT_HASH)){toast('رمز فعلی نادرست است ⚠️');return}
+  if(n.length<8){toast('رمز جدید حداقل ۸ کاراکتر باشد');return}
+  db.pwHash=await sha(n);save();toast('رمز عوض شد ✅');
+}
+function exportJSON(){
+  var blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hamafza-crm-backup.json';a.click();toast('پشتیبان دانلود شد ✅');
+}
+function importJSON(inp){
+  var f=inp.files[0];if(!f)return;var rd=new FileReader();
+  rd.onload=function(){try{var d=JSON.parse(rd.result);if(d.members)db=d;save();renderAll();toast('بازیابی انجام شد ✅')}catch(e){toast('فایل نامعتبر است ⚠️')}};rd.readAsText(f);
+}
+function exportCSV(coll){
+  var rows=db[coll];if(!rows.length){toast('داده‌ای برای خروجی نیست');return}
+  var keys=Object.keys(rows[0]).filter(function(k){return k!=='rsvps'});
+  var csv='\uFEFF'+keys.join(',')+'\n'+rows.map(function(r){return keys.map(function(k){return '"'+String(r[k]==null?'':r[k]).replace(/"/g,'""')+'"'}) .join(',')}).join('\n');
+  var blob=new Blob([csv],{type:'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hamafza-'+coll+'.csv';a.click();
+}
+function seedDemo(){
+  if(db.members.length&&!confirm('دادهٔ نمونه به داده‌های فعلی اضافه می‌شود. ادامه؟'))return;
+  [['امیر متفکر','هم‌افزا / BusinessLink','شبکه‌سازی','تهران','09127893644','مؤسس','فعال'],
+   ['سارا محمدی','آژانس رشد دیجیتال','مارکتینگ','اصفهان','09130000000','حرفه‌ای','فعال'],
+   ['رضا کریمی','تولید صنعتی پارس','تولید','فارس','09170000000','مؤسس','در انتظار بررسی']
+  ].forEach(function(r){db.members.push({id:db.seq++,name:r[0],business:r[1],industry:r[2],city:r[3],phone:r[4],tier:r[5],status:r[6],notes:''})});
+  [['توزیع‌کنندهٔ فارس برای برند لوازم خانگی','سارا محمدی','توزیع',2500000000,'معرفی'],
+   ['قرارداد مشاورهٔ صادرات با تولیدی پارس','امیر متفکر','صادرات',800000000,'پیگیری'],
+   ['شریک فناوری برای پلتفرم تطبیق','رضا کریمی','فناوری',1200000000,'تطبیق']
+  ].forEach(function(r){db.opportunities.push({id:db.seq++,title:r[0],member:r[1],industry:r[2],value:r[3],stage:r[4],due:'',notes:''})});
+  db.referrals.push({id:db.seq++,fromMember:'امیر متفکر',toMember:'سارا محمدی',date:'۱۴۰۵/۱۰/۰۱',value:150000000,status:'ارسال‌شده',note:'معرفی به مدیر بازرگانی برند X'});
+  db.events.push({id:db.seq++,title:'اولین ایونت ماهانهٔ آمیزی و تطبیق',type:'ایونت',date:'۱۴۰۵/۱۰/۱۵',city:'تهران',capacity:60,rsvps:['مهمان نمونه ۱','مهمان نمونه ۲']});
+  save();renderAll();toast('دادهٔ نمونه بارگذاری شد ✅');
+}
+function wipeAll(){if(!confirm('همهٔ داده‌ها برای همیشه پاک شوند؟ این کار بازگشت ندارد!'))return;
+  db={members:[],opportunities:[],referrals:[],events:[],pwHash:db.pwHash,seq:1};save();renderAll();toast('پاک‌سازی شد');}
+load();
+if(sessionStorage.getItem('bl_admin')==='1')openShell();
+</script>
+</body>
+</html>
