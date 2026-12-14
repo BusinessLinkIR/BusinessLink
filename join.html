@@ -118,6 +118,23 @@
 .wiz-done .big{font-size:2.6rem}
 .wiz-done h4{font-size:1.15rem;font-weight:900;margin:10px 0 6px}
 .wiz-done p{color:var(--muted);font-size:.9rem;line-height:2}
+/* ---- v2.17 special offer: free months for long-term membership ---- */
+.offer-box{margin-top:30px;border:1.6px solid color-mix(in srgb,#43D9A3 40%,var(--line));border-radius:20px;padding:clamp(18px,3vw,30px);background:linear-gradient(135deg,color-mix(in srgb,#43D9A3 8%,var(--surface)),color-mix(in srgb,#4FA8F8 6%,var(--surface)));position:relative;overflow:hidden}
+.offer-box::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#2DD4A8,#4FA8F8,#8B7CF8)}
+.offer-badge{display:inline-block;background:#2DD4A8;color:#06281f;font-weight:900;font-size:.78rem;border-radius:999px;padding:6px 16px;letter-spacing:.3px}
+.offer-box h3{font-size:1.2rem;font-weight:900;margin:12px 0 6px}
+.offer-box .osub{color:var(--muted);font-size:.88rem;line-height:1.9;margin:0 0 4px}
+.offer-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:560px){.offer-grid{grid-template-columns:1fr}}
+.offer-card{position:relative;background:var(--surface);border:1.4px solid var(--line);border-radius:16px;padding:18px 20px;text-align:center}
+.offer-card.hot{border-color:#2DD4A8;box-shadow:0 0 0 4px color-mix(in srgb,#2DD4A8 10%,transparent)}
+.offer-tag{position:absolute;top:12px;inset-inline-end:12px;background:linear-gradient(90deg,#8B7CF8,#4FA8F8);color:#fff;font-size:.7rem;font-weight:800;border-radius:999px;padding:4px 12px}
+.off-ic{font-size:1.8rem}
+.offer-card b{display:block;font-size:.92rem;margin-top:6px;color:var(--muted);font-weight:700}
+.off-big{font-size:1.9rem;font-weight:900;margin:8px 0;color:var(--txt)}
+.off-big small{font-size:.95rem;font-weight:800;color:#2DD4A8}
+.offer-card p{font-size:.82rem;color:var(--muted);line-height:1.9;margin:0}
+.offer-fine{font-size:.74rem;color:var(--muted);opacity:.85;line-height:1.9;margin:16px 0 0;text-align:start}
 </style>
 
 <header class="page-head"><div class="container">
@@ -158,6 +175,7 @@
       <li data-en="Weekly opportunity lights">چراغ‌های فرصت هفتگی</li>
       <li data-en="Community Q&amp;A access">شرکت در پرسش‌وپاسخ جامعه</li>
       <li data-en="Onboarding session to get started fast">جلسهٔ آنبوردینگ برای شروع سریع</li>
+      <li data-en="🎁 Special offer: 1 year = 1 free month · 3 years = 6 free">🎁 آفر ویژه: سالانه ۱ ماه رایگان · سه‌ساله ۶ ماه</li>
     </ul>
     <a class="btn btn-ghost" style="width:100%;justify-content:center" href="#wiz" data-en="Apply →">ثبت درخواست ←</a>
   </div>
@@ -175,6 +193,7 @@
       <li data-en="Weekly opportunity lights + archive">چراغ‌های فرصت هفتگی + آرشیو</li>
       <li data-en="Direct introductions to key members">معرفی مستقیم به اعضای کلیدی</li>
       <li data-en="Top ranking in directory search">رتبهٔ برتر در جست‌وجوی دایرکتوری</li>
+      <li data-en="🎁 Special offer: 1 year = 1 free month · 3 years = 6 free">🎁 آفر ویژه: سالانه ۱ ماه رایگان · سه‌ساله ۶ ماه</li>
     </ul>
     <a class="btn btn-primary" style="width:100%;justify-content:center" href="#wiz" data-en="Apply →">ثبت درخواست ←</a>
   </div>
@@ -191,9 +210,32 @@
       <li data-en="Quarterly targeted introduction campaign">کمپین معرفی هدفمند فصلی</li>
       <li data-en="Your industry&#39;s competitive report">گزارش رقابتی صنعت شما</li>
       <li data-en="Academy access for 5 people">دسترسی آکادمی برای ۵ نفر</li>
+      <li data-en="🎁 Special offer: 1 year = 1 free month · 3 years = 6 free">🎁 آفر ویژه: سالانه ۱ ماه رایگان · سه‌ساله ۶ ماه</li>
     </ul>
     <a class="btn btn-ghost" style="width:100%;justify-content:center" href="#wiz" data-en="Apply →">ثبت درخواست ←</a>
   </div>
+</div>
+
+<div class="offer-box reveal" id="special-offer">
+<span class="offer-badge" data-en="SPECIAL OFFER">آفر ویژه</span>
+<h3 data-en="Commit longer, get months free ,  on us">تعهد بلندمدت، ماه‌های رایگانِ هدیه</h3>
+<p class="osub" data-en="The longer your membership term, the bigger our gift ,  free months apply automatically when you pay upfront.">هرچه تعهد عضویت‌ات طولانی‌تر باشد، هدیهٔ ما بزرگ‌تر است ، با پرداخت یک‌جا، ماه‌های رایگان به‌صورت خودکار اعمال می‌شود.</p>
+<div class="offer-grid">
+<div class="offer-card reveal">
+<div class="off-ic">🎁</div>
+<b data-en="1-year membership">عضویت یک‌ساله</b>
+<div class="off-big">۱ <small data-en="month free">ماه رایگان</small></div>
+<p data-en="Pay for 12 months, stay 13 ,  a full month on us (worth 4 to 12M toman depending on your tier).">۱۲ ماه پرداخت می‌کنی، ۱۳ ماه عضو می‌مانی ، یک ماه کامل مهمان ما (معادل ۴ تا ۱۲ میلیون تومان بسته به سطح).</p>
+</div>
+<div class="offer-card hot reveal">
+<span class="offer-tag" data-en="BEST VALUE">بهترین ارزش</span>
+<div class="off-ic">🚀</div>
+<b data-en="3-year membership">عضویت سه‌ساله</b>
+<div class="off-big">۶ <small data-en="months free">ماه رایگان</small></div>
+<p data-en="Pay for 36 months, stay 42 ,  six full months free (worth up to 72M toman on the Lead tier).">۳۶ ماه پرداخت می‌کنی، ۴۲ ماه عضو می‌مانی ، شش ماه کامل رایگان (در سطح پیشرو، معادل ۷۲ میلیون تومان).</p>
+</div>
+</div>
+<p class="offer-fine" data-en="* The offer applies to all three subscription tiers when paid in one payment, stacks on top of founding-member pilot terms, and cannot be combined with other gifts.">* آفر برای هر سه سطح اشتراک و در پرداخت یک‌جا اعمال می‌شود؛ روی شرایط ویژهٔ پایلوتِ اعضای مؤسس سوار است و با سایر هدایا قابل تجمیع نیست.</p>
 </div>
 
 <div class="pfee reveal">

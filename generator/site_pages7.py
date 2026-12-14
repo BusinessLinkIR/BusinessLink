@@ -372,3 +372,127 @@ def body_05():
              'هفتهٔ ۱ شمارش نقاط تماس، هفتهٔ ۲ یک جلسهٔ ساختارمند ثابت، هفتهٔ ۳ دو تک‌به‌تک GAINS و هفتهٔ ۴ دادن یک ارجاع واجد شرایط و گزارش آن در جمع — ریتمی با مالک، نمره و پیگیری.','Week 1 count your touchpoints, week 2 one fixed structured meeting, week 3 two GAINS 1-2-1s, week 4 give one qualified referral and report it to the group — a rhythm with an owner, a score and follow-up.'),
         ],
         body=body)
+
+
+def body_06():
+    from article_lib import meta_chips, art_hero, quote, info_grid
+    dt = datetime(2026, 12, 14, 8, 0, tzinfo=TEHRAN)
+    chips = meta_chips(dt, 10, ('مقالهٔ ۰۶', 'Article 06'))
+    head = art_hero('/assets/img/b2b-networking-hero.jpg',
+        'رضایت مشتری فریب می‌دهد؛ شبکه‌سازی B2B وفاداری می‌سازد — دادهٔ گالوپ',
+        "Customer satisfaction deceives; B2B networking builds loyalty — Gallup's data",
+        'از مشتریان B2Bِ «خیلی راضی» فقط ۴۰٪ کاملاً درگیرند و ۷۱٪ در معرض ریزش‌اند؛ مشتریِ درگیر پریمیوم ۲۳٪ می‌سازد. دادهٔ گالوپ و نسخهٔ شبکه‌سازیِ ساختارمند برای حفظ مشتری.',
+        "Only 40% of very-satisfied B2B customers are fully engaged and 71% are at risk of leaving; engaged customers deliver a 23% premium. Gallup's data and a structured-networking prescription for retention.",
+        chips, 'دستدادن دو کارآفرین در جلسهٔ شبکه‌سازی B2B')
+    body = f'''
+{head}
+<section id="art-body"><div class="container art-wrap">
+<div class="art-tldr reveal">
+<h3 data-en="⚡ TL;DR — for entrepreneurs and managers">⚡ خلاصهٔ مقاله برای کارآفرینان و مدیران</h3>
+<ul>
+<li data-en="Gallup: only 40% of B2B customers who are very satisfied with their account manager are fully engaged — the figure drops to 13% without full satisfaction.">گالوپ: از مشتریان B2Bِ «خیلی راضی» از مدیر حسابشان فقط ۴۰٪ کاملاً درگیرند — و بدون رضایت کامل، عدد به ۱۳٪ می‌رسد.</li>
+<li data-en="Only 29% of B2B customers are fully engaged; 71% are at risk of leaving for a competitor.">فقط ۲۹٪ مشتریان B2B کاملاً درگیرند؛ ۷۱٪ در معرض ریزش به رقیب هستند.</li>
+<li data-en="Fully engaged customers deliver a 23% premium in share of wallet, profitability, revenue and relationship growth.">مشتریِ کاملاً درگیر در سهم کیف، سودآوری، درآمد و رشد رابطه، پریمیوم ۲۳٪ می‌سازد.</li>
+<li data-en="Engagement is built by repeated structured contact — a weekly chapter, GAINS 1-2-1s and a referral ledger — not by a satisfaction survey.">درگیری از «تماس ساختارمندِ تکراری» ساخته می‌شود — جلسهٔ هفتگی، تک‌به‌تک GAINS و دفتر ارجاع — نه از پرسش‌نامهٔ رضایت.</li>
+</ul>
+</div>
+
+<h2 class="art-h2" data-en="1 · Satisfaction is a flattering lie">۱ · رضایت، فریبی آماری است</h2>
+<p data-en="Every Iranian SME owner has heard the same advice: «keep your customers satisfied.» Gallup's B2B research dismantles that advice with one number: among B2B customers who are very satisfied with their account manager, only 40% are fully engaged — and without full satisfaction the figure collapses to 13%. Satisfaction is an opinion people express on a survey; engagement is what Gallup defines as a customer's rational, emotional and psychological attachment to a brand — the state that shows up as repeat purchases, larger share of wallet and public advocacy. An opinion does not defend a contract when a competitor calls; attachment does.">هر صاحب کسب‌وکار ایرانی یک نصیحت مشترک شنیده است: «مشتری‌ات را راضی نگه دار.» پژوهش B2B گالوپ همین نصیحت را با یک عدد فرو می‌ریزد: در میان مشتریان B2Bِ «خیلی راضی» از مدیر حسابشان، فقط ۴۰٪ کاملاً درگیرند — و بدون رضایتِ کامل، عدد به ۱۳٪ سقوط می‌کند. رضایت یک «نظر» است که در پرسش‌نامه ابراز می‌شود؛ اما درگیری، طبق تعریف گالوپ، پیوند عقلانی، عاطفی و روانیِ مشتری به برند است — حالتی که به‌صورت خرید تکراری، سهم کیفِ بزرگ‌تر و طرفداری علنی خودش را نشان می‌دهد. نظر، وقتی رقیب زنگ می‌زند، قرارداد را نگه نمی‌دارد؛ پیوند نگه می‌دارد.</p>
+
+{quote('رضایت می‌گوید «بد بودم نیست»؛ درگیری می‌گوید «جای دیگری هم نمی‌روم». تفاوت این دو، تفاوتِ سودآوری و ریزش است.',
+'Satisfaction says “I was not unhappy”; engagement says “I am not going anywhere.” The gap between them is the gap between profit and churn.',
+'— ترجمهٔ دادهٔ گالوپ به زبان فروش B2B','— Gallup\'s data, translated into B2B sales terms')}
+
+<h2 class="art-h2" data-en="2 · The numbers, in one picture">۲ · اعداد، در یک تصویر</h2>
+<p data-en="Put the three Gallup figures side by side and the market looks different: only 29% of B2B customers are fully engaged, which means 71% are quietly shopping your competitor; satisfaction converts into engagement only 40% of the time even in the best case; and companies that deliver the highest levels of customer impact have 72% more fully engaged customers. The lever is not a discount — it is impact and contact.">سه عدد گالوپ را کنار هم بگذارید تا بازار شکل دیگری ببیند: فقط ۲۹٪ مشتریان B2B کاملاً درگیرند — یعنی ۷۱٪ بی‌سر‌و‌صدا سراغ رقیب شما می‌گردند؛ رضایت حتی در بهترین حالت فقط در ۴۰٪ موارد به درگیری تبدیل می‌شود؛ و شرکت‌هایی که بیشترین «تأثیر بر مشتری» را می‌سازند، ۷۲٪ مشتریِ درگیرِ بیشتر دارند. اهرم، تخفیف نیست؛ «تأثیر و تماس» است.</p>
+
+<figure class="art-fig reveal">
+<svg class="art-chart" viewBox="0 0 640 300" role="img" aria-label="سهم مشتریان کاملاً درگیر B2B به تفکیک سطح رضایت — دادهٔ گالوپ">
+<text x="320" y="28" font-size="15" font-weight="800" text-anchor="middle" opacity=".9">سهم مشتریان «کاملاً درگیر» B2B به تفکیک رضایت — دادهٔ گالوپ</text>
+<g transform="translate(0,60)" font-size="13.5" opacity=".95">
+<text x="150" y="30" text-anchor="end">خیلی راضی از مدیر حساب</text>
+<rect x="160" y="14" width="380" height="30" rx="7" fill="#43D9A3" opacity=".9"/>
+<text x="552" y="35" font-weight="800">۴۰٪</text>
+<text x="150" y="95" text-anchor="end">کل مشتریان B2B</text>
+<rect x="160" y="79" width="275" height="30" rx="7" fill="#4FA8F8" opacity=".9"/>
+<text x="447" y="100" font-weight="800">۲۹٪</text>
+<text x="150" y="160" text-anchor="end">بدون رضایت کامل</text>
+<rect x="160" y="144" width="124" height="30" rx="7" fill="#E5626E" opacity=".9"/>
+<text x="296" y="165" font-weight="800">۱۳٪</text>
+</g>
+<text x="320" y="252" font-size="12.5" text-anchor="middle" opacity=".55">فقط ۲۹٪ مشتریان B2B کاملاً درگیرند و ۷۱٪ در معرض ریزش‌اند — Gallup</text>
+<text x="320" y="280" font-size="12.5" text-anchor="middle" opacity=".55">رضایتِ بالا، تضمینِ درگیری نیست — ۶۰٪ خیلی‌راضی‌ها هم درگیر نیستند</text>
+</svg>
+</figure>
+
+{info_grid([
+ ('۲۹٪','29%','مشتریان B2B که کاملاً درگیرند (گالوپ)','B2B customers who are fully engaged (Gallup)'),
+ ('۷۱٪','71%','در معرض ریزش به رقیب — حتی وقتی راضی‌اند','At risk of leaving for a competitor — even when satisfied'),
+ ('۲۳٪','23%','پریمیوم مشتریِ درگیر: سهم کیف، سود، درآمد و رشد رابطه','Engaged-customer premium: wallet share, profit, revenue, growth'),
+ ('۷۲٪','72%','مشتریِ درگیر بیشتر در شرکت‌هایی با بیشترین تأثیر بر مشتری','More engaged customers at companies with highest customer impact'),
+])}
+
+<h2 class="art-h2" data-en="3 · The 23% premium: engagement pays">۳ · پریمیوم ۲۳٪: درگیری، پول می‌سازد</h2>
+<p data-en="Gallup's commercial finding is blunt: fully engaged customers represent a 23% premium over the average customer in share of wallet, profitability, revenue and relationship growth. In B2B that premium is not abstract — it is the client who renews without a bidding war, calls you first when a new project opens, and forwards your name to a colleague without being asked. That last behavior is the bridge to referral marketing: engagement does not stop at retention, it manufactures advocacy. An engaged customer is a sales channel you do not pay a commission to.">یافتهٔ تجاری گالوپ صریح است: مشتریِ کاملاً درگیر نسبت به مشتریِ متوسط، در سهم کیف، سودآوری، درآمد و رشد رابطه پریمیوم ۲۳٪ می‌سازد. در B2B این پریمیوم انتزاعی نیست — همان مشتری‌ای است که بدون یک جنگ مناقصه تمدید می‌کند، وقتی پروژهٔ تازه‌ای باز می‌شود اول به شما زنگ می‌زند و بی‌آنکه از او بخواهید، اسم شما را به هم‌صنعتش می‌دهد. همین رفتار آخر، پلِ «بازاریابی ارجاعی» است: درگیری در حفظ مشتری متوقف نمی‌شود، طرفداری علنی تولید می‌کند. مشتریِ درگیر، کانال فروشی است که commission نمی‌دهید.</p>
+
+<h2 class="art-h2" data-en="4 · Why B2B networking is the engagement engine">۴ · چرا شبکه‌سازی B2B موتور درگیری است</h2>
+<p data-en="If engagement is rational, emotional and psychological attachment, then the question is mechanical: which repeated touchpoints manufacture that attachment? Gallup's own answer for employee engagement points at managers and rhythm; the same logic runs in reverse for customers. A structured networking program gives a B2B relationship the four ingredients a survey never will: weekly presence (the chapter meeting keeps you in front of the same decision-makers), documented trust (GAINS 1-2-1s turn acquaintance into a documented market), visible integrity (referrals reported openly in the room), and pride (an industry-exclusive seat — I am one of one in my city chapter). Satisfaction is manufactured in the delivery meeting; engagement is manufactured between meetings.">اگر درگیری یعنی پیوند عقلانی، عاطفی و روانی، سؤال مکانیکی است: کدام تماس‌های تکراری این پیوند را می‌سازند؟ پاسخ خودِ گالوپ برای درگیری کارکنان به «مدیر و ریتم» می‌رسد؛ همان منطق برای مشتری هم برعکس اجرا می‌شود. برنامهٔ شبکه‌سازیِ ساختارمند به رابطهٔ B2B چهار ماده‌ای می‌دهد که هیچ پرسش‌نامه‌ای نمی‌دهد: حضور هفتگی (جلسهٔ فصل، شما را هر هفته جلوی همان تصمیم‌گیرنده‌ها می‌گذارد)، اعتمادِ مستند (تک‌به‌تک‌های GAINS آشنایی را به «بازار مستند» تبدیل می‌کند)، صداقتِ دیدنی (ارجاع‌هایی که علنی در جمع گزارش می‌شوند) و غرور (صندلی انحصاری صنعت — «در فصل شهر من، از صنعت من فقط من هستم»). رضایت، در جلسهٔ تحویل ساخته می‌شود؛ درگیری، بینِ جلسات.</p>
+
+<figure class="art-fig reveal">
+<svg class="art-chart" viewBox="0 0 640 230" role="img" aria-label="مسیر ساختارمند: از تماس تکراری تا پریمیوم و ارجاع">
+<text x="320" y="28" font-size="15" font-weight="800" text-anchor="middle" opacity=".9">مسیر شبکه‌سازیِ ساختارمند تا وفاداری — مدل هم‌افزا بر پایهٔ دادهٔ گالوپ</text>
+<g font-size="12.5" opacity=".95">
+<rect x="468" y="62" width="150" height="72" rx="10" fill="#43D9A3" opacity=".14"/>
+<rect x="468" y="62" width="150" height="72" rx="10" fill="none" stroke="#43D9A3" stroke-width="1.5" opacity=".7"/>
+<text x="543" y="92" text-anchor="middle" font-weight="800">تماس ساختارمند</text>
+<text x="543" y="112" text-anchor="middle" opacity=".75">جلسهٔ هفتگی + تک‌به‌تک</text>
+<text x="543" y="128" text-anchor="middle" opacity=".75">دفتر ارجاع</text>
+<rect x="316" y="62" width="126" height="72" rx="10" fill="#4FA8F8" opacity=".14"/>
+<rect x="316" y="62" width="126" height="72" rx="10" fill="none" stroke="#4FA8F8" stroke-width="1.5" opacity=".7"/>
+<text x="379" y="98" text-anchor="middle" font-weight="800">اعتماد مستند</text>
+<text x="379" y="118" text-anchor="middle" opacity=".75">شبکهٔ همدیگر را</text>
+<text x="379" y="134" text-anchor="middle" opacity=".75">می‌شناسیم</text>
+<rect x="168" y="62" width="122" height="72" rx="10" fill="#8B7CF8" opacity=".14"/>
+<rect x="168" y="62" width="122" height="72" rx="10" fill="none" stroke="#8B7CF8" stroke-width="1.5" opacity=".7"/>
+<text x="229" y="98" text-anchor="middle" font-weight="800">درگیری</text>
+<text x="229" y="118" text-anchor="middle" opacity=".75">عقلانی + عاطفی</text>
+<text x="229" y="134" text-anchor="middle" opacity=".75">+ روانی</text>
+<rect x="20" y="62" width="122" height="72" rx="10" fill="#F8B84F" opacity=".16"/>
+<rect x="20" y="62" width="122" height="72" rx="10" fill="none" stroke="#F8B84F" stroke-width="1.5" opacity=".8"/>
+<text x="81" y="92" text-anchor="middle" font-weight="800">پریمیوم ۲۳٪</text>
+<text x="81" y="112" text-anchor="middle" opacity=".75">+ طرفداری علنی</text>
+<text x="81" y="128" text-anchor="middle" opacity=".75">+ ارجاع تازه</text>
+<path d="M 468 98 L 444 98" stroke="#85ced1" stroke-width="2.5" fill="none" marker-end="url(#arw)"/>
+<path d="M 316 98 L 292 98" stroke="#85ced1" stroke-width="2.5" fill="none" marker-end="url(#arw)"/>
+<path d="M 168 98 L 144 98" stroke="#85ced1" stroke-width="2.5" fill="none" marker-end="url(#arw)"/>
+</g>
+<defs><marker id="arw" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#85ced1"/></marker></defs>
+<text x="320" y="182" font-size="12.5" text-anchor="middle" opacity=".55">مشتریِ درگیر، ۲۳٪ پریمیوم می‌سازد و اولین معرفی‌کنندهٔ شما می‌شود</text>
+<text x="320" y="206" font-size="12.5" text-anchor="middle" opacity=".55">بینِ جلسات است که درگیری ساخته می‌شود — نه در جلسهٔ تحویل</text>
+</svg>
+</figure>
+
+<h2 class="art-h2" data-en="5 · The prescription for Iranian SME owners">۵ · نسخهٔ عملی برای مدیر ایرانی</h2>
+<p data-en="Translate the Gallup data into five moves you can start this Monday: one — stop measuring satisfaction alone; add one engagement question to every review: «which of your own suppliers would you introduce to us?» Two — fix one weekly appointment with the same group of decision-makers; variety is for entertainment, repetition is for trust. Three — run two GAINS 1-2-1s a month and write the findings down; undocumented networks do not refer. Four — give one qualified referral per month and report it publicly; engagement is contagious inside a room that scores giving. Five — protect your seat: one industry per chapter means your competitor is not in the room, and your pride — the fourth driver of engagement — has somewhere to live. HamAfza's chapter software exists to run exactly this rhythm: the weekly agenda, the GAINS profiles, the referral ledger and the follow-up cycle of days 1, 7, 14 and 30.">دادهٔ گالوپ را به پنج حرکت ترجمه کنید که از همین دوشنبه شروع می‌شوند: یک — اندازه‌گیریِ رضایتِ تنها را کنار بگذارید؛ به هر بازنگریِ مشتری این سؤال را اضافه کنید: «از تأمین‌کننده‌های خودتان، کدام را به ما معرفی می‌کنید؟» دو — یک قرار ثابتِ هفتگی با همان گروه از تصمیم‌گیرنده‌ها ببندید؛ تنوع برای سرگرمی است، تکرار برای اعتماد. سه — ماهی دو تک‌به‌تک GAINS اجرا کنید و نتیجه را مکتوب کنید؛ شبکهٔ مستندنشده، معرفی نمی‌کند. چهار — ماهی یک ارجاع واجد شرایط بدهید و همان را علنی گزارش کنید؛ درگیری در جمعی که «دادن» را نمره می‌دهد مسری است. پنج — صندلی‌ات را محفوظ نگه دار: از هر صنعت یک عضو یعنی رقیب‌ات در اتاق نیست و غرور — چهارمین محرکِ درگیری — جایی برای زندگی دارد. نرم‌افزار فصل‌های هم‌افزا دقیقاً برای همین ریتم ساخته شده است: دستور جلسهٔ هفتگی، پروفایل‌های GAINS، دفتر ارجاع و چرخهٔ پیگیری روزهای ۱، ۷، ۱۴ و ۳۰.</p>
+
+<p class="reveal" style="margin-top:18px;font-size:.85rem;color:var(--muted);line-height:2">منابع — <a class="author-link" href="https://www.gallup.com/workplace/266258/engagement-competitive-edge.aspx" rel="noopener" target="_blank">Make Customer Engagement Your Competitive Edge (Gallup)</a> · <a class="author-link" href="https://www.gallup.com/workplace/311870/customer-centricity.aspx" rel="noopener" target="_blank">Use a Customer-Centric Strategy to Build Engagement and Loyalty (Gallup)</a></p>
+</div></section>'''
+    return dict(slug='b2b-networking', old='article-6', special=('مقالهٔ ۰۶', 'Article 06'), pub=dt, read=10, editorial='۴٫۸',
+        title_fa='رضایت مشتری فریب می‌دهد؛ شبکه‌سازی B2B وفاداری می‌سازد — دادهٔ گالوپ',
+        title_en="Customer satisfaction deceives; B2B networking builds loyalty — Gallup's data",
+        desc_fa='دادهٔ گالوپ: از مشتریان B2Bِ خیلی راضی فقط ۴۰٪ کاملاً درگیرند و ۷۱٪ در معرض ریزش‌اند؛ مشتریِ درگیر ۲۳٪ پریمیوم می‌سازد. چگونه شبکه‌سازی B2B ساختارمند — جلسهٔ هفتگی، تک‌به‌تک GAINS و بازاریابی ارجاعی — وفاداری و حفظ مشتری را می‌سازد.',
+        desc_en="Gallup: only 40% of very-satisfied B2B customers are fully engaged and 71% are at risk; engaged customers deliver a 23% premium. How structured B2B networking — weekly chapters, GAINS 1-2-1s and referral marketing — builds loyalty and retention.",
+        img='/assets/img/b2b-networking-hero.jpg',
+        tags=[TAG_TAX['gallup-research'], TAG_TAX['b2b-sales'], TAG_TAX['customer-lifetime-value'], TAG_TAX['referral-marketing'], TAG_TAX['business-trust'], TAG_TAX['structured-networking']],
+        faq=[
+            ('چرا رضایت مشتری کافی نیست؟','Why is customer satisfaction not enough?',
+             'دادهٔ گالوپ: از مشتریان B2Bِ خیلی راضی از مدیر حسابشان فقط ۴۰٪ کاملاً درگیرند و بدون رضایت کامل این عدد به ۱۳٪ می‌رسد؛ رضایت یک نظر است، درگیری رفتارِ خرید مجدد و معرفی است. در مجموع فقط ۲۹٪ مشتریان B2B درگیرند و ۷۱٪ در معرض ریزش‌اند.','Gallup: among B2B customers very satisfied with their account manager, only 40% are fully engaged, dropping to 13% without full satisfaction; satisfaction is an opinion, engagement is repeat-purchase and advocacy behavior. Overall only 29% of B2B customers are engaged and 71% are at risk of churn.'),
+            ('«مشتری کاملاً درگیر» یعنی چه؟','What does “fully engaged customer” mean?',
+             'طبق تعریف گالوپ، درگیری یعنی پیوند عقلانی، عاطفی و روانی مشتری به برند یا محصول؛ مشتریِ کاملاً درگیر در سهم کیف، سودآوری، درآمد و رشد رابطه پریمیوم ۲۳٪ نسبت به مشتری متوسط می‌سازد.','Per Gallup, engagement is the customer\'s rational, emotional and psychological attachment to a brand or product; fully engaged customers deliver a 23% premium over average customers in share of wallet, profitability, revenue and relationship growth.'),
+            ('شبکه‌سازی چگونه وفاداری مشتری می‌سازد؟','How does networking build customer loyalty?',
+             'درگیری از تماس‌های تکراریِ ساختارمند ساخته می‌شود: جلسهٔ هفتگی با همان تصمیم‌گیرنده‌ها، تک‌به‌تک‌های مستند GAINS، گزارش علنی ارجاع‌ها و صندلی انحصاری صنعت؛ این چهار ماده، پیوند عقلانی و عاطفی را بینِ جلسات می‌سازند — جایی که رضایتِ تنها به درگیری تبدیل می‌شود.','Engagement is built by repeated structured touchpoints: a weekly meeting with the same decision-makers, documented GAINS 1-2-1s, openly reported referrals and an industry-exclusive seat; these four ingredients create rational and emotional attachment between meetings — exactly where satisfaction turns into engagement.'),
+            ('از کجا شروع کنم؟ اولین قدم عملی چیست؟','Where do I start? What is the first practical step?',
+             'از همین دوشنبه: یک قرار ثابت هفتگی ببندید، ماهی دو تک‌به‌تک GAINS اجرا و مکتوب کنید، ماهی یک ارجاع واجد شرایط بدهید و علنی گزارشش کنید و به هر بازنگریِ مشتری سؤال معرفی اضافه کنید؛ چرخهٔ پیگیری روزهای ۱، ۷، ۱۴ و ۳۰ را هم روشن نگه دارید.','Start this Monday: fix one weekly appointment, run and document two GAINS 1-2-1s a month, give one qualified referral per month and report it openly, add an introduction question to every customer review, and keep the 1-7-14-30 follow-up cycle running.'),
+        ],
+        body=body)
