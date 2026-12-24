@@ -7,26 +7,26 @@ from datetime import datetime
 from article_lib import TEHRAN, TAG_TAX, meta_chips, art_hero, quote, info_grid
 
 SRC = dict(
-    bni='<a class="author-link" href="https://www.bni.com" rel="noopener" target="_blank">BNI.com</a>',
-    bni_pr='<a class="author-link" href="https://www.prnewswire.com/news-releases/bni-mid-year-report-global-network-surges-as-businesses-prioritize-quality-referrals-302527299.html" rel="noopener" target="_blank">BNI Mid-Year Report 2025 (PRNewswire)</a>',
-    nielsen='<a class="author-link" href="https://www.nielsen.com/insights/2012/consumer-trust-in-online-social-and-mobile-advertising-grows" rel="noopener" target="_blank">Nielsen Trust in Advertising</a>',
-    wharton='<a class="author-link" href="https://journals.sagepub.com/doi/abs/10.1509/jm.75.1.46" rel="noopener" target="_blank">Referral Programs and Customer Value (Journal of Marketing)</a>',
-    gallup='<a class="author-link" href="https://www.gallup.com/workplace/266258/engagement-competitive-edge.aspx" rel="noopener" target="_blank">Make Customer Engagement Your Competitive Edge (Gallup)</a>',
-    gallup_lone='<a class="author-link" href="https://www.gallup.com/workplace/397135/advancing-research-on-workplace-loneliness.aspx" rel="noopener" target="_blank">Gallup — Advancing Research on Workplace Loneliness</a>',
-    bl_b2b='<a class="author-link" href="b2b-networking.html" rel="noopener">شبکه‌سازی B2B</a>',
-    bl_struct='<a class="author-link" href="structured-networking.html" rel="noopener">شبکه‌سازی ساختارمند</a>',
-    bl_gains='<a class="author-link" href="gains-profiling.html" rel="noopener">پروفایل GAINS</a>',
-    bl_econ='<a class="author-link" href="referral-economics.html" rel="noopener">اقتصاد ارجاع</a>',
-    bl_gsc='<a class="author-link" href="gallup-social-capital.html" rel="noopener">سرمایهٔ اجتماعی</a>',
-    bl_pb='<a class="author-link" href="personal-branding.html" rel="noopener">برند شخصی</a>',
-    bl_1o1='<a class="author-link" href="one-to-one-meeting.html" rel="noopener">گفتگوی تک‌به‌تک</a>',
-    bl_fu='<a class="author-link" href="professional-followup.html" rel="noopener">پیگیری حرفه‌ای</a>',
-    bl_rm='<a class="author-link" href="referral-marketing.html" rel="noopener">بازاریابی ارجاعی</a>',
-    bl_clv='<a class="author-link" href="customer-lifetime-value.html" rel="noopener">ارزش طول عمر مشتری</a>',
-    bl_sc='<a class="author-link" href="social-capital-trust.html" rel="noopener">سرمایهٔ اجتماعی و اعتماد</a>',
-    bl_th='<a class="author-link" href="thought-leadership-b2b.html" rel="noopener">مرجعیت صنعتی</a>',
-    bl_lead='<a class="author-link" href="chapter-president.html" rel="noopener">رئیس فصل</a>',
-    bl_bni='<a class="author-link" href="bni-model-iran.html" rel="noopener">مدل BNI در ایران</a>',
+    bni="<a class='author-link' href='https://www.bni.com' rel='noopener' target='_blank'>BNI.com</a>",
+    bni_pr="<a class='author-link' href='https://www.prnewswire.com/news-releases/bni-mid-year-report-global-network-surges-as-businesses-prioritize-quality-referrals-302527299.html' rel='noopener' target='_blank'>BNI Mid-Year Report 2025 (PRNewswire)</a>",
+    nielsen="<a class='author-link' href='https://www.nielsen.com/insights/2012/consumer-trust-in-online-social-and-mobile-advertising-grows' rel='noopener' target='_blank'>Nielsen Trust in Advertising</a>",
+    wharton="<a class='author-link' href='https://journals.sagepub.com/doi/abs/10.1509/jm.75.1.46' rel='noopener' target='_blank'>Referral Programs and Customer Value (Journal of Marketing)</a>",
+    gallup="<a class='author-link' href='https://www.gallup.com/workplace/266258/engagement-competitive-edge.aspx' rel='noopener' target='_blank'>Make Customer Engagement Your Competitive Edge (Gallup)</a>",
+    gallup_lone="<a class='author-link' href='https://www.gallup.com/workplace/397135/advancing-research-on-workplace-loneliness.aspx' rel='noopener' target='_blank'>Gallup — Advancing Research on Workplace Loneliness</a>",
+    bl_b2b="<a class='author-link' href='b2b-networking.html' rel='noopener'>شبکه‌سازی B2B</a>",
+    bl_struct="<a class='author-link' href='structured-networking.html' rel='noopener'>شبکه‌سازی ساختارمند</a>",
+    bl_gains="<a class='author-link' href='gains-profiling.html' rel='noopener'>پروفایل GAINS</a>",
+    bl_econ="<a class='author-link' href='referral-economics.html' rel='noopener'>اقتصاد ارجاع</a>",
+    bl_gsc="<a class='author-link' href='gallup-social-capital.html' rel='noopener'>سرمایهٔ اجتماعی</a>",
+    bl_pb="<a class='author-link' href='personal-branding.html' rel='noopener'>برند شخصی</a>",
+    bl_1o1="<a class='author-link' href='one-to-one-meeting.html' rel='noopener'>گفتگوی تک‌به‌تک</a>",
+    bl_fu="<a class='author-link' href='professional-followup.html' rel='noopener'>پیگیری حرفه‌ای</a>",
+    bl_rm="<a class='author-link' href='referral-marketing.html' rel='noopener'>بازاریابی ارجاعی</a>",
+    bl_clv="<a class='author-link' href='customer-lifetime-value.html' rel='noopener'>ارزش طول عمر مشتری</a>",
+    bl_sc="<a class='author-link' href='social-capital-trust.html' rel='noopener'>سرمایهٔ اجتماعی و اعتماد</a>",
+    bl_th="<a class='author-link' href='thought-leadership-b2b.html' rel='noopener'>مرجعیت صنعتی</a>",
+    bl_lead="<a class='author-link' href='chapter-president.html' rel='noopener'>رئیس فصل</a>",
+    bl_bni="<a class='author-link' href='bni-model-iran.html' rel='noopener'>مدل BNI در ایران</a>",
 )
 
 # expose the link shortcuts as module globals so f-strings can resolve them
@@ -37,21 +37,29 @@ def _src(ext, internal):
             f'منابع و مطالعهٔ بیشتر — {ext} · مطالعات مرتبط در پایگاه دانش هم‌افزا: {internal}</p>')
 
 def _svg_bar(title, rows, foot1, foot2):
-    """rows: list of (label, pct, color) — one SVG bar chart, GEO-friendly text."""
+    """rows: list of (label, pct, color) — one SVG bar chart, GEO-friendly text.
+    Overflow-proof layout: labels sit ABOVE their bars (centered), bar widths are
+    scaled to the max pct so nothing crosses the 640 viewBox, value sits at the tip."""
+    maxp = max(p for _, p, _ in rows)
     bars = ''
-    for i, (label, pct, color) in enumerate(rows):
-        by = 14 + i * 65
-        bars += (f'<text x="150" y="{by+16}" text-anchor="end">{label}</text>\n'
-                 f'<rect x="160" y="{by}" width="{pct*9.5:.0f}" height="30" rx="7" fill="{color}" opacity=".9"/>\n'
-                 f'<text x="{pct*9.5+172:.0f}" y="{by+21}" font-weight="800">{pct}%</text>\n')
-    h = 60 + len(rows) * 65 + 130
-    return f'''<figure class="art-fig reveal">
+    y = 46
+    for label, pct, color in rows:
+        w = max(90, round(pct / maxp * 470))
+        bars += (f'<text x="320" y="{y+11}" font-size="13.5" text-anchor="middle" opacity=".85"'
+                 f' direction="rtl">{label}</text>\n'
+                 f'<rect x="40" y="{y+18}" width="{w}" height="26" rx="7" fill="{color}" opacity=".9"/>\n'
+                 f'<text x="54" y="{y+37}" font-size="14" font-weight="800" fill="#06121F"'
+                 f' opacity=".72">{pct}٪</text>\n')
+        y += 74
+    h = y + 96
+    return f'''<figure class="art-fig reveal fig-wm">
 <svg class="art-chart" viewBox="0 0 640 {h}" role="img" aria-label="{title}">
-<text x="320" y="28" font-size="15" font-weight="800" text-anchor="middle" opacity=".9">{title}</text>
-<g transform="translate(0,60)" font-size="13.5" opacity=".95">
+<text x="320" y="26" font-size="15" font-weight="800" text-anchor="middle" opacity=".9">{title}</text>
+<g transform="translate(0,4)" font-size="13.5" opacity=".95">
 {bars}</g>
-<text x="320" y="{h-70}" font-size="12.5" text-anchor="middle" opacity=".55">{foot1}</text>
-<text x="320" y="{h-44}" font-size="12.5" text-anchor="middle" opacity=".55">{foot2}</text>
+<text x="320" y="{h-56}" font-size="12.5" text-anchor="middle" opacity=".55">{foot1}</text>
+<text x="320" y="{h-32}" font-size="12.5" text-anchor="middle" opacity=".55">{foot2}</text>
+<text x="628" y="{h-10}" font-size="10" text-anchor="end" opacity=".35">BusinessLink.ir</text>
 </svg></figure>'''
 
 

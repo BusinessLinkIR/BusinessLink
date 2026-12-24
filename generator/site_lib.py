@@ -540,7 +540,7 @@ html[dir="ltr"] .price .pbadge{transform:translateX(-50%)}
 .who-no{background:rgba(229,72,77,.12);color:#E5626E;border:1px solid rgba(229,72,77,.35)}
 /* ---- v2.9.1: SVG infographic watermark — colored text, no box, bottom-right ---- */
 .art-fig{position:relative}
-.art-fig::after,.fig-wm::after{content:"BusinessLink.ir";position:absolute;bottom:8px;right:12px;font-size:.68rem;font-weight:800;letter-spacing:.01em;color:#85ced1;opacity:.8;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.fig-wm::after{content:"BusinessLink.ir";position:absolute;bottom:8px;right:12px;font-size:.68rem;font-weight:800;letter-spacing:.01em;color:#85ced1;opacity:.8;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.35)}
 [data-theme="light"] .art-fig::after,[data-theme="light"] .fig-wm::after{opacity:.95}
 /* killer stats band */
 

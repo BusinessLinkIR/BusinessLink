@@ -53,7 +53,7 @@ BUFFETT_BODY = '''
 <h2 class="art-h2" data-en="3 · The numbers behind the legend">۳ · اعدادِ پشتِ افسانه</h2>
 <p data-en="Berkshire's own annual letters put the compound annual gain of its shares at roughly 20% from 1965 to 2024, against about 10% for the S&amp;P 500 with dividends. Two percentage points sound small; over sixty years they are the difference between a modest portfolio and a trillion-dollar company. The chart below shows the annualized comparison; the table then shows what $1,000 becomes under each rate.">نامه‌های سالانهٔ خودِ برکشایر بازده سالانهٔ سهامش را از ۱۹۶۵ تا ۲۰۲۴ حدوداً ۲۰٪ و بازده S&amp;P 500 با سود تقسیم را حدوداً ۱۰٪ گزارش می‌کند. «دو درصد» به‌تنهایی کوچک به نظر می‌رسد؛ اما در شصت سال، همان دو درصد یعنی اختلاف بین یک سبد متوسط و یک شرکت تریلیون‌دلاری. نمودار زیر مقایسهٔ سالانه را نشان می‌دهد و جدول بعدی می‌گوید ۱۰۰۰ دلار در هر نرخ به چه عددی می‌رسد.</p>
 
-<figure class="art-fig reveal">
+<figure class="art-fig reveal fig-wm">
 <svg class="art-chart" viewBox="0 0 640 300" role="img" aria-label="مقایسهٔ بازده سالانهٔ برکشایر و S&P 500">
 <line x1="70" y1="240" x2="600" y2="240" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
 <line x1="70" y1="60" x2="600" y2="60" stroke="currentColor" stroke-opacity=".12" stroke-width="1.5"/>
@@ -192,7 +192,7 @@ ARTICLE1_BODY = '''
 
 <h2 class="art-h2" data-en="4 · Where the weekly hour actually goes">۴ · ساعتِ هفتگی کجا می‌رود؟</h2>
 <p data-en="The model below is HamAfza's recommended time split for members — not survey data. The point: most of the hour is spent on live referrals and follow-ups, not on logistics. That is what «structured» means in practice.">الگوی زیر تقسیم زمانِ پیشنهادی هم‌افزا برای اعضاست — دادهٔ پیمایشی نیست. نکته: بخش عمدهٔ ساعت صرف «ارجاع زنده و پیگیری» می‌شود، نه لجستیک. این یعنی «ساختارمند» در عمل.</p>
-<figure class="art-fig reveal">
+<figure class="art-fig reveal fig-wm">
 <svg class="art-chart" viewBox="0 0 640 300" role="img" aria-label="تقسیم پیشنهادی ۶۰ دقیقهٔ هفتگی عضو هم‌افزا">
 <text x="320" y="30" font-size="15" font-weight="800" text-anchor="middle" opacity=".9">۶۰ دقیقهٔ هفتگی عضو هم‌افزا — الگوی پیشنهادی</text>
 <rect x="80" y="60" width="220" height="52" rx="12" fill="#85ced1"/>

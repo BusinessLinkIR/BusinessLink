@@ -54,7 +54,7 @@ def body_02():
 <h2 class="art-h2" data-en="2 · The lifetime-value chart">۲ · نمودار ارزش عمر مشتری</h2>
 <p data-en="The most rigorous evidence is the 2011 Harvard Business Review study (Schmitt, Skiera &amp; Van den Bulte) that tracked more than 10,000 customers of a bank: customers acquired through referral had a higher margin and a lower churn, simply because they arrived pre-trusted and pre-fit. The gap compounds every year they stay.">محکم‌ترین سند، مطالعهٔ ۲۰۱۱ هاروارد بیزینس ریویو (اشمیت، اسکیرا و فان دن بولته) است که بیش از ۱۰ هزار مشتری یک بانک را ردیابی کرد: مشتریانی که با ارجاع آمده بودند حاشیهٔ سود بالاتر و نرخ ریزش کمتری داشتند — فقط به این دلیل که «از قبل مورد اعتماد و مناسب» وارد شده بودند. این اختلاف، هر سال که می‌مانند بزرگ‌تر می‌شود.</p>
 
-<figure class="art-fig reveal">
+<figure class="art-fig reveal fig-wm">
 <svg class="art-chart" viewBox="0 0 640 320" role="img" aria-label="مقایسهٔ ارزش عمر مشتری معرفی‌شده و تبلیغاتی">
 <text x="320" y="30" font-size="15" font-weight="800" text-anchor="middle" opacity=".9">ارزش عمر مشتری (پایه: مشتری تبلیغاتی = ۱۰۰)</text>
 <line x1="90" y1="250" x2="590" y2="250" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
@@ -78,7 +78,7 @@ def body_02():
 <h2 class="art-h2" data-en="4 · The chapter math: 25 seats, 300 exchanges">۴ · حساب فصل: ۲۵ صندلی، ۳۰۰ تبادل</h2>
 <p data-en="Here is the model HamAfza runs on. A chapter of 25 members: each member holds one structured 1-2-1 per month (12 a year) and gives at least one warm introduction per quarter. That is 25 × 12 = 300 documented trust exchanges per year — each one a door into a new customer base. Compare it with an ad budget: it does not compound, it does not keep, and it does not create goodwill between businesses. The chapter pipeline does all three.">مدل هم‌افزا همین است: فصلِ ۲۵ نفره؛ هر عضو ماهی یک ۱-۲-۱ ساختارمند (۱۲ در سال) و دست‌کم یک ارجاع گرم در هر فصل می‌دهد. یعنی ۲۵ × ۱۲ = ۳۰۰ تبادلِ مستندِ اعتماد در سال — هر کدام دری به یک پایگاه مشتری جدید. با بودجهٔ تبلیغات مقایسه کنید: ماندگار نیست، مرکب نمی‌شود و حسن نیت بین کسب‌وکارها نمی‌سازد. خط تولید فصل هر سه را دارد.</p>
 
-<figure class="art-fig reveal">
+<figure class="art-fig reveal fig-wm">
 <svg class="art-chart" viewBox="0 0 640 320" role="img" aria-label="رشد تجمعی تبادل‌های اعتماد فصل در یک سال">
 <text x="320" y="30" font-size="15" font-weight="800" text-anchor="middle" opacity=".9">تبادل‌های اعتمادِ تجمعی یک فصل ۲۵ نفره — مدل هم‌افزا</text>
 <line x1="70" y1="260" x2="600" y2="260" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
@@ -151,7 +151,7 @@ def body_03():
 <p data-en="The meeting is not a sales pitch in disguise. The recommended split gives two thirds of the time to the other person and the last third to turning information into referrals.">
 جلسه، ارائهٔ فروشِ مبدل به قهوه نیست. تقسیم پیشنهادی، دو سوم وقت را به طرف مقابل می‌دهد و ثلث آخر را به تبدیل اطلاعات به ارجاع.</p>
 
-<figure class="art-fig reveal">
+<figure class="art-fig reveal fig-wm">
 <svg class="art-chart" viewBox="0 0 640 330" role="img" aria-label="تقسیم پیشنهادی ۶۰ دقیقهٔ گفتگوی ۱-۲-۱">
 <text x="320" y="28" font-size="15" font-weight="800" text-anchor="middle" opacity=".9">آناتومی یک ۱-۲-۱ ساختارمند — الگوی پیشنهادی هم‌افزا</text>
 <g transform="translate(210,180)">
@@ -237,7 +237,7 @@ def body_04():
 <h2 class="art-h2" data-en="2 · The 40-25-20-15 content mix">۲ · الگوی محتوایی ۴۰-۲۵-۲۰-۱۵</h2>
 <p data-en="Random posting produces random trust. The recommended mix for a manager who has little time: teach 40% (checklists, numbers, methods), show your work 25% (behind the scenes, wins and losses), connect the ecosystem 20% (introduce others — this is networking in public), offer 15% (services, seats, products). The pattern keeps authority high and self-promotion low.">پست‌های اتفاقی، اعتمادِ اتفاقی می‌سازند. الگوی پیشنهادی برای مدیری که وقت کم دارد: ۴۰٪ آموزش (چک‌لیست، عدد، روش)، ۲۵٪ نشان‌دادن کارِ خودتان (پشت‌صحنه، شکست و برد)، ۲۰٪ اتصال اکوسیستم (معرفی دیگران — شبکه‌سازی در ملأ عام) و ۱۵٪ پیشنهاد (خدمات، صندلی، محصول). این الگو اقتدار را بالا و خودفروشی را پایین نگه می‌دارد.</p>
 
-<figure class="art-fig reveal">
+<figure class="art-fig reveal fig-wm">
 <svg class="art-chart" viewBox="0 0 640 330" role="img" aria-label="الگوی محتوایی ۴۰-۲۵-۲۰-۱۵ برای برند شخصی مدیر">
 <text x="320" y="30" font-size="15" font-weight="800" text-anchor="middle" opacity=".9">الگوی محتوایی پیشنهادی برند شخصی مدیر — هم‌افزا</text>
 <g transform="translate(200,190)">
@@ -322,7 +322,7 @@ def body_05():
 <h2 class="art-h2" data-en="2 · The numbers, in one picture">۲ · اعداد، در یک تصویر</h2>
 <p data-en="Three Gallup figures frame the problem precisely: global engagement has slid to 20% of employees; loneliness concentrates in the most «connected-by-tools» work modes; and managers account for at least 70% of the variance in team engagement. In other words: software alone does not create connection, and the person who orchestrates the rhythm owns the outcome. That is exactly the logic of a chapter president.">سه عدد گالوپ مسئله را دقیق قاب می‌گیرد: درگیری جهانی به ۲۰٪ کارکنان رسیده؛ تنهایی در حالت‌های «ابزارمحورترینِ» کار متمرکز است؛ و مدیران دست‌کم ۷۰٪ نوسان درگیری تیم را توضیح می‌دهند. یعنی نرم‌افزار به‌تنهایی اتصال نمی‌سازد و کسی که ریتم را هدایت می‌کند، مالک نتیجه است — دقیقاً منطقِ رئیسِ فصل.</p>
 
-<figure class="art-fig reveal">
+<figure class="art-fig reveal fig-wm">
 <svg class="art-chart" viewBox="0 0 640 300" role="img" aria-label="تنهایی روزانه کارکنان بر اساس حالت کار — دادهٔ گالوپ">
 <text x="320" y="28" font-size="15" font-weight="800" text-anchor="middle" opacity=".9">تنهایی روزانهٔ کارکنان به تفکیک حالت کار — دادهٔ گالوپ</text>
 <g transform="translate(0,60)" font-size="13.5" opacity=".95">
@@ -407,7 +407,7 @@ def body_06():
 <h2 class="art-h2" data-en="2 · The numbers, in one picture">۲ · اعداد، در یک تصویر</h2>
 <p data-en="Put the three Gallup figures side by side and the market looks different: only 29% of B2B customers are fully engaged, which means 71% are quietly shopping your competitor; satisfaction converts into engagement only 40% of the time even in the best case; and companies that deliver the highest levels of customer impact have 72% more fully engaged customers. The lever is not a discount — it is impact and contact.">سه عدد گالوپ را کنار هم بگذارید تا بازار شکل دیگری ببیند: فقط ۲۹٪ مشتریان B2B کاملاً درگیرند — یعنی ۷۱٪ بی‌سر‌و‌صدا سراغ رقیب شما می‌گردند؛ رضایت حتی در بهترین حالت فقط در ۴۰٪ موارد به درگیری تبدیل می‌شود؛ و شرکت‌هایی که بیشترین «تأثیر بر مشتری» را می‌سازند، ۷۲٪ مشتریِ درگیرِ بیشتر دارند. اهرم، تخفیف نیست؛ «تأثیر و تماس» است.</p>
 
-<figure class="art-fig reveal">
+<figure class="art-fig reveal fig-wm">
 <svg class="art-chart" viewBox="0 0 640 300" role="img" aria-label="سهم مشتریان کاملاً درگیر B2B به تفکیک سطح رضایت — دادهٔ گالوپ">
 <text x="320" y="28" font-size="15" font-weight="800" text-anchor="middle" opacity=".9">سهم مشتریان «کاملاً درگیر» B2B به تفکیک رضایت — دادهٔ گالوپ</text>
 <g transform="translate(0,60)" font-size="13.5" opacity=".95">
@@ -439,7 +439,7 @@ def body_06():
 <h2 class="art-h2" data-en="4 · Why B2B networking is the engagement engine">۴ · چرا شبکه‌سازی B2B موتور درگیری است</h2>
 <p data-en="If engagement is rational, emotional and psychological attachment, then the question is mechanical: which repeated touchpoints manufacture that attachment? Gallup's own answer for employee engagement points at managers and rhythm; the same logic runs in reverse for customers. A structured networking program gives a B2B relationship the four ingredients a survey never will: weekly presence (the chapter meeting keeps you in front of the same decision-makers), documented trust (GAINS 1-2-1s turn acquaintance into a documented market), visible integrity (referrals reported openly in the room), and pride (an industry-exclusive seat — I am one of one in my city chapter). Satisfaction is manufactured in the delivery meeting; engagement is manufactured between meetings.">اگر درگیری یعنی پیوند عقلانی، عاطفی و روانی، سؤال مکانیکی است: کدام تماس‌های تکراری این پیوند را می‌سازند؟ پاسخ خودِ گالوپ برای درگیری کارکنان به «مدیر و ریتم» می‌رسد؛ همان منطق برای مشتری هم برعکس اجرا می‌شود. برنامهٔ شبکه‌سازیِ ساختارمند به رابطهٔ B2B چهار ماده‌ای می‌دهد که هیچ پرسش‌نامه‌ای نمی‌دهد: حضور هفتگی (جلسهٔ فصل، شما را هر هفته جلوی همان تصمیم‌گیرنده‌ها می‌گذارد)، اعتمادِ مستند (تک‌به‌تک‌های GAINS آشنایی را به «بازار مستند» تبدیل می‌کند)، صداقتِ دیدنی (ارجاع‌هایی که علنی در جمع گزارش می‌شوند) و غرور (صندلی انحصاری صنعت — «در فصل شهر من، از صنعت من فقط من هستم»). رضایت، در جلسهٔ تحویل ساخته می‌شود؛ درگیری، بینِ جلسات.</p>
 
-<figure class="art-fig reveal">
+<figure class="art-fig reveal fig-wm">
 <svg class="art-chart" viewBox="0 0 640 230" role="img" aria-label="مسیر ساختارمند: از تماس تکراری تا پریمیوم و ارجاع">
 <text x="320" y="28" font-size="15" font-weight="800" text-anchor="middle" opacity=".9">مسیر شبکه‌سازیِ ساختارمند تا وفاداری — مدل هم‌افزا بر پایهٔ دادهٔ گالوپ</text>
 <g font-size="12.5" opacity=".95">
