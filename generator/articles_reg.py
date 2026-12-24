@@ -9,6 +9,8 @@ from article_lib import TEHRAN
 import article_lib as AL
 import site_pages6 as P6
 import site_pages7 as P7
+import site_pages16 as P16
+import site_pages17 as P17
 
 SITE_URL = 'https://businesslink.ir'
 TAG_TAX = AL.TAG_TAX  # standard taxonomy lives in article_lib
@@ -59,6 +61,8 @@ ARTICLES = [
         hero_sub_en="The Oracle of Omaha passed away peacefully on December 1, 2026, at 96 — a comprehensive look at his life, numbers and the networking lessons he leaves for Iranian entrepreneurs.",
         body=lambda: P6.BUFFETT_BODY),
     P7.body_02(), P7.body_03(), P7.body_04(), P7.body_05(), P7.body_06(),
+    P16.body_08(), P16.body_09(), P16.body_10(), P16.body_11(),
+    P17.body_12(), P17.body_13(), P17.body_14(), P17.body_15(),
 ]
 
 def _split_header(body):
@@ -121,12 +125,12 @@ def related_cards(a, pool, n=3):
     return cards
 
 def faq_jsonld(a):
-    ent = ''.join(
-        '{\"@type\":\"Question\",\"name\":\"%s\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"%s\"}}'
-        % (q_en, re.sub('<[^>]+>', '', a_en).replace('"', '\\"'))
-        for q_fa, q_en, a_fa, a_en in a['faq'])
-    return ('<script type="application/ld+json">\n{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"inLanguage\":\"en\",'
-            '\"mainEntity\":[' + ent + ']}\n</script>')
+    import json as _json
+    qa = [(q_en, re.sub('<[^>]+>', '', a_en)) for q_fa, q_en, a_fa, a_en in a['faq']]
+    obj = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'fa',
+           'mainEntity': [{'@type': 'Question', 'name': q,
+                           'acceptedAnswer': {'@type': 'Answer', 'text': t}} for q, t in qa]}
+    return '<script type="application/ld+json">\n' + _json.dumps(obj, ensure_ascii=False) + '\n</script>'
 
 def article_jsonld(a):
     kw = ', '.join(t[1] for t in a['tags'])

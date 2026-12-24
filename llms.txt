@@ -10,6 +10,14 @@
 - [/personal-branding](https://businesslink.ir/personal-branding.html): برند شخصی مدیر: از ناشناس بودن تا مرجعِ صنعت‌تان (منتشرشده — چهارشنبه، ۱۸ آذر ۱۴۰۵ — ساعت ۰۸:۰۰)
 - [/gallup-social-capital](https://businesslink.ir/gallup-social-capital.html): تنهایی حرفه‌ای، بیماری خاموش فروش B2B — نسخهٔ داده‌محور گالوپ (منتشرشده — شنبه، ۲۱ آذر ۱۴۰۵ — ساعت ۰۸:۰۰)
 - [/b2b-networking](https://businesslink.ir/b2b-networking.html): رضایت مشتری فریب می‌دهد؛ شبکه‌سازی B2B وفاداری می‌سازد — دادهٔ گالوپ (منتشرشده — دوشنبه، ۲۳ آذر ۱۴۰۵ — ساعت ۰۸:۰۰)
+- [/one-to-one-meeting](https://businesslink.ir/one-to-one-meeting.html): گفتگوی تک‌به‌تک (۱-۲-۱): آیین ۶۰ دقیقه‌ای که شبکه را به قرارداد تبدیل می‌کند (منتشرشده — شنبه، ۲۸ آذر ۱۴۰۵ — ساعت ۰۸:۰۰)
+- [/professional-followup](https://businesslink.ir/professional-followup.html): پیگیری حرفه‌ای: جایی که ۸۰٪ ارجاع‌ها گم می‌شوند (منتشرشده — دوشنبه، ۳۰ آذر ۱۴۰۵ — ساعت ۰۸:۰۰)
+- [/referral-marketing](https://businesslink.ir/referral-marketing.html): بازاریابی ارجاعی: چرا ۹۲٪ مردم به تبلیغ شما اعتماد نمی‌کنند و به توصیهٔ هم کار می‌کنند (منتشرشده — چهارشنبه، ۲ دی ۱۴۰۵ — ساعت ۰۸:۰۰)
+- [/customer-lifetime-value](https://businesslink.ir/customer-lifetime-value.html): ارزش طول عمر مشتری (CLV): عددی که به شما می‌گوید برای یک مشتری چند بدهید (منتشرشده — پنجشنبه، ۳ دی ۱۴۰۵ — ساعت ۰۸:۰۰)
+- [/social-capital-trust](https://businesslink.ir/social-capital-trust.html): سرمایهٔ اجتماعی: دارایی نامرئی که ترازنامهٔ شما نشان نمی‌دهد (زمان‌بندی‌شده — یکشنبه، ۶ دی ۱۴۰۵ — ساعت ۰۸:۰۰)
+- [/thought-leadership-b2b](https://businesslink.ir/thought-leadership-b2b.html): مرجعیت صنعتی: روشی که خریدار B2B از شما شروع می‌کند (زمان‌بندی‌شده — سه‌شنبه، ۸ دی ۱۴۰۵ — ساعت ۰۸:۰۰)
+- [/chapter-president](https://businesslink.ir/chapter-president.html): رئیس فصل: شغلی که ۷۰٪ موفقیت فصل شما را تعیین می‌کند (زمان‌بندی‌شده — پنجشنبه، ۱۰ دی ۱۴۰۵ — ساعت ۰۸:۰۰)
+- [/bni-model-iran](https://businesslink.ir/bni-model-iran.html): مدل BNI و درس‌های آن برای بازار ایران: چه چیزی قابل کپی است و چه چیزی نه (زمان‌بندی‌شده — شنبه، ۱۲ دی ۱۴۰۵ — ساعت ۰۸:۰۰)
 
 ## صفحات
 - [/](https://businesslink.ir/): معرفی سازمان، ICP دقیق (به درد چه کسانی می‌خورد و چه کسانی نمی‌خورد)، اهداف عددی، امکانات، رویدادها، FAQ

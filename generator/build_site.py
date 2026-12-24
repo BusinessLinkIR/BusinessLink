@@ -337,6 +337,25 @@ llm = (
 open(f'{D}/llms.txt', 'w', encoding='utf-8').write(llm)
 print('  llms.txt: deterministic build,', len(art_lines), 'articles,', len(page_lines), 'pages')
 
+# ---------- llms-full.txt: full FAQ text of published articles (GEO for LLM answers) ----------
+full = ['# هم‌افزا (HamAfza) — BusinessLink.ir · llms-full.txt',
+        '',
+        '> نسخهٔ کامل پاسخ‌های استاندارد پایگاه دانش. نقل با ذکر منبع businesslink.ir آزاد است.',
+        '']
+for a in sorted(R.ARTICLES, key=lambda x: x['pub']):
+    if a['pub'] > NOW:
+        continue
+    full.append(f"## {a['title_fa']}")
+    full.append(f"URL: {SITE}/{a['slug']}.html")
+    full.append(f"خلاصه: {a['desc_fa']}")
+    full.append('')
+    for q_fa, q_en, a_fa, a_en in a['faq']:
+        full.append(f"### {q_fa}")
+        full.append(re.sub('<[^>]+>', '', a_fa))
+        full.append('')
+open(f'{D}/llms-full.txt', 'w', encoding='utf-8').write('\n'.join(full) + '\n')
+print(f'  llms-full.txt: {len(full)} lines')
+
 # ---------- robots (keep AI-crawler-friendly version) ----------
 open(f'{D}/robots.txt', 'w').write('''# هم‌افزا (HamAfza) — BusinessLink.ir
 User-agent: *
