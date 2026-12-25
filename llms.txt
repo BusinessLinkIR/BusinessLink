@@ -13,7 +13,7 @@
 - [/one-to-one-meeting](https://businesslink.ir/one-to-one-meeting.html): گفتگوی تک‌به‌تک (۱-۲-۱): آیین ۶۰ دقیقه‌ای که شبکه را به قرارداد تبدیل می‌کند (منتشرشده — شنبه، ۲۸ آذر ۱۴۰۵ — ساعت ۰۸:۰۰)
 - [/professional-followup](https://businesslink.ir/professional-followup.html): پیگیری حرفه‌ای: جایی که ۸۰٪ ارجاع‌ها گم می‌شوند (منتشرشده — دوشنبه، ۳۰ آذر ۱۴۰۵ — ساعت ۰۸:۰۰)
 - [/referral-marketing](https://businesslink.ir/referral-marketing.html): بازاریابی ارجاعی: چرا ۹۲٪ مردم به تبلیغ شما اعتماد نمی‌کنند و به توصیهٔ هم کار می‌کنند (منتشرشده — چهارشنبه، ۲ دی ۱۴۰۵ — ساعت ۰۸:۰۰)
-- [/customer-lifetime-value](https://businesslink.ir/customer-lifetime-value.html): ارزش طول عمر مشتری (CLV): عددی که به شما می‌گوید برای یک مشتری چند بدهید (زمان‌بندی‌شده — جمعه، ۴ دی ۱۴۰۵ — ساعت ۰۸:۰۰)
+- [/customer-lifetime-value](https://businesslink.ir/customer-lifetime-value.html): ارزش طول عمر مشتری (CLV): عددی که به شما می‌گوید برای یک مشتری چند بدهید (منتشرشده — جمعه، ۴ دی ۱۴۰۵ — ساعت ۰۸:۰۰)
 - [/social-capital-trust](https://businesslink.ir/social-capital-trust.html): سرمایهٔ اجتماعی: دارایی نامرئی که ترازنامهٔ شما نشان نمی‌دهد (زمان‌بندی‌شده — یکشنبه، ۶ دی ۱۴۰۵ — ساعت ۰۸:۰۰)
 - [/thought-leadership-b2b](https://businesslink.ir/thought-leadership-b2b.html): مرجعیت صنعتی: روشی که خریدار B2B از شما شروع می‌کند (زمان‌بندی‌شده — سه‌شنبه، ۸ دی ۱۴۰۵ — ساعت ۰۸:۰۰)
 - [/chapter-president](https://businesslink.ir/chapter-president.html): رئیس فصل: شغلی که ۷۰٪ موفقیت فصل شما را تعیین می‌کند (زمان‌بندی‌شده — پنجشنبه، ۱۰ دی ۱۴۰۵ — ساعت ۰۸:۰۰)
