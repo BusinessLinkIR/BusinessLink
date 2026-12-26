@@ -470,6 +470,7 @@ JOIN_BODY = '''
 <div class="card reveal" style="margin-top:26px">
   <h3 data-en="How membership review works">روال بررسی درخواست عضویت</h3>
   <p style="color:var(--muted);font-size:.93rem" data-en="Form → 20-minute call → guest visit → board review → onboarding. About one week, end to end.">۱) ارسال فرم ← ۲) تماس ۲۰ دقیقه‌ای با تیم ← ۳) حضور مهمان در یک جلسهٔ فصل ← ۴) بررسی توسط هیئت مؤسسین (هویت، سابقه، ظرفیت صندلی صنعت) ← ۵) راه‌اندازی + کارگاه GAINS. کل فرایند حدود یک هفته طول می‌کشد.</p>
+  <p style="margin-top:10px"><a class="author-link" href="validation.html" data-en="Full detail: how HamAfza validation works →">جزئیات کامل: اعتبارسنجی در هم‌افزا چگونه کار می‌کند →</a></p>
 </div>
 </div></section>
 

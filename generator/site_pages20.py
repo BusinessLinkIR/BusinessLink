@@ -5,6 +5,17 @@
 
 # tag: platform | content | chapter | brand | growth
 RELEASES = [
+ dict(y='1405', date_fa='۵ دی ۱۴۰۵', date_en='Dec 26, 2026', tag='platform',
+      title_fa='نسخهٔ ۲٫۱۹ — صفحهٔ اختصاصی «اعتبارسنجی»؛ پنج لایهٔ اعتماد پیش و پس از عضویت',
+      title_en='v2.19 — Dedicated Validation page; five trust layers before and after membership',
+      sum_fa='شفاف‌سازی کامل مهم‌ترین دارایی هم‌افزا: یک صفحهٔ اختصاصی دوزبانه که دقیقاً توضیح می‌دهد برای اعتبارسنجی درست و دقیق چه کارهایی انجام می‌شود — از فرم ساختارمند و مصاحبهٔ ۲۰ دقیقه‌ای تا هیئت مؤسسین، تعهدنامهٔ کتبی و مکانیزم‌های مستمر پس از عضویت.',
+      sum_en='Full transparency on HamAfza\'s core asset: a dedicated bilingual page explaining exactly how rigorous validation works — from the structured form and 20-minute interview to the board review, written commitments and the mechanisms that continue after joining.',
+      bullets=[
+        ('صفحهٔ جدید «اعتبارسنجی» (validation.html): پنج لایهٔ اعتبارسنجی قبل از تأیید — فرم ساختارمند، مصاحبهٔ انسانی ۲۰ دقیقه‌ای مبتنی بر GAINS، حضور مهمان در جلسهٔ واقعی فصل، بررسی هیئت مؤسسین با اصل «از هر صنعت یک نفر» و تعهدنامهٔ کتبی', 'New «Validation» page (validation.html): the five pre-approval layers — structured application, 20-minute GAINS-based human interview, guest visit to a real chapter, founding-board review with the one-seat-per-industry rule, and written commitments'),
+        ('بخش «اعتبارسنجی رسمی» با صداقت کامل: تطابق پروانهٔ کسب، هویت صاحبان و سابقهٔ فعالیت از ماه ششم نقشهٔ راه — امروز انسانی، فردا رسمی', 'A «Formal validation» section with full honesty: business-license match, owners\' identity and activity history from month six of the roadmap — human today, formal tomorrow'),
+        ('سه مکانیزم مستمر پس از عضویت مستند شد: چراغ فعالیت هفتگی، تمدید سالانه به‌عنوان داوری دوم (هدف بالای ۸۵٪) و قواعد دندان‌دار با حذف اعضای غیرفعال و متخلف', 'The three post-joining mechanisms documented: weekly activity lights, annual renewal as the second verdict (target above 85%) and rules with teeth — inactive members are removed'),
+        ('منوی «اعتبارسنجی» به دراپ‌داون سازمان اضافه شد (بعد از «صفر تا صد») + لینک در فوتر و در کارت «روال بررسی» صفحهٔ عضویت؛ FAQPage JSON-LD و ورود به sitemap و llms.txt', '«Validation» added to the Organization dropdown (after Zero to Hundred) + links in the footer and the join page\'s review card; FAQPage JSON-LD, sitemap and llms.txt entries'),
+      ]),
  dict(y='1405', date_fa='۵ دی ۱۴۰۵', date_en='Dec 26, 2026', tag='brand',
       title_fa='نسخهٔ ۲٫۱۷ — هویت جدید، تجربهٔ دوزبانهٔ بی‌نقص و هفت راهنمای اختصاصی',
       title_en='v2.17 — New identity, flawless bilingual UX, seven dedicated guides',

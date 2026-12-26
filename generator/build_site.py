@@ -23,6 +23,7 @@ import site_pages15 as P15
 import site_pages18 as P18
 import site_pages19 as P19
 import site_pages20 as P20
+import site_pages21 as P21
 from datetime import datetime, timedelta
 import articles_reg as R
 import article_lib as AL
@@ -130,6 +131,10 @@ PAGES = [
      'صفر تا صد هم‌افزا؛ نقشهٔ پیاده‌سازی مدل BNI روی پلتفرم — BusinessLink.ir',
      'نقشهٔ گرافیکی ۷ گامی راه‌اندازی فصل ارجاع: هستهٔ اولیه، قیف عضویت و صندلی انحصاری، آموزش ورود، جلسهٔ هفتگی، ماشین ارجاع و TYFCB، تک‌به‌تک GAINS و چراغ فعالیت — benchmark روی BNI جهانی، اجرای نرم‌افزارمحور روی هم‌افزا.',
      P15.zero_body(), 'article', ORG_JSONLD + '\n' + P15.zero_jsonld() + '\n' + breadcrumb('zero-to-hundred.html', 'صفر تا صد هم‌افزا', 'Zero to Hundred')),
+    ('validation.html',
+     'اعتبارسنجی در هم‌افزا؛ پنج لایهٔ اعتماد پیش و پس از عضویت — BusinessLink.ir',
+     'هم‌افزا برای اعتبارسنجی درست و دقیق چه کارهایی انجام می‌دهد؟ پنج لایه قبل از تأیید: فرم ساختارمند، مصاحبهٔ انسانی ۲۰ دقیقه‌ای مبتنی بر GAINS، جلسهٔ مهمانی، بررسی هیئت مؤسسین با اصل «از هر صنعت یک نفر» و تعهدنامهٔ کتبی؛ به‌همراه اعتبارسنجی رسمی (پروانه، هویت، سابقه) از ماه ششم و مکانیزم‌های مستمر پس از عضویت: چراغ فعالیت هفتگی، تمدید سالانه به‌عنوان داوری دوم و حذف اعضای غیرفعال.',
+     P21.VALID_BODY, 'website', ORG_JSONLD + '\n' + P21.valid_jsonld() + '\n' + breadcrumb('validation.html', 'اعتبارسنجی', 'Validation')),
     ('features.html',
      'امکانات هم‌افزا — مرکز فرصت، تطبیق انسانی، جلسات ارجاع و آکادمی — BusinessLink.ir',
      'ده امکان کاربردی هم‌افزا: مرکز فرصت B2B ساختارمند، دایرکتوری اعتبارسنجی‌شده، تطبیق انسانی، جلسات هفتگی ارجاع، صندلی انحصاری صنعت، پروفایل GAINS، پرسش‌وپاسخ، Smart Connect، رویدادها و آکادمی.',
@@ -294,7 +299,7 @@ open(f'{D}/404.html', 'w', encoding='utf-8').write(err)
 print('  404.html built')
 
 # ---------- sitemap ----------
-urls = ['index.html', 'why.html', 'zero-to-hundred.html', 'features.html', 'chapters.html', 'events.html', 'academy.html',
+urls = ['index.html', 'why.html', 'zero-to-hundred.html', 'validation.html', 'features.html', 'chapters.html', 'events.html', 'academy.html',
         'knowledge.html', 'guide.html', 'canvas.html', 'business.html', 'marketing.html', 'join.html',
         'step-1-core-group.html', 'step-2-membership-funnel.html', 'step-3-member-success-program.html', 'step-4-weekly-meeting.html', 'step-5-referral-machine.html', 'step-6-gains-one-to-one.html', 'step-7-traffic-lights-power-of-one.html',
         'about.html', 'contact.html', 'privacy.html', 'terms.html', 'updates.html'] + ART_FILES
