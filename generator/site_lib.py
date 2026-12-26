@@ -711,7 +711,7 @@ JS = '''
 })();
 '''
 
-SITE_VER = "2.17.0"  # bump on every release — asset cache-busting
+SITE_VER = "2.17.1"  # bump on every release — asset cache-busting
 
 def head(title_fa, desc_fa, path, ogtype='website', extra_jsonld=''):
     return f'''<meta charset="UTF-8">

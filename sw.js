@@ -1,6 +1,6 @@
-/* HamAfza service worker — v2.15.0 (roadmap phase 6, permanently-free stack)
+/* HamAfza service worker — v2.17.1 (roadmap phase 6, permanently-free stack)
    HTML: network-first with offline fallback. Static assets: cache-first. */
-var CACHE = 'hamafza-v2.15.0';
+var CACHE = 'hamafza-v2.17.1';
 var CORE = [
   '/',
   '/offline.html',
