@@ -1,8 +1,8 @@
-name: Scheduled article publishing (daily 08:00 Tehran — every-2-days calendar)
+name: Scheduled article publishing (daily 08:00 Tehran — Sat/Mon/Wed calendar)
 
 on:
   schedule:
-    # 04:35 UTC = 08:05 Tehran — runs daily; the generator decides what is due (every-2-days calendar)
+    # 04:35 UTC = 08:05 Tehran — runs daily; the generator decides what is due (Sat/Mon/Wed calendar)
     - cron: '35 4 * * *'
     # backup slot (GitHub schedule runs are occasionally skipped under load): 06:55 UTC = 10:25 Tehran
     - cron: '55 6 * * *'
