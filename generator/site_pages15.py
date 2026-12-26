@@ -55,25 +55,32 @@ ZTH_FAQ = [
 
 
 def zero_body():
+    from site_pages18 import Z2H_STEP_EN, STEPS as STEP_SLUGS
+    step_link = {sd['slug'].replace('step-', ''): (f"{sd['slug']}.html", f"Full guide of step {sd['n_en']}") for sd in STEP_SLUGS}
     steps_html = []
     for i, s in enumerate(ZERO_STEPS):
         tools = ''.join(f'<a class="zth-tool" href="{h}" data-en="{t}">{t} ←</a>' for h, t in s['tools'])
+        _en = Z2H_STEP_EN[s['n'].replace('۰', '').zfill(2) if False else ''] if False else None
+        slug_map = ['step-1-core-group','step-2-membership-funnel','step-3-member-success-program','step-4-weekly-meeting','step-5-referral-machine','step-6-gains-one-to-one','step-7-traffic-lights-power-of-one']
+        sl = slug_map[i]; en_pair = Z2H_STEP_EN[sl]
+        href = f'{sl}.html'
         steps_html.append(f'''<article class="zth-stage reveal" id="step-{i+1}">
 <div class="zth-num" data-en="{i+1:02d}">{s['n']}</div>
 <div class="zth-main">
 <div class="zth-head">
-<h3 data-en="{s['fa']}">{s['fa']}</h3>
-<span class="zth-chip" data-en="{s['en']}">{s['en']}</span>
+<h3 data-en="{s['en']}">{s['fa']}</h3>
+<span class="zth-chip" data-en="Step {i+1} of 7">گام {i+1} از ۷</span>
 </div>
-<p data-en="">{s['desc']}</p>
-<div class="zth-foot">{tools}</div>
-<div class="zth-bni" data-en="">{s['bni']}</div>
+<p data-en="{en_pair['desc']}">{s['desc']}</p>
+<div class="zth-foot">{tools}<a class="zth-tool zth-guide" href="{href}" data-en="Open the full step guide →">راهنمای کامل این گام →</a></div>
+<div class="zth-bni" data-en="{en_pair['bni']}">{s['bni']}</div>
 </div>
 </article>''')
+    from site_pages18 import Z2H_FAQ_EN
     faq_html = ''.join(f'''<div class="zth-faq reveal">
-<h3 data-en="">{'ت' if False else q}</h3>
-<p data-en="">{a}</p>
-</div>''' for q, a in ZTH_FAQ)
+<h3 data-en="{qe}">{q}</h3>
+<p data-en="{ae}">{a}</p>
+</div>''' for (q, a), (qe, ae) in zip(ZTH_FAQ, Z2H_FAQ_EN))
     return f'''
 <header class="page-head"><div class="container">
 <span class="kicker reveal" data-en="ZERO TO HUNDRED">از صفر تا صد</span>

@@ -39,7 +39,10 @@ nav{position:sticky;top:0;z-index:50;background:rgba(7,11,20,.82);backdrop-filte
 [data-theme="light"] nav{background:rgba(245,247,251,.85)}
 .nav-in{max-width:var(--maxw);margin:0 auto;padding:12px clamp(16px,4vw,28px);display:flex;align-items:center;gap:20px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.12rem;flex:none}
-.logo img{width:38px;height:38px;border-radius:12px}
+.logo img{width:38px;height:38px;border-radius:12px;object-fit:contain}
+.logo img.lg-c{display:none}
+[data-theme="light"] .logo img.lg-c{display:inline-block}
+[data-theme="light"] .logo img.lg-w{display:none}
 .nav-links{display:flex;gap:1px;flex:1;justify-content:center;flex-wrap:wrap}
 .nav-links a{padding:8px 9px;border-radius:10px;font-size:.86rem;font-weight:600;color:var(--muted);transition:.2s}
 .nav-links a:hover{color:var(--txt);background:var(--surface2)}
@@ -419,8 +422,8 @@ html[dir="ltr"] .price .pbadge{transform:translateX(-50%)}
 .u-later{border-color:#69f0ae;color:#69f0ae}
 .kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
 .kpi{text-align:center;padding:22px 14px}
-.kpi .ic{font-size:1.6rem;margin-bottom:6px}
-.kpi-n{font-size:1.9rem;font-weight:900;color:var(--accText);margin:0}
+.kpi .ic{display:block;font-size:1.6rem;margin-bottom:8px}
+.kpi-n{display:block;font-size:1.9rem;font-weight:900;color:var(--accText);margin:0 0 6px;line-height:1.35}
 .light-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line)}
 .light-item:last-child{border-bottom:none}
 .light-item .lg{font-size:1.2rem;line-height:1.2}
@@ -669,17 +672,18 @@ JS = '''
     (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){
       cp.textContent='✓';setTimeout(function(){cp.textContent='🔗'},1600);},
       function(){window.prompt('لینک مقاله:',u)});});
-  /* knowledge tag filter */
+  /* knowledge tag filter — NOTE: local name must NOT be `apply`; the language
+     switcher in this same IIFE owns that name (last function declaration wins). */
   var chips=document.querySelectorAll('.kb-tf');
   if(chips.length){
-    function apply(tag){
+    function filterKB(tag){
       chips.forEach(function(c){c.classList.toggle('on',c.getAttribute('data-tag')===tag)});
       document.querySelectorAll('.kb-card').forEach(function(card){
         var tags=(card.getAttribute('data-tags')||'');
         card.style.display=(tag==='all'||tags.indexOf(tag)>-1)?'':'none';});}
-    chips.forEach(function(c){c.addEventListener('click',function(){apply(c.getAttribute('data-tag'));
+    chips.forEach(function(c){c.addEventListener('click',function(){filterKB(c.getAttribute('data-tag'));
       history.replaceState(null,'',c.getAttribute('data-tag')==='all'?'knowledge.html':'knowledge.html?tag='+c.getAttribute('data-tag'))})});
-    var m=location.search.match(/tag=([\w-]+)/);if(m)apply(m[1]);}
+    var m=location.search.match(/tag=([\\w-]+)/);if(m)filterKB(m[1]);}
   /* hero slider */
   var sl=document.getElementById('heroSlider');
   if(sl){
@@ -723,6 +727,10 @@ def head(title_fa, desc_fa, path, ogtype='website', extra_jsonld=''):
 <meta name="author" content="امیر متفکر">
 <meta name="geo.region" content="IR">
 <link rel="canonical" href="{SITE}/{path if path != 'index.html' else ''}">
+<link rel="alternate" hreflang="fa" href="{SITE}/{path}">
+<link rel="alternate" hreflang="en" href="{SITE}/{path}">
+<link rel="alternate" hreflang="x-default" href="{SITE}/{path}">
+<meta name="ai-content-declaration" content="human-authored, fact-checked">
 <link rel="alternate" type="application/rss+xml" title="پایگاه دانش هم‌افزا" href="/rss.xml">
 <link rel="manifest" href="/manifest.json">
 <meta property="og:site_name" content="هم‌افزا | HamAfza">
@@ -778,7 +786,6 @@ NAV_LINKS = [  # kept for footer
 ]
 
 NAV_GROUPS = [
-    (None, 'index.html', 'خانه', 'Home'),
     ('سازمان', 'Organization', [('why.html', 'چرا هم‌افزا', 'Why HamAfza'),
                                  ('zero-to-hundred.html', 'صفر تا صد', 'Zero to Hundred'),
                                  ('about.html', 'دربارهٔ ما', 'About'),
@@ -818,7 +825,7 @@ def nav(path):
             parts.append(f'<div class="nav-item"><button class="nav-drop" type="button" data-en="{en}">{title} <i>▾</i></button><div class="dropdown">{items}</div></div>')
     links = ''.join(parts)
     return f'''<nav><div class="nav-in">
-<a class="logo" href="index.html"><img src="/logo/logo-tile.svg" alt="لوگوی هم‌افزا — دست‌دادن دو کسب‌وکار" width="38" height="38"><span data-en="HamAfza">هم‌افزا</span></a>
+<a class="logo" href="index.html" aria-label="هم‌افزا — صفحهٔ اصلی"><img class="lg-w" src="/logo/logo-mark-white-192.png" alt="لوگوی هم‌افزا" width="38" height="38"><img class="lg-c" src="/logo/logo-mark-192.png" alt="لوگوی هم‌افزا" width="38" height="38"><span data-en="HamAfza">هم‌افزا</span></a>
 <div class="nav-links" id="navLinks">{links}</div>
 <div class="nav-cta">
 <button class="theme-btn" id="themeBtn" aria-label="تغییر تم">🌙</button>
@@ -840,7 +847,7 @@ def footer():
 <div class="container">
 <div class="foot-grid">
 <div class="foot-brand">
-<a class="logo" href="index.html"><img src="/logo/logo-tile.svg" alt="لوگوی هم‌افزا" width="40" height="40"><span data-en="HamAfza">هم‌افزا</span></a>
+<a class="logo" href="index.html" aria-label="هم‌افزا — صفحهٔ اصلی"><img class="lg-w" src="/logo/logo-mark-white-192.png" alt="لوگوی هم‌افزا" width="40" height="40"><img class="lg-c" src="/logo/logo-mark-192.png" alt="لوگوی هم‌افزا" width="40" height="40"><span data-en="HamAfza">هم‌افزا</span></a>
 <p data-en="Iran\'s largest networking organization in the making — weekly referral chapters, structured opportunities and follow-up until a real outcome.">بزرگ‌ترین سازمان شبکه‌سازی در حال ساختِ ایران — فصل‌های هفتگی ارجاع، فرصت‌های ساختارمند و پیگیری تا نتیجهٔ واقعی.</p>
 <div class="foot-social">
 <a href="https://t.me/AmirMotefaker" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.5.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.5 13.2l-4.4-1.4c-1-.3-1-1 .2-1.4L20.4 3.1c.8-.3 1.7.2 1.5 1.5z"/></svg></a>

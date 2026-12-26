@@ -20,6 +20,8 @@ import site_pages12 as P12
 import site_pages13 as P13
 import site_pages14 as P14
 import site_pages15 as P15
+import site_pages18 as P18
+import site_pages19 as P19
 from datetime import datetime, timedelta
 import articles_reg as R
 import article_lib as AL
@@ -136,8 +138,8 @@ PAGES = [
      'ایونت شبکه‌سازی ماهانه، نشست تخصصی صنایع، گفتگوی تخصصی با متخصصان و جلسات هفتگی فصل‌ها — تقویم پایلوت ۹۰ روزه و دستور جلسهٔ ۶۰ دقیقه‌ای.',
      P1.EVENTS_BODY + P12.EVENTS_CAL, 'website', ORG_JSONLD + '\n' + events_jsonld() + '\n' + breadcrumb('events.html', 'رویدادها', 'Events')),
     ('knowledge.html',
-     'پایگاه دانش هم‌افزا — هر دو روز یک مقالهٔ جامع شبکه‌سازی B2B به قلم امیر متفکر — BusinessLink.ir',
-     'هر دو روز یک مقالهٔ جامع دربارهٔ توسعهٔ کسب‌وکار B2B، شبکه‌سازی ساختارمند و رشد فروش در بازار ایران؛ نوشتهٔ امیر متفکر، بنیان‌گذار هم‌افزا.',
+     'پایگاه دانش هم‌افزا — هر شنبه، دوشنبه و چهارشنبه یک مقالهٔ جامع شبکه‌سازی B2B — BusinessLink.ir',
+     'هر شنبه، دوشنبه و چهارشنبه ساعت ۸ صبح یک مقالهٔ جامع دربارهٔ توسعهٔ کسب‌وکار B2B، شبکه‌سازی ساختارمند و رشد فروش در بازار ایران؛ نوشتهٔ امیر متفکر، بنیان‌گذار هم‌افزا.',
      R.knowledge_body(NOW), 'website', ORG_JSONLD + '\n' + breadcrumb('knowledge.html', 'پایگاه دانش', 'Knowledge')),
     ('join.html',
      'عضویت در هم‌افزا — ۱۰۰ صندلی مؤسس — BusinessLink.ir',
@@ -146,7 +148,7 @@ PAGES = [
     ('about.html',
      'دربارهٔ هم‌افزا — چشم‌انداز بزرگ‌ترین سازمان شبکه‌سازی ایران — BusinessLink.ir',
      'داستان، چشم‌انداز و مأموریت هم‌افزا: ساختن بزرگ‌ترین سازمان شبکه‌سازی ایران با ۱٬۰۰۰ عضو در ۱۲ شهر — و چهار قاعدهٔ بنیادین. بنیان‌گذار: امیر متفکر.',
-     P2.ABOUT_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('about.html', 'دربارهٔ ما', 'About')),
+     P19.ABOUT_BODY_V2, 'website', ORG_JSONLD + '\n' + breadcrumb('about.html', 'دربارهٔ ما', 'About')),
     ('chapters.html',
      'فصل‌های هم‌افزا — صندلی انحصاری صنعت و جلسات هفتگی ارجاع — BusinessLink.ir',
      'فصل‌های هفتگی هم‌افزا با ساختار جهانی برای ایران: صندلی انحصاری هر صنعت، نور نیاز هفتگی، گفتگوهای ۱-۲-۱، نقشهٔ ۸ فصل پایلوت در ۷ شهر (قزوین — شهر بنیان‌گذار، تهران ×۲، اصفهان، شیراز، مشهد، تبریز، البرز) و راه‌اندازی فصل در شهر شما.',
@@ -182,7 +184,7 @@ PAGES = [
     ('regional.html',
      'رشد منطقه‌ای هم‌افزا — مدل National Director برای شرق‌میانه و ترکیه — BusinessLink.ir',
      'هم‌افزا در دو زبان عربی و ترکی: مدل فرنشایز National Director — حق انحصار تأسیس و بهره‌برداری از شبکه در هر کشور، با آموزش کامل، پورتال عضو، موتور ارجاع و داشبورد رئیس فصل.',
-     P14.REGIONAL_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('regional.html', 'رشد منطقه‌ای', 'Regional Growth')),
+     P19.REGIONAL_BODY_V2, 'website', ORG_JSONLD + '\n' + breadcrumb('regional.html', 'رشد منطقه‌ای', 'Regional Growth')),
     ('partner.html',
      'برنامهٔ پارتنر هم‌افزا — ارجاع در مقیاس برای برندها — BusinessLink.ir',
      'برندها برای دسترسی به جریان ارجاع از پیش تأییدشدهٔ شبکهٔ هم‌افزا پول می‌دهند: ۴ گام عضویت پارتنر، پکیج‌های اسپانسری برنزی/نقره‌ای/طلایی و گزارش ماهانهٔ تراز ارجاع.',
@@ -228,6 +230,8 @@ PAGES = [
      'تلفن، واتساپ، تلگرام و فرم درخواست عضویت هم‌افزا — پاسخ شخصی و سریع.',
      P2.CONTACT_BODY, 'website', ORG_JSONLD + '\n' + breadcrumb('contact.html', 'تماس', 'Contact')),
 ]
+
+PAGES += P18.step_pages()
 
 print('=== building pages ===')
 for fn, t, d, body, og, jl in PAGES:
@@ -287,8 +291,10 @@ print('  404.html built')
 # ---------- sitemap ----------
 urls = ['index.html', 'why.html', 'zero-to-hundred.html', 'features.html', 'chapters.html', 'events.html', 'academy.html',
         'knowledge.html', 'guide.html', 'canvas.html', 'business.html', 'marketing.html', 'join.html',
+        'step-1-core-group.html', 'step-2-membership-funnel.html', 'step-3-member-success-program.html', 'step-4-weekly-meeting.html', 'step-5-referral-machine.html', 'step-6-gains-one-to-one.html', 'step-7-traffic-lights-power-of-one.html',
         'about.html', 'contact.html', 'privacy.html', 'terms.html'] + ART_FILES
 pri = {'index.html': '1.0', 'why.html': '0.9', 'zero-to-hundred.html': '0.9', 'join.html': '0.9', 'business.html': '0.9', 'marketing.html': '0.8',
+       **{f'step-{i}-{s}.html': '0.8' for i, s in [(1,'core-group'),(2,'membership-funnel'),(3,'member-success-program'),(4,'weekly-meeting'),(5,'referral-machine'),(6,'gains-one-to-one'),(7,'traffic-lights-power-of-one')]},
        'chapters.html': '0.9', 'academy.html': '0.8', 'guide.html': '0.9'}
 byfile = {a['slug'] + '.html': a for a in R.ARTICLES}
 items = []

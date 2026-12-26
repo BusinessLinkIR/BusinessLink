@@ -86,17 +86,18 @@
     (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){
       cp.textContent='✓';setTimeout(function(){cp.textContent='🔗'},1600);},
       function(){window.prompt('لینک مقاله:',u)});});
-  /* knowledge tag filter */
+  /* knowledge tag filter — NOTE: local name must NOT be `apply`; the language
+     switcher in this same IIFE owns that name (last function declaration wins). */
   var chips=document.querySelectorAll('.kb-tf');
   if(chips.length){
-    function apply(tag){
+    function filterKB(tag){
       chips.forEach(function(c){c.classList.toggle('on',c.getAttribute('data-tag')===tag)});
       document.querySelectorAll('.kb-card').forEach(function(card){
         var tags=(card.getAttribute('data-tags')||'');
         card.style.display=(tag==='all'||tags.indexOf(tag)>-1)?'':'none';});}
-    chips.forEach(function(c){c.addEventListener('click',function(){apply(c.getAttribute('data-tag'));
+    chips.forEach(function(c){c.addEventListener('click',function(){filterKB(c.getAttribute('data-tag'));
       history.replaceState(null,'',c.getAttribute('data-tag')==='all'?'knowledge.html':'knowledge.html?tag='+c.getAttribute('data-tag'))})});
-    var m=location.search.match(/tag=([\w-]+)/);if(m)apply(m[1]);}
+    var m=location.search.match(/tag=([\w-]+)/);if(m)filterKB(m[1]);}
   /* hero slider */
   var sl=document.getElementById('heroSlider');
   if(sl){

@@ -274,8 +274,8 @@ def body_10():
 
 
 def body_11():
-    """ارزش طول عمر مشتری — ۴ دی / Friday Dec 25 2026 — clean every-2-days Persian calendar (۲/۴/۶/۸/۱۰/۱۲ دی)"""
-    dt = datetime(2026, 12, 25, 8, 0, tzinfo=TEHRAN)
+    """ارزش طول عمر مشتری — شنبه ۵ دی / Saturday Dec 26 2026 — Sat/Mon/Wed cadence"""
+    dt = datetime(2026, 12, 26, 8, 0, tzinfo=TEHRAN)
     chips = meta_chips(dt, 10, ('مقالهٔ ۱۱', 'Article 11'))
     head = art_hero('/assets/img/hero-chapter-lead.jpg',
         'ارزش طول عمر مشتری (CLV): عددی که به شما می‌گوید برای یک مشتری چند بدهید',

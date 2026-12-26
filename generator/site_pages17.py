@@ -9,7 +9,7 @@ globals().update(SRC)
 
 def body_12():
     """سرمایهٔ اجتماعی و اعتماد — شنبه ۶ دی / Saturday Dec 27 2026"""
-    dt = datetime(2026, 12, 27, 8, 0, tzinfo=TEHRAN)
+    dt = datetime(2026, 12, 28, 8, 0, tzinfo=TEHRAN)
     chips = meta_chips(dt, 11, ('مقالهٔ ۱۲', 'Article 12'))
     head = art_hero('/assets/img/hero-handshake.jpg',
         'سرمایهٔ اجتماعی: دارایی نامرئی که资产负债表 شما نشان نمی‌دهد',
@@ -77,7 +77,7 @@ def body_12():
 
 def body_13():
     """مرجعیت صنعتی — دوشنبه ۸ دی / Monday Dec 29 2026"""
-    dt = datetime(2026, 12, 29, 8, 0, tzinfo=TEHRAN)
+    dt = datetime(2026, 12, 30, 8, 0, tzinfo=TEHRAN)
     chips = meta_chips(dt, 12, ('مقالهٔ ۱۳', 'Article 13'))
     head = art_hero('/assets/img/personal-brand.jpg',
         'مرجعیت صنعتی (Thought Leadership): روشی که خریدار B2B از شما شروع می‌کند',
@@ -145,7 +145,7 @@ def body_13():
 
 def body_14():
     """رئیس فصل — سه‌شنبه ۱۰ دی / Wednesday Dec 31 2026"""
-    dt = datetime(2026, 12, 31, 8, 0, tzinfo=TEHRAN)
+    dt = datetime(2027, 1, 2, 8, 0, tzinfo=TEHRAN)
     chips = meta_chips(dt, 11, ('مقالهٔ ۱۴', 'Article 14'))
     head = art_hero('/assets/img/hero-chapter-lead.jpg',
         'رئیس فصل: شغلی که ۷۰٪ موفقیت فصل شما را تعیین می‌کند',
@@ -213,7 +213,7 @@ def body_14():
 
 def body_15():
     """مدل BNI و ایران — پنجشنبه ۱۲ دی / Friday Jan 2 2027"""
-    dt = datetime(2027, 1, 2, 8, 0, tzinfo=TEHRAN)
+    dt = datetime(2027, 1, 4, 8, 0, tzinfo=TEHRAN)
     chips = meta_chips(dt, 12, ('مقالهٔ ۱۵', 'Article 15'))
     head = art_hero('/assets/img/chapter-meeting.jpg',
         'مدل BNI و درس‌های آن برای بازار ایران: چه چیزی قابل کپی است و چه چیزی نه',

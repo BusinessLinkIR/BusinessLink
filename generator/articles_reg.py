@@ -194,10 +194,10 @@ def knowledge_body(now):
 <div class="kb-publish-line" data-en="⏰ Auto-publishing: {AL.en_date(a['pub'])}">⏰ انتشار خودکار: {AL.fa_date(a['pub'])}</div>
 <h3 data-en="{a['title_en']}">{a['title_fa']}</h3>
 <p data-en="{a['desc_en']}">{a['desc_fa']}</p>
-<div class="kb-card-meta"><span class="kb-rate" data-en="✍ Amir Motefaker · every 2 days, 08:00">✍ امیر متفکر · هر دو روز، ۸ صبح</span></div>
+<div class="kb-card-meta"><span class="kb-rate" data-en="✍ Amir Motefaker · Sat/Mon/Wed 08:00">✍ امیر متفکر · شنبه/دوشنبه/چهارشنبه ۸ صبح</span></div>
 </div></div>''')
     next_pub = min([a['pub'] for a in upcoming], default=None)
-    cadence = ('<p class="kb-cadence reveal" data-en="📅 A new comprehensive article every 2 days at 08:00 Tehran — publishing is fully automated.">📅 هر دو روز یک مقالهٔ جامع و کامل، ساعت ۰۸:۰۰ صبح — انتشار کاملاً خودکار.</p>'
+    cadence = ('<p class="kb-cadence reveal" data-en="📅 A new in-depth article every Saturday, Monday &amp; Wednesday at 08:00 Tehran — publishing is fully automated.">📅 هر شنبه، دوشنبه و چهارشنبه ساعت ۰۸:۰۰ صبح یک مقالهٔ جامع، کامل و مرتبط با هم‌افزا — انتشار کاملاً خودکار.</p>'
                if next_pub else '')
     return f'''<header class="page-head"><div class="container">
 <span class="kicker reveal" data-en="KNOWLEDGE BASE">پایگاه دانش</span>
@@ -227,7 +227,7 @@ def rss(now):
 <title>پایگاه دانش هم‌افزا | HamAfza Knowledge Base</title>
 <link>{SITE_URL}/knowledge</link>
 <atom:link href="{SITE_URL}/rss.xml" rel="self" type="application/rss+xml"/>
-<description>هر دو روز یک مقالهٔ جامع شبکه‌سازی و توسعهٔ B2B به قلم امیر متفکر — ساعت ۸ صبح</description>
+<description>هر شنبه، دوشنبه و چهارشنبه ساعت ۸ صبح یک مقالهٔ جامع شبکه‌سازی و توسعهٔ B2B به قلم امیر متفکر</description>
 <language>fa</language><lastBuildDate>{now.strftime('%a, %d %b %Y %H:%M:%S %z')}</lastBuildDate>
 {''.join(items)}
 </channel></rss>'''
