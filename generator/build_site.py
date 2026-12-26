@@ -22,6 +22,7 @@ import site_pages14 as P14
 import site_pages15 as P15
 import site_pages18 as P18
 import site_pages19 as P19
+import site_pages20 as P20
 from datetime import datetime, timedelta
 import articles_reg as R
 import article_lib as AL
@@ -221,6 +222,10 @@ PAGES = [
      'سیاست حفظ حریم خصوصی هم‌افزا — دادهٔ شما، کنترل شما — BusinessLink.ir',
      'سیاست حریم خصوصی هم‌افزا به زبان ساده: چه داده‌هایی جمع می‌کنیم، چرا، رضایت در معرفی‌ها، بدون کوکی ردیابی، حقوق کاربران و پاسخ در ۷۲ ساعت.',
      P5.PRIVACY_BODY, 'website', ORG_JSONLD),
+    ('updates.html',
+     'به‌روزرسانی‌های هم‌افزا — تاریخچهٔ کامل نسخه‌ها از تولد ایده تا امروز — BusinessLink.ir',
+     'تاریخچهٔ کامل به‌روزرسانی‌های هم‌افزا با تاریخ: از تولد ایده در ۵ فروردین ۱۴۰۴ تا امروز — هر قابلیت، هر صفحه و هر تغییر در پلتفرم، فصل‌ها و پایگاه دانش.',
+     P20.updates_body(), 'website', ORG_JSONLD + '\n' + P20.UPDATES_JSONLD),
     ('terms.html',
      'قوانین و شرایط استفاده از هم‌افزا — BusinessLink.ir',
      'قوانین عضویت و استفاده از هم‌افزا: صندلی انحصاری صنعت، ممنوعیت اسپم، محرمانگی، هویت واقعی، بدون تضمین نتیجه، مالکیت فکری و زبان مرجع.',
@@ -292,10 +297,10 @@ print('  404.html built')
 urls = ['index.html', 'why.html', 'zero-to-hundred.html', 'features.html', 'chapters.html', 'events.html', 'academy.html',
         'knowledge.html', 'guide.html', 'canvas.html', 'business.html', 'marketing.html', 'join.html',
         'step-1-core-group.html', 'step-2-membership-funnel.html', 'step-3-member-success-program.html', 'step-4-weekly-meeting.html', 'step-5-referral-machine.html', 'step-6-gains-one-to-one.html', 'step-7-traffic-lights-power-of-one.html',
-        'about.html', 'contact.html', 'privacy.html', 'terms.html'] + ART_FILES
+        'about.html', 'contact.html', 'privacy.html', 'terms.html', 'updates.html'] + ART_FILES
 pri = {'index.html': '1.0', 'why.html': '0.9', 'zero-to-hundred.html': '0.9', 'join.html': '0.9', 'business.html': '0.9', 'marketing.html': '0.8',
        **{f'step-{i}-{s}.html': '0.8' for i, s in [(1,'core-group'),(2,'membership-funnel'),(3,'member-success-program'),(4,'weekly-meeting'),(5,'referral-machine'),(6,'gains-one-to-one'),(7,'traffic-lights-power-of-one')]},
-       'chapters.html': '0.9', 'academy.html': '0.8', 'guide.html': '0.9'}
+       'chapters.html': '0.9', 'academy.html': '0.8', 'guide.html': '0.9', 'updates.html': '0.8'}
 byfile = {a['slug'] + '.html': a for a in R.ARTICLES}
 items = []
 for u in urls:

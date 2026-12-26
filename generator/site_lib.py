@@ -810,6 +810,7 @@ NAV_GROUPS = [
     ('برند', 'Brand', [('partner.html', 'برنامهٔ پارتنر', 'Partner Program'),
                           ('store.html', 'فروشگاه برندینگ', 'Brand Store'),
                           ('media.html', 'رسانه و خبر', 'Media & Press')]),
+    (None, 'updates.html', 'به‌روزرسانی', 'Updates'),
     (None, 'join.html', 'عضویت', 'Join'),
 ]
 
@@ -871,7 +872,7 @@ def footer():
 <div class="foot-news">
 <div>
 <h3 data-en="HamAfza Newsletter">خبرنامهٔ هم‌افزا</h3>
-<p data-en="One bilingual networking article a week — plus early access to events. No spam, ever.">هر هفته یک مقالهٔ دوزبانهٔ شبکه‌سازی — به‌همراه دسترسی زودهنگام به رویدادها. بدون اسپم.</p>
+<p data-en="Every Saturday, Monday &amp; Wednesday at 08:00 — one in-depth bilingual networking article. No spam, ever.">هر شنبه، دوشنبه و چهارشنبه ساعت ۰۸:۰۰ — یک مقالهٔ جامع دوزبانهٔ شبکه‌سازی. بدون اسپم.</p>
 </div>
 <form class="news-form" onsubmit="newsOK(event)">
 <input type="email" required data-en-ph="Your email address" placeholder="ایمیل شما">
@@ -885,7 +886,7 @@ def footer():
 <a href="terms.html" data-en="Terms &amp; Conditions">قوانین و شرایط استفاده</a>
 <a href="privacy.html#cookies" data-en="Cookie Policy">سیاست کوکی</a>
 <span style="opacity:.7" data-en="© 2026 HamAfza — BusinessLink.ir">© ۱۴۰۵ هم‌افزا — BusinessLink.ir</span>
-<a href="https://amirmotefaker.ir" style="opacity:.7" data-en="Built with ♥ by Amir Motefaker">ساخته‌شده با ♥ توسط امیر متفکر</a>
+<span data-en-html="Built with <span style='color:#E5626E'>♥</span> for Iran's business networking by <a href='https://amirmotefaker.ir' target='_blank' rel='noopener' style='color:#E5626E;font-weight:800'>Amir Motefaker</a>">ساخته شده با <span style="color:#E5626E">❤️</span> برای شبکه‌سازی ایران توسط <a href="https://amirmotefaker.ir" target="_blank" rel="noopener" style="color:#E5626E;font-weight:800;text-decoration:underline;text-underline-offset:3px">امیر متفکر</a></span>
 </div></div>
 <script>
 function newsOK(e){{e.preventDefault();

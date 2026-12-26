@@ -1,102 +1,102 @@
 <div align="center">
 
-<img src="logo/logo-mark.svg" width="120" alt="لوگوی هم‌افزا" />
+<img src="logo/logo-mark-512.png" width="130" alt="لوگوی هم‌افزا" />
 
 # هم‌افزا | HamAfza
 
-**اولین شبکهٔ تخصصی توسعهٔ کسب‌وکار ایران — Iran's Business-Development Network**
+**سازمان شبکه‌سازی کسب‌وکار ایران — BusinessLink.ir**
 
-[![Live Site](https://img.shields.io/badge/🌐_سایت_زنده-businesslink.ir-2DD4A8?style=for-the-badge&labelColor=070B14)](https://businesslink.ir)
-[![Release](https://img.shields.io/github/v/release/BusinessLinkIR/BusinessLink?style=for-the-badge&labelColor=070B14&color=4FA8F8)](https://github.com/BusinessLinkIR/BusinessLink/releases)
-[![License: MIT](https://img.shields.io/badge/📝_License-MIT-8B7CF8?style=for-the-badge&labelColor=070B14)](LICENSE)
-[![Author](https://img.shields.io/badge/✍️_بنیان‌گذار-امیر_متفکر-E5484D?style=for-the-badge&labelColor=070B14)](https://amirmotefaker.ir)
+از هر صنعت، یک نفر · فصل‌های هفتگی · موتور ارجاع با ردیابی واقعی · پایگاه دانش دوزبانه
 
-<br />
-
-<img src="og-image.png" width="100%" alt="هم‌افزا — شبکهٔ توسعهٔ کسب‌وکار ایران" />
-
-<br />
-
-[![No Build](https://img.shields.io/badge/build-none_|_zero_dependency-000?style=flat-square&labelColor=0B1220&color=2DD4A8)](#-همافزا-چیست)
-[![Cloudflare Pages](https://img.shields.io/badge/hosting-Cloudflare_Pages-F38020?style=flat-square&labelColor=0B1220)](https://pages.cloudflare.com)
-[![SEO](https://img.shields.io/badge/SEO-Schema.org_+_OG-4FA8F8?style=flat-square&labelColor=0B1220)](#-seo--geo)
-[![GEO](https://img.shields.io/badge/GEO-llms.txt_|_AI_crawlers-8B7CF8?style=flat-square&labelColor=0B1220)](#-seo--geo)
-[![i18n](https://img.shields.io/badge/lang-fa_·_en-9AA7BF?style=flat-square&labelColor=0B1220)](index.html)
+[🌐 سایت لایو](https://businesslink.ir) · [📖 پایگاه دانش](https://businesslink.ir/knowledge.html) · [🗺 صفر تا صد](https://businesslink.ir/zero-to-hundred.html) · [🚀 به‌روزرسانی‌ها](https://businesslink.ir/updates.html)
 
 </div>
 
 ---
 
-<div dir="rtl">
+## هم‌افزا چیست؟ | What is HamAfza?
 
-## 💡 هم‌افزا چیست؟
+هم‌افزا یک **سازمان حرفه‌ای شبکه‌سازی B2B** برای بازار ایران است — نه یک گروه چت. اعضای اعتبارسنجی‌شده هر هفته در فصل‌های شهری با دستور جلسهٔ استاندارد جهانی جلسه می‌سازند، هر صنعت در هر فصل فقط **یک صندلی انحصاری** دارد و هر ارجاع در موتور ارجاع ثبت و تا قرارداد ردیابی می‌شود.
 
-**هم‌افزا** (به معنای *Synergy* — «۱+۱ > ۲») پلتفرمی است برای اینکه یافتن مشتری و شریک تجاری در بازار B2B ایران از یک **اتفاق شانسی** به یک **فرایند ساختارمند** تبدیل شود:
+HamAfza is a professional **B2B networking organization** for the Iranian market — city chapters with exclusive industry seats, structured weekly meetings benchmarked on the world's largest referral network, and a referral engine that logs and tracks every referral to the contract. Software-first, bilingual (FA/EN), privacy by design.
 
-| | |
-|---|---|
-| 🎯 **مرکز فرصت** | فرصت‌های تجاری ساختارمند با نیاز عددی مشخص — نه پست‌های مبهم در گروه‌های تلگرامی |
-| ✅ **اعتبارسنجی** | اعضای تأییدشده (نسل اول: فقط دعوت شخصی، ظرفیت ۱۰۰ عضو مؤسس) |
-| 🤝 **تطبیق انسانی** | معرفی هدفمند توسط تیم متخصص + چرخهٔ پیگیری ۴ تماس تا رسیدن به نتیجه |
-| 🛡️ **محرمانگی** | هیچ فرصتی بدون رضایت هر دو طرف معرفی نمی‌شود |
-| 🧬 **دادهٔ ساختارمند** | از روز اول با استانداردهای Schema.org و آماده برای موتورهای مولد AI |
+**این ریپو «منبع حقیقت» است:** تولید محتوا، صفحات، مقالات، اپ assets و انتشار خودکار — همه از همین‌جا build می‌شود.
 
-🌐 **سایت زنده:** [businesslink.ir](https://businesslink.ir) · ✍️ **بنیان‌گذار و نویسندهٔ محتوا:** [امیر متفکر](https://amirmotefaker.ir)
+## 🚀 ویژگی‌های کلیدی سایت
 
-## 📁 ساختار پروژه
+| بخش | توضیح |
+| --- | --- |
+| 🏛 فصل‌های شهری | صندلی انحصاری صنعت، جلسهٔ ۶۰ دقیقه‌ای ساختارمند، دستور جلسهٔ استاندارد جهانی |
+| ⚙️ موتور ارجاع | فرم ارجاع واجد شرایط ۳۰ ثانیه‌ای، ردیابی ۴ وضعیتی (ثبت→تماس→جلسه→قرارداد)، TYFCB و تراز فصل |
+| 🧑‍💼 پورتال عضو | پروفایل GAINS، مسیر هفت‌گام ورود، چراغ فعالیت (سبز/زرد/قرمز)، PWA + نوتیفیکیشن |
+| 🎓 آکادمی | مسیر چهار سطحی از مهمان تا اتصال‌گر ارشد + MSP |
+| 📖 پایگاه دانش | مقالهٔ جامع دوزبانه هر **شنبه، دوشنبه و چهارشنبه ساعت ۰۸:۰۰** — انتشار کاملاً خودکار |
+| 🗺 صفر تا صد | نقشهٔ کامل راه‌اندازی فصل + **۷ صفحهٔ اختصاصی گام‌ها** با چک‌لیست و FAQ |
+| 🌍 رشد منطقه‌ای | برنامهٔ National Director — دوزبانه + نسخهٔ عربی و ترکی |
+| 🌐 دوزبانه | toggle فارسی/انگلیسی روی همهٔ صفحات و مقالات + تبدیل خودکار اعداد |
+| 📡 GEO/AIO | llms.txt و llms-full.txt، hreflang سه‌گانه، HowTo/FAQ/Event JSON-LD، sitemap پویا |
 
-```text
-├── index.html            # صفحهٔ اصلی — دو زبانه (fa/en)، دو تم (تیره/روشن)
-├── knowledge.html        # پایگاه دانش — سری مقالات هفتگی B2B
-├── admin.html            # پنل CRM ادمین (رمز SHA-256 محلی — عمومی نیست)
-├── robots.txt            # دوستانه با جست‌وجوگرها و ربات‌های AI
-├── sitemap.xml           # نقشهٔ سایت
-├── llms.txt              # راهنمای مدل‌های زبانی (استاندارد GEO)
-├── manifest.json         # PWA-lite
-├── favicon.svg / *.png   # آیکون‌ها (SVG + PNG fallback)
-├── og-image.png          # تصویر اشتراک‌گذاری 1200×630
-├── logo/                 # بستهٔ کامل لوگو (SVG وکتور + PNG)
-└── scripts/              # تولید لوگو (HarfBuzz) و استقرار
+## 🏗 معماری و ساختار ریپو
+
+```
+github-repo/
+├── generator/              ← موتور تولید سایت (Python، بدون وابستگی سنگین)
+│   ├── build_site.py       ← نقطهٔ ورود: SITE_OUT=<dir> python generator/build_site.py
+│   ├── site_lib.py         ← head/فوتر/هدر/CSS/app.js/JSON-LD + SITE_VER (بامپ با هر ریلیز!)
+│   ├── articles_reg.py     ← رجیستری مقالات + تقویم انتشار (شنبه/دوشنبه/چهارشنبه ۰۸:۰۰ تهران)
+│   ├── article_lib.py      ← قالب مقاله: hero، TL;DR، FAQ JSON-LD، امتیازدهی، بک‌لینک
+│   ├── site_pages*.py      ← صفحات ایستا (about، regional، zero-to-hundred، گام‌های ۷گانه، updates و…)
+│   ├── fa_text.py          ← پاک‌سازی متن فارسی + آدیت لاتین‌های خام
+│   └── sw.js               ← Service Worker (PWA) — نسخهٔ CACHE باید با SITE_VER بامپ شود
+├── assets/                 ← خروجی build (style.css، app.js، تصاویر واترمارک‌خورده)
+├── logo/                   ← هویت بصری (mark رنگی + mark سفید برای دارک‌مود)
+├── docs/                   ← بیزینس پلن و مارکتینگ پلن (دانلودی)
+└── .github/workflows/      ← CI: انتشار خودکار مقالات + دیپلوی
 ```
 
-## 🚀 اجرا و استقرار
+**خروجی build** مستقیماً در ریشهٔ ریپو نوشته می‌شود و همان است که روی Cloudflare Pages سرو می‌شود.
 
-هیچ مرحلهٔ build و وابستگی‌ای وجود ندارد — کافی است فایل‌ها را باز کنید:
+## 📅 انتشار خودکار مقالات
+
+- کادنس: **شنبه / دوشنبه / چهارشنبه — ۰۸:۰۰ تهران** (هر بار یک مقالهٔ جامع، کامل و مرتبط با هم‌افزا)
+- `.github/workflows/publish.yml` روزانه ۰۴:۳۵ UTC (۰۸:۰۵ تهران) اجرا می‌شود؛ ژنراتور خودش تصمیم می‌گیرد چه مقاله‌ای «سررسیده» است؛ خروجی به ریشهٔ ریپو sync و کامیت می‌شود (`auto: publish scheduled articles`) و این کامیت دیپلوی را فعال می‌کند.
+- مقالات زمان‌بندی‌شده در سایت با برچسب ⏳ و تاریخ شمسی نمایش داده می‌شوند تا لحظهٔ انتشار.
+
+## 🔖 نسخه‌گذاری و کش — قانون طلایی
+
+1. با هر تغییر در CSS/JS/PWA: در `generator/site_lib.py` مقدار `SITE_VER` را بامپ کن (`?v=` روی style.css و app.js و لوگوها می‌نشیند).
+2. اگر فایل‌های precache در `generator/sw.js` تغییر می‌کنند، `var CACHE` را هم بامپ کن — وگرنه کاربرانِ بازگشتی نسخهٔ کهنه می‌گیرند.
+3. کلاس‌های جدید را با نام‌های منحصربه‌فرد بساز (تجربهٔ ما: `.lg-c` قبلاً در CSS بود و تداخل ساخت!).
+
+## 🧪 تست‌های پیش از پوش
 
 ```bash
-# استقرار روی Cloudflare Pages
-npm i wrangler
-wrangler pages deploy . --project-name=hamafza --branch=main
+# بیلد کامل (خروجی → ریشهٔ ریپو)
+SITE_OUT=$PWD python3 generator/build_site.py
+
+# آدیت‌ها
+python3 scripts/latin_leak_check2.py $PWD   # لاتین‌های خام در متن فارسی
+python3 scripts/site_audit.py $PWD          # لینک‌های شکسته، تصاویر، سئو
+node --check assets/app.js                  # سینتکس JS
 ```
 
-استقرار خودکار با هر push روی `main` از طریق [GitHub Actions](.github/workflows/deploy.yml) انجام می‌شود
-(باگت‌های لازم: `CLOUDFLARE_API_TOKEN` و `CLOUDFLARE_ACCOUNT_ID`).
+بعد از هر دیپلوی با مرورگر سربر: toggle زبان (EN باید همهٔ کارت‌های پایگاه دانش را نشان دهد)، فیلتر تگ، تم دارک/لایت و لوگوی هر دو تم.
 
-## 🔍 SEO + GEO
+## 🌐 دیپلوی
 
-- **Schema.org JSON-LD:** `Organization` · `WebSite` · `FAQPage` · `Article` · `BreadcrumbList` · `Person`
-- **Open Graph + Twitter Cards** کامل با تصویر اختصاصی و `og:locale` دوزبانه
-- **GEO (Generative Engine Optimization):** `llms.txt` + `robots.txt` باز برای `GPTBot`، `OAI-SearchBot`، `ClaudeBot`، `PerplexityBot`، `Google-Extended` و ۱۲ ربات AI دیگر — تا ChatGPT و Perplexity هم‌افزا را در پاسخ‌ها ذکر کنند
-- **E-E-A-T:** نویسندهٔ شفاف ([امیر متفکر](https://amirmotefaker.ir)) با لینک، تاریخ انتشار و ساختار مقالهٔ استاندارد
+- **Cloudflare Pages** — پروژهٔ `hamafza`، برنچ `main`، دامنهٔ اختصاصی `businesslink.ir`.
+- دیپلوی دستی: `npx wrangler pages deploy . --project-name=hamafza --branch=main`
+- CI در `.github/workflows/deploy.yml` نیز روی هر پوش اجرا می‌شود (توکن در GitHub Secrets).
 
-## 📌 نقشهٔ راه
+## 📈 تاریخچهٔ نسخه‌ها
 
-- [x] نسخهٔ ۱.۰ — سایت دوزبانه + پایگاه دانش + پنل CRM + استقرار روی دامنهٔ اختصاصی
-- [ ] مقالات هفتگی پایگاه دانش (هر هفته ۱ مقالهٔ جدید)
-- [ ] سیستم اعتبارسنجی رسمی اعضا (ماه ۶)
-- [ ] اشتراک حرفه‌ای (ماه ۶)
-- [ ] اولین معرفی منجر به قرارداد واقعی (هدف: کمتر از ۶۰ روز پس از راه‌اندازی)
+تاریخچهٔ کامل و با تاریخ همهٔ تغییرات — از **۵ فروردین ۱۴۰۴** (تولد ایده) تا امروز — در صفحهٔ [به‌روزرسانی‌ها](https://businesslink.ir/updates.html) نگهداری می‌شود (دیتا: `generator/site_pages20.py` — برای افزودن نسخهٔ جدید، فقط یک dict به `RELEASES` اضافه کنید).
 
-## 🤝 مشارکت
+## 📜 هویت
 
-این ریپوی رسمی و عمومی است؛ برای پیشنهاد همکاری، فرصت تجاری یا مشارکت در محتوا از طریق [سایت](https://businesslink.ir#contact) یا [تلگرام](https://t.me/AmirMotefaker) در تماس باشید.
+- لوگوی رسمی: `logo/logo-mark-512.png` (روی زمینهٔ روشن) و `logo/logo-mark-white-512.png` (روی زمینهٔ تیره)
+- کیت رسانه‌ای: [businesslink.ir/media.html](https://businesslink.ir/media.html)
+- بنیان‌گذار: [امیر متفکر](https://amirmotefaker.ir)
+- ساخته شده با ❤️ برای شبکه‌سازی ایران
 
----
-
-<div align="center">
-
-ساخته شده با ❤️ برای ایران توسط [**امیر متفکر**](https://amirmotefaker.ir)
-
-</div>
-
-</div>
+<div align="center"><sub>© ۱۴۰۵ هم‌افزا — BusinessLink.ir · MIT برای کد، محتوا تمام‌حقوق‌محفوظ</sub></div>
