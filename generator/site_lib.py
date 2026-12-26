@@ -825,7 +825,7 @@ def nav(path):
             parts.append(f'<div class="nav-item"><button class="nav-drop" type="button" data-en="{en}">{title} <i>▾</i></button><div class="dropdown">{items}</div></div>')
     links = ''.join(parts)
     return f'''<nav><div class="nav-in">
-<a class="logo" href="index.html" aria-label="هم‌افزا — صفحهٔ اصلی"><img class="lg-w" src="/logo/logo-mark-white-192.png" alt="لوگوی هم‌افزا" width="38" height="38"><img class="lg-c" src="/logo/logo-mark-192.png" alt="لوگوی هم‌افزا" width="38" height="38"><span data-en="HamAfza">هم‌افزا</span></a>
+<a class="logo" href="index.html" aria-label="هم‌افزا — صفحهٔ اصلی"><img class="lg-w" src="/logo/logo-mark-white-192.png?v={SITE_VER}" alt="لوگوی هم‌افزا" width="38" height="38"><img class="lg-c" src="/logo/logo-mark-192.png?v={SITE_VER}" alt="لوگوی هم‌افزا" width="38" height="38"><span data-en="HamAfza">هم‌افزا</span></a>
 <div class="nav-links" id="navLinks">{links}</div>
 <div class="nav-cta">
 <button class="theme-btn" id="themeBtn" aria-label="تغییر تم">🌙</button>
@@ -847,7 +847,7 @@ def footer():
 <div class="container">
 <div class="foot-grid">
 <div class="foot-brand">
-<a class="logo" href="index.html" aria-label="هم‌افزا — صفحهٔ اصلی"><img class="lg-w" src="/logo/logo-mark-white-192.png" alt="لوگوی هم‌افزا" width="40" height="40"><img class="lg-c" src="/logo/logo-mark-192.png" alt="لوگوی هم‌افزا" width="40" height="40"><span data-en="HamAfza">هم‌افزا</span></a>
+<a class="logo" href="index.html" aria-label="هم‌افزا — صفحهٔ اصلی"><img class="lg-w" src="/logo/logo-mark-white-192.png?v={SITE_VER}" alt="لوگوی هم‌افزا" width="40" height="40"><img class="lg-c" src="/logo/logo-mark-192.png?v={SITE_VER}" alt="لوگوی هم‌افزا" width="40" height="40"><span data-en="HamAfza">هم‌افزا</span></a>
 <p data-en="Iran\'s largest networking organization in the making — weekly referral chapters, structured opportunities and follow-up until a real outcome.">بزرگ‌ترین سازمان شبکه‌سازی در حال ساختِ ایران — فصل‌های هفتگی ارجاع، فرصت‌های ساختارمند و پیگیری تا نتیجهٔ واقعی.</p>
 <div class="foot-social">
 <a href="https://t.me/AmirMotefaker" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.5.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.5 13.2l-4.4-1.4c-1-.3-1-1 .2-1.4L20.4 3.1c.8-.3 1.7.2 1.5 1.5z"/></svg></a>
