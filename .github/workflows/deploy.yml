@@ -12,26 +12,30 @@ jobs:
       contents: read
       deployments: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Deploy to Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -o pipefail
-          echo "--- whoami (token check) ---"
-          if ! npx -y wrangler@latest whoami > /tmp/whoami.txt 2>&1; then
-            echo "::error::CF-AUTH-FAILED: wrangler whoami failed => CLOUDFLARE_API_TOKEN missing/expired/invalid"
-            sed -E 's/[A-Za-z0-9._-]{28,}/[REDACTED]/g' /tmp/whoami.txt | tail -5 || true
+          echo "--- secret sanity (no value printed) ---"
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN is EMPTY — set it in Settings → Secrets and variables → Actions"
             exit 1
           fi
-          sed -E 's/[A-Za-z0-9._-]{28,}/[REDACTED]/g' /tmp/whoami.txt | head -12
-          echo "--- pages deploy ---"
+          echo "token length: ${#CLOUDFLARE_API_TOKEN} (value hidden)"
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::CLOUDFLARE_ACCOUNT_ID is EMPTY — set it in Settings → Secrets and variables → Actions"
+            exit 1
+          fi
+          echo "account id length: ${#CLOUDFLARE_ACCOUNT_ID} (value hidden)"
+          echo "--- pages deploy (direct — whoami is unreliable for scoped tokens) ---"
           if ! npx -y wrangler@latest pages deploy . --project-name=hamafza --branch=main --commit-dirty=true > /tmp/deploy.txt 2>&1; then
-            echo "::error::CF-DEPLOY-FAILED: wrangler pages deploy exited nonzero"
-            grep -iE 'error|✖|failed' /tmp/deploy.txt | head -3 | cut -c1-200 | while IFS= read -r line; do echo "::error::$line"; done
+            echo "::error::CF-DEPLOY-FAILED: wrangler pages deploy exited nonzero (token invalid/expired or permission missing)"
+            grep -iE 'error|✖|failed|invalid|expired|10000|9109' /tmp/deploy.txt | head -5 | cut -c1-200 | while IFS= read -r line; do echo "::error::$line"; done
             echo '--- last lines ---'
-            sed -E 's/[A-Za-z0-9._-]{28,}/[REDACTED]/g' /tmp/deploy.txt | tail -8
+            sed -E 's/[A-Za-z0-9._-]{28,}/[REDACTED]/g' /tmp/deploy.txt | tail -10
             exit 1
           fi
           echo "DEPLOY-OK"
