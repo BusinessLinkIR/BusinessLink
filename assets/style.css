@@ -204,6 +204,8 @@ footer{border-top:1px solid var(--line);padding:clamp(36px,6vw,60px) 0 28px;back
 .art-fig img{width:100%;border-radius:16px;border:1px solid var(--line)}
 .art-fig figcaption{color:var(--dim);font-size:.85rem;margin-top:10px;text-align:center}
 .art-chart{width:100%;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:14px}
+/* v2.21.0 — chart text is theme-adaptive: any SVG text without an explicit fill follows --txt */
+.art-chart text:not([fill]){fill:var(--txt)}
 .art-info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
 .art-info{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:18px 16px;text-align:center}
 .art-info b{display:block;font-size:1.9rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -433,10 +435,11 @@ html[dir="ltr"] .price .pbadge{transform:translateX(-50%)}
 .report-sheet h3{color:#0a2540;margin:20px 0 8px;font-size:1rem}
 .report-sheet p{color:#333;margin:2px 0}
 .report-sheet .rep-meta{font-size:.8rem;color:#666!important}
-.rep-table{width:100%;border-collapse:collapse;margin-top:16px;background:#fff!important}
-.rep-table td{background:#fff!important}
-.rep-table th,.rep-table td{border:1px solid #cbd5e1!important;padding:8px 10px;font-size:.85rem;color:#111!important}
-.rep-table th{background:#f1f5f9;color:#0a2540!important}
+.rep-table{width:100%;border-collapse:collapse;margin-top:16px;background:var(--surface)!important}
+.rep-table td{background:var(--surface)!important;color:var(--txt)!important}
+.rep-table th,.rep-table td{border:1px solid var(--line2)!important;padding:8px 10px;font-size:.85rem;color:var(--txt)!important}
+.rep-table th{background:var(--surface2);color:var(--txt)!important}
+@media print{.rep-table,.rep-table td{background:#fff!important;color:#111!important}.rep-table th{background:#f1f5f9;color:#0a2540!important}.rep-table th,.rep-table td{border:1px solid #cbd5e1!important}}
 .report-sheet ul{margin:8px 0 0;padding-inline-start:20px}
 .report-sheet li{color:#333;font-size:.85rem;margin:4px 0}
 .report-sheet .rep-foot{margin-top:18px;font-size:.75rem;color:#666!important;border-top:1px solid #e2e8f0;padding-top:10px}
@@ -539,6 +542,11 @@ html[dir="ltr"] .price .pbadge{transform:translateX(-50%)}
 .art-fig{position:relative}
 .fig-wm::after{content:"BusinessLink.ir";position:absolute;bottom:8px;right:12px;font-size:.68rem;font-weight:800;letter-spacing:.01em;color:#85ced1;opacity:.8;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.35)}
 [data-theme="light"] .art-fig::after,[data-theme="light"] .fig-wm::after{opacity:.95}
+[data-theme="light"] .fig-wm::after{color:#177E8A;text-shadow:none}
+/* v2.21.0 — universal watermark wrapper for content images (dark & light safe) */
+.wm{position:relative;display:block;line-height:0}
+.wm::after{content:"BusinessLink.ir";position:absolute;bottom:8px;right:12px;font-size:.68rem;font-weight:800;letter-spacing:.01em;color:#85ced1;opacity:.85;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+[data-theme="light"] .wm::after{color:#177E8A;text-shadow:none;opacity:.95}
 /* killer stats band */
 
 .kill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 10px}

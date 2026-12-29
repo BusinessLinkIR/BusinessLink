@@ -62,12 +62,12 @@ BUFFETT_BODY = '''
 <text x="66" y="155" font-size="13" text-anchor="end" opacity=".7">۱۰٪</text>
 <text x="66" y="65" font-size="13" text-anchor="end" opacity=".7">۲۰٪</text>
 <rect x="150" y="118" width="130" height="122" rx="10" fill="#4FA8F8" opacity=".92"/>
-<text x="215" y="106" font-size="17" font-weight="800" text-anchor="middle" fill="#4FA8F8">۱۰٫۴٪</text>
+<text x="215" y="142" font-size="17" font-weight="800" text-anchor="middle" fill="#0A1628">۱۰٫۴٪</text>
 <text x="215" y="266" font-size="14" text-anchor="middle" opacity=".8">S&amp;P 500 (با سود تقسیم)</text>
 <rect x="380" y="52" width="130" height="188" rx="10" fill="#85ced1"/>
-<text x="445" y="40" font-size="17" font-weight="800" text-anchor="middle" fill="#85ced1">≈۲۰٪</text>
+<text x="445" y="76" font-size="17" font-weight="800" text-anchor="middle" fill="#0A1628">≈۲۰٪</text>
 <text x="445" y="266" font-size="14" text-anchor="middle" opacity=".8">برکشایر هاتاوی</text>
-<text x="320" y="292" font-size="12.5" text-anchor="middle" opacity=".55">بازده مرکب سالانهٔ ۱۹۶۵–۲۰۲۴ — منبع: نامه‌های سالانهٔ برکشایر</text>
+<text x="320" y="292" font-size="12.5" text-anchor="middle" opacity=".72">بازده مرکب سالانهٔ ۱۹۶۵–۲۰۲۴ — منبع: نامه‌های سالانهٔ برکشایر</text>
 </svg>
 </figure>
 
@@ -202,7 +202,7 @@ ARTICLE1_BODY = '''
 <rect x="80" y="188" width="60" height="52" rx="12" fill="#8B7CF8" opacity=".92"/>
 <text x="110" y="219" font-size="13.5" font-weight="700" text-anchor="middle" fill="#0A0A1F">۵ دقیقه</text>
 <text x="148" y="219" font-size="13" opacity=".8">· اعلان چراغ‌های فرصت</text>
-<text x="80" y="268" font-size="12.5" opacity=".55">پیگیری ارجاع‌ها خارج از جلسه ثبت و گزارش می‌شود (دفتر ارجاع).</text>
+<text x="80" y="268" font-size="12.5" opacity=".72">پیگیری ارجاع‌ها خارج از جلسه ثبت و گزارش می‌شود (دفتر ارجاع).</text>
 </svg>
 </figure>
 

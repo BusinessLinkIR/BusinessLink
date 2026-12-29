@@ -59,12 +59,12 @@ def body_02():
 <text x="320" y="30" font-size="15" font-weight="800" text-anchor="middle" opacity=".9">ارزش عمر مشتری (پایه: مشتری تبلیغاتی = ۱۰۰)</text>
 <line x1="90" y1="250" x2="590" y2="250" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
 <rect x="140" y="205" width="140" height="45" rx="10" fill="#8B7CF8" opacity=".92"/>
-<text x="210" y="193" font-size="16" font-weight="800" text-anchor="middle" fill="#8B7CF8">۱۰۰</text>
+<text x="210" y="231" font-size="16" font-weight="800" text-anchor="middle" fill="#0A1628">۱۰۰</text>
 <text x="210" y="274" font-size="13.5" text-anchor="middle" opacity=".8">مشتریِ تبلیغاتی</text>
 <rect x="390" y="170" width="140" height="80" rx="10" fill="#85ced1"/>
-<text x="460" y="158" font-size="16" font-weight="800" text-anchor="middle" fill="#85ced1">۱۱۶–۱۲۵</text>
+<text x="460" y="196" font-size="16" font-weight="800" text-anchor="middle" fill="#0A1628">۱۱۶–۱۲۵</text>
 <text x="460" y="274" font-size="13.5" text-anchor="middle" opacity=".8">مشتریِ معرفی‌شده</text>
-<text x="320" y="305" font-size="12.5" text-anchor="middle" opacity=".55">مطالعهٔ هاروارد بیزینس ریویو، ۲۰۱۱ — بیش از ۱۰ هزار مشتری: +۱۶٪ ارزش و نرخ ریزش کمتر</text>
+<text x="320" y="305" font-size="12.5" text-anchor="middle" opacity=".72">مطالعهٔ هاروارد بیزینس ریویو، ۲۰۱۱ — بیش از ۱۰ هزار مشتری: +۱۶٪ ارزش و نرخ ریزش کمتر</text>
 </svg>
 </figure>
 
@@ -86,7 +86,7 @@ def body_02():
 <polyline points="80,250 200,208 320,166 440,124 560,82" fill="none" stroke="#4FA8F8" stroke-width="5" stroke-linecap="round"/>
 {"".join(f'<circle cx="{x}" cy="{y}" r="7" fill="#4FA8F8"/><text x="{x}" y="{y-16}" font-size="12.5" font-weight="700" text-anchor="middle" fill="#4FA8F8">{t}</text>' for x,y,t in [(80,250,'۲۵'),(200,208,'۱۰۰'),(320,166,'۱۷۵'),(440,124,'۲۵۰'),(560,82,'۳۰۰')])}
 {"".join(f'<text x="{x}" y="282" font-size="12.5" text-anchor="middle" opacity=".7">{m}</text>' for x,m in [(80,'فروردین'),(200,'خرداد'),(320,'شهریور'),(440,'آذر'),(560,'اسفند')])}
-<text x="320" y="310" font-size="12.5" text-anchor="middle" opacity=".55">هر عضو: ۱۲ گفتگوی ۱-۲-۱ در سال + ارجاع فصلی — تقریب خطی برای مدل نمایشی</text>
+<text x="320" y="310" font-size="12.5" text-anchor="middle" opacity=".72">هر عضو: ۱۲ گفتگوی ۱-۲-۱ در سال + ارجاع فصلی — تقریب خطی برای مدل نمایشی</text>
 </svg>
 </figure>
 
@@ -160,11 +160,14 @@ def body_03():
 <circle r="95" fill="none" stroke="#8B7CF8" stroke-width="34" stroke-dasharray="0 398" transform="rotate(0)" opacity="0"/>
 <circle r="95" fill="none" stroke="#8B7CF8" stroke-width="34" stroke-dasharray="199 398" transform="rotate(180)" stroke-opacity=".9"/>
 </g>
+<text x="292" y="137" font-size="13.5" font-weight="800" text-anchor="middle" fill="#0A1628">۲۰′</text>
+<text x="128" y="232" font-size="13.5" font-weight="800" text-anchor="middle" fill="#0A1628">۲۰′</text>
+<text x="162" y="103" font-size="13.5" font-weight="800" text-anchor="middle" fill="#0A1628">۲۰′</text>
 <text x="210" y="188" font-size="24" font-weight="900" text-anchor="middle">۶۰′</text>
 <circle cx="505" cy="105" r="8" fill="#85ced1"/><text x="520" y="110" font-size="13.5" opacity=".9">۲۰ دقیقه · GAINS او</text>
 <circle cx="505" cy="145" r="8" fill="#8B7CF8"/><text x="520" y="150" font-size="13.5" opacity=".9">۲۰ دقیقه · GAINS شما</text>
 <circle cx="505" cy="185" r="8" fill="#4FA8F8"/><text x="520" y="190" font-size="13.5" opacity=".9">۲۰ دقیقه · نقشهٔ بده-بگیر + پیگیری</text>
-<text x="320" y="315" font-size="12.5" text-anchor="middle" opacity=".55">دو سوم وقت برای شنیدن؛ ثلث آخر برای تبدیل شنیده‌ها به ارجاع</text>
+<text x="320" y="315" font-size="12.5" text-anchor="middle" opacity=".72">دو سوم وقت برای شنیدن؛ ثلث آخر برای تبدیل شنیده‌ها به ارجاع</text>
 </svg>
 </figure>
 
@@ -246,6 +249,10 @@ def body_04():
 <circle r="98" fill="none" stroke="#8B7CF8" stroke-width="36" stroke-dasharray="123.15 615.75" transform="rotate(144)"/>
 <circle r="98" fill="none" stroke="#F8B84F" stroke-width="36" stroke-dasharray="92.4 615.75" transform="rotate(216)"/>
 </g>
+<text x="293" y="165" font-size="14" font-weight="800" text-anchor="middle" fill="#0A1628">۴۰٪</text>
+<text x="185" y="292" font-size="14" font-weight="800" text-anchor="middle" fill="#0A1628">۲۵٪</text>
+<text x="102" y="195" font-size="14" font-weight="800" text-anchor="middle" fill="#0A1628">۲۰٪</text>
+<text x="155" y="108" font-size="14" font-weight="800" text-anchor="middle" fill="#0A1628">۱۵٪</text>
 <text x="200" y="197" font-size="22" font-weight="900" text-anchor="middle">۱۰۰٪</text>
 <g font-size="13.5" opacity=".92">
 <circle cx="420" cy="110" r="8" fill="#85ced1"/><text x="435" y="115">۴۰٪ · آموزش و روش</text>
@@ -253,7 +260,7 @@ def body_04():
 <circle cx="420" cy="180" r="8" fill="#8B7CF8"/><text x="435" y="185">۲۰٪ · معرفی دیگران (شبکه‌سازی)</text>
 <circle cx="420" cy="215" r="8" fill="#F8B84F"/><text x="435" y="220">۱۵٪ · پیشنهاد مستقیم</text>
 </g>
-<text x="320" y="312" font-size="12.5" text-anchor="middle" opacity=".55">الگوی پیشنهادی هم‌افزا برای مدیران کم‌وقت — قابل اعمال در هر پلتفرم</text>
+<text x="320" y="312" font-size="12.5" text-anchor="middle" opacity=".72">الگوی پیشنهادی هم‌افزا برای مدیران کم‌وقت — قابل اعمال در هر پلتفرم</text>
 </svg>
 </figure>
 
@@ -328,16 +335,16 @@ def body_05():
 <g transform="translate(0,60)" font-size="13.5" opacity=".95">
 <text x="150" y="30" text-anchor="end">همهٔ کارکنان جهان</text>
 <rect x="160" y="14" width="360" height="30" rx="7" fill="#85ced1" opacity=".9"/>
-<text x="532" y="35" font-weight="800">۲۰٪</text>
+<text x="340" y="35" font-size="15" font-weight="800" text-anchor="middle" fill="#0A1628">۲۰٪</text>
 <text x="150" y="95" text-anchor="end">کار ترکیبی</text>
 <rect x="160" y="79" width="378" height="30" rx="7" fill="#4FA8F8" opacity=".9"/>
-<text x="550" y="100" font-weight="800">۲۱٪</text>
+<text x="349" y="100" font-size="15" font-weight="800" text-anchor="middle" fill="#0A1628">۲۱٪</text>
 <text x="150" y="160" text-anchor="end">دورکاری کامل</text>
 <rect x="160" y="144" width="450" height="30" rx="7" fill="#F8B84F" opacity=".9"/>
-<text x="530" y="165" font-weight="800">۲۵٪</text>
+<text x="385" y="165" font-size="15" font-weight="800" text-anchor="middle" fill="#0A1628">۲۵٪</text>
 </g>
-<text x="320" y="252" font-size="12.5" text-anchor="middle" opacity=".55">۱ از هر ۵ کارمند در یک روز عادی احساس تنهایی می‌کند — Gallup ۲۰۲۵</text>
-<text x="320" y="280" font-size="12.5" text-anchor="middle" opacity=".55">هرچه تماس انسانی کمتر، تنهایی بیشتر — و خط ارجاع ضعیف‌تر</text>
+<text x="320" y="252" font-size="12.5" text-anchor="middle" opacity=".72">۱ از هر ۵ کارمند در یک روز عادی احساس تنهایی می‌کند — Gallup ۲۰۲۵</text>
+<text x="320" y="280" font-size="12.5" text-anchor="middle" opacity=".72">هرچه تماس انسانی کمتر، تنهایی بیشتر — و خط ارجاع ضعیف‌تر</text>
 </svg>
 </figure>
 
@@ -413,16 +420,16 @@ def body_06():
 <g transform="translate(0,60)" font-size="13.5" opacity=".95">
 <text x="150" y="30" text-anchor="end">خیلی راضی از مدیر حساب</text>
 <rect x="160" y="14" width="380" height="30" rx="7" fill="#43D9A3" opacity=".9"/>
-<text x="552" y="35" font-weight="800">۴۰٪</text>
+<text x="350" y="35" font-size="15" font-weight="800" text-anchor="middle" fill="#0A1628">۴۰٪</text>
 <text x="150" y="95" text-anchor="end">کل مشتریان B2B</text>
 <rect x="160" y="79" width="275" height="30" rx="7" fill="#4FA8F8" opacity=".9"/>
-<text x="447" y="100" font-weight="800">۲۹٪</text>
+<text x="298" y="100" font-size="15" font-weight="800" text-anchor="middle" fill="#0A1628">۲۹٪</text>
 <text x="150" y="160" text-anchor="end">بدون رضایت کامل</text>
 <rect x="160" y="144" width="124" height="30" rx="7" fill="#E5626E" opacity=".9"/>
-<text x="296" y="165" font-weight="800">۱۳٪</text>
+<text x="222" y="165" font-size="15" font-weight="800" text-anchor="middle" fill="#0A1628">۱۳٪</text>
 </g>
-<text x="320" y="252" font-size="12.5" text-anchor="middle" opacity=".55">فقط ۲۹٪ مشتریان B2B کاملاً درگیرند و ۷۱٪ در معرض ریزش‌اند — Gallup</text>
-<text x="320" y="280" font-size="12.5" text-anchor="middle" opacity=".55">رضایتِ بالا، تضمینِ درگیری نیست — ۶۰٪ خیلی‌راضی‌ها هم درگیر نیستند</text>
+<text x="320" y="252" font-size="12.5" text-anchor="middle" opacity=".72">فقط ۲۹٪ مشتریان B2B کاملاً درگیرند و ۷۱٪ در معرض ریزش‌اند — Gallup</text>
+<text x="320" y="280" font-size="12.5" text-anchor="middle" opacity=".72">رضایتِ بالا، تضمینِ درگیری نیست — ۶۰٪ خیلی‌راضی‌ها هم درگیر نیستند</text>
 </svg>
 </figure>
 
@@ -468,8 +475,8 @@ def body_06():
 <path d="M 168 98 L 144 98" stroke="#85ced1" stroke-width="2.5" fill="none" marker-end="url(#arw)"/>
 </g>
 <defs><marker id="arw" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#85ced1"/></marker></defs>
-<text x="320" y="182" font-size="12.5" text-anchor="middle" opacity=".55">مشتریِ درگیر، ۲۳٪ پریمیوم می‌سازد و اولین معرفی‌کنندهٔ شما می‌شود</text>
-<text x="320" y="206" font-size="12.5" text-anchor="middle" opacity=".55">بینِ جلسات است که درگیری ساخته می‌شود — نه در جلسهٔ تحویل</text>
+<text x="320" y="182" font-size="12.5" text-anchor="middle" opacity=".72">مشتریِ درگیر، ۲۳٪ پریمیوم می‌سازد و اولین معرفی‌کنندهٔ شما می‌شود</text>
+<text x="320" y="206" font-size="12.5" text-anchor="middle" opacity=".72">بینِ جلسات است که درگیری ساخته می‌شود — نه در جلسهٔ تحویل</text>
 </svg>
 </figure>
 

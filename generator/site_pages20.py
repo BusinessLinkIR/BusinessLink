@@ -6,6 +6,19 @@
 # tag: platform | content | chapter | brand | growth
 RELEASES = [
  dict(y='1405', date_fa='۸ دی ۱۴۰۵', date_en='Dec 29, 2026', tag='platform',
+      title_fa='نسخهٔ ۲٫۲۱ — خوانایی کامل در دارک‌مود: اعداد داخل میله‌ها، واترمارک یکپارچه و صفحهٔ اختصاصی کوکی',
+      title_en='v2.21 — full dark-mode readability: numbers inside bars, a unified watermark and a dedicated cookie page',
+      sum_fa='همهٔ نمودارها و جداول سایت برای هر دو تم بازطراحی شدند: اعداد روی خودِ میله‌ها نشستند (خوانا در دارک و لایت)، متن نمودارها رنگ تطبیقی با تم گرفت، نویسهٔ ناقص «Bu» حذف شد و واترمارک BusinessLink.ir روی همهٔ تصاویر محتوا یکدست شد. صفحهٔ اختصاصی سیاست کوکی، شمارهٔ تماس دوزبانه در فوتر و متن تازهٔ خبرنامه هم اضافه شد.',
+      sum_en='Every chart and table now works in both themes: value numbers sit inside their bars (readable in dark and light), chart text follows the theme color, the clipped «Bu» artifact is gone and the BusinessLink.ir watermark covers all content images. A dedicated cookie-policy page, a bilingual phone number and the new newsletter line complete the release.',
+      bullets=[
+        ('اعداد همهٔ نمودارهای میله‌ای (۱۲ نمودار در ۱۲ صفحه) داخل خودِ میله‌ها، وسط‌چین و با جوهر تیرهٔ پرکنتراست قرار گرفت — دیگر عددی بیرون از میله شناور نیست و در دارک‌مود ناپدید نمی‌شود', 'All bar-chart values (12 charts across 12 pages) are now centered inside their bars in high-contrast ink — no more numbers floating outside bars or vanishing in dark mode'),
+        ('رنگ متن‌های داخل نمودارهای SVG با متغیر تم (--txt) هم‌گام شد — عنوان‌ها، برچسب‌ها و یادداشت‌ها در دارک‌مود کاملاً خوانا؛ اعداد داخل دونات‌های گینز و برند شخصی هم روی خودِ حلقه نشست', 'SVG chart text now follows the theme variable (--txt) — titles, labels and captions are fully readable in dark mode; the GAINS and personal-branding donut rings now carry their numbers on the ring itself'),
+        ('نویسهٔ ناقص «Bu» حذف شد: واترمارک داخل SVGها که با برش راست‌به‌چپ فقط «Bu» دیده می‌شد برداشته شد و واترمارک BusinessLink.ir فقط از لایهٔ CSS با رنگ تطبیقی در هر دو تم می‌آید', 'The clipped «Bu» artifact is gone: the in-SVG watermark (RTL-clipped to «Bu») was removed and BusinessLink.ir now renders once via the CSS overlay with a theme-adaptive color'),
+        ('واترمارک BusinessLink.ir روی همهٔ تصاویر محتوا نشست — کارت‌های پایگاه دانش، گام‌های ساخت فصل، تصاویر مقالات و بندانگشتی‌های ویدیوها — و در دارک‌مود و تم روشن درست دیده می‌شود', 'BusinessLink.ir now watermarks all content images — knowledge cards, chapter steps, article images and video thumbnails — and displays correctly in both dark and light themes'),
+        ('جدول داشبورد رئیس فصل (rep-table) با متغیرهای تم بازنویسی شد — در دارک‌مود دیگر بلوک سفید نیست و در چاپ همچنان سفید می‌ماند', 'The president-dashboard table (rep-table) now uses theme variables — no more white block in dark mode, while printing still keeps it white'),
+        ('شمارهٔ تماس فوتر فارسی شد (+۹۸ ۹۱۲ ۷۸۹ ۳۶۴۴) و در حالت انگلیسی خودکار لاتین می‌شود؛ لینک «سیاست کوکی» فوتر به صفحهٔ اختصاصی cookies.html وصل شد؛ متن زیر «خبرنامهٔ هم‌افزا» دقیقاً یک جملهٔ رسمی است', 'The footer phone number is now Persian (+۹۸ ۹۱۲ ۷۸۹ ۳۶۴۴) and auto-converts to Latin in English mode; the footer cookie link points to the new cookies.html; the newsletter blurb is exactly one official sentence'),
+      ]),
+ dict(y='1405', date_fa='۸ دی ۱۴۰۵', date_en='Dec 29, 2026', tag='platform',
       title_fa='نسخهٔ ۲٫۲۰ — زنجیرهٔ انتشار مقالات تا ۳ بهمن تقویم شد + اتوماسیون Release',
       title_en='v2.20 — the article pipeline scheduled through Bahman 3 + release automation',
       sum_fa='مخزن پایگاه دانش از ۱۵ به ۲۳ مقاله رسید: هشت مقالهٔ جامع جدید با تاریخ دقیق روی تقویم شنبه/دوشنبه/چهارشنبه نشست، خرابی‌های متن (نویسه‌های غیرفارسی) ممیزی و رفع شد، آیکن زیرمنوی هدر در حالت انگلیسی هم می‌ماند و از این به بعد هر تگ نسخه، Release خودش را در گیت‌هاب می‌گیرد.',

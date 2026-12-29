@@ -38,8 +38,10 @@ def _src(ext, internal):
 
 def _svg_bar(title, rows, foot1, foot2):
     """rows: list of (label, pct, color) — one SVG bar chart, GEO-friendly text.
-    Overflow-proof layout: labels sit ABOVE their bars (centered), bar widths are
-    scaled to the max pct so nothing crosses the 640 viewBox, value sits at the tip."""
+    v2.21.0: value numbers sit INSIDE their bars (centered, dark ink on the colored
+    bar — readable in both dark and light themes), theme-adaptive text colors via
+    CSS (.art-chart text:not([fill])), and the watermark is rendered once by the
+    .fig-wm CSS overlay (no in-SVG watermark => no clipped «Bu» artifact)."""
     maxp = max(p for _, p, _ in rows)
     bars = ''
     y = 46
@@ -48,8 +50,8 @@ def _svg_bar(title, rows, foot1, foot2):
         bars += (f'<text x="320" y="{y+11}" font-size="13.5" text-anchor="middle" opacity=".85"'
                  f' direction="rtl">{label}</text>\n'
                  f'<rect x="40" y="{y+18}" width="{w}" height="26" rx="7" fill="{color}" opacity=".9"/>\n'
-                 f'<text x="54" y="{y+37}" font-size="14" font-weight="800" fill="#06121F"'
-                 f' opacity=".72">{pct}٪</text>\n')
+                 f'<text x="{40 + w // 2}" y="{y+37}" font-size="15" font-weight="800" fill="#0A1628"'
+                 f' text-anchor="middle" direction="rtl">{pct}٪</text>\n')
         y += 74
     h = y + 96
     return f'''<figure class="art-fig reveal fig-wm">
@@ -57,9 +59,8 @@ def _svg_bar(title, rows, foot1, foot2):
 <text x="320" y="26" font-size="15" font-weight="800" text-anchor="middle" opacity=".9">{title}</text>
 <g transform="translate(0,4)" font-size="13.5" opacity=".95">
 {bars}</g>
-<text x="320" y="{h-56}" font-size="12.5" text-anchor="middle" opacity=".55">{foot1}</text>
-<text x="320" y="{h-32}" font-size="12.5" text-anchor="middle" opacity=".55">{foot2}</text>
-<text x="628" y="{h-10}" font-size="10" text-anchor="end" opacity=".35">BusinessLink.ir</text>
+<text x="320" y="{h-56}" font-size="12.5" text-anchor="middle" opacity=".72">{foot1}</text>
+<text x="320" y="{h-32}" font-size="12.5" text-anchor="middle" opacity=".72">{foot2}</text>
 </svg></figure>'''
 
 

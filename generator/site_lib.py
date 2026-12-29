@@ -210,6 +210,8 @@ footer{border-top:1px solid var(--line);padding:clamp(36px,6vw,60px) 0 28px;back
 .art-fig img{width:100%;border-radius:16px;border:1px solid var(--line)}
 .art-fig figcaption{color:var(--dim);font-size:.85rem;margin-top:10px;text-align:center}
 .art-chart{width:100%;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:14px}
+/* v2.21.0 — chart text is theme-adaptive: any SVG text without an explicit fill follows --txt */
+.art-chart text:not([fill]){fill:var(--txt)}
 .art-info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
 .art-info{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:18px 16px;text-align:center}
 .art-info b{display:block;font-size:1.9rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -439,10 +441,11 @@ html[dir="ltr"] .price .pbadge{transform:translateX(-50%)}
 .report-sheet h3{color:#0a2540;margin:20px 0 8px;font-size:1rem}
 .report-sheet p{color:#333;margin:2px 0}
 .report-sheet .rep-meta{font-size:.8rem;color:#666!important}
-.rep-table{width:100%;border-collapse:collapse;margin-top:16px;background:#fff!important}
-.rep-table td{background:#fff!important}
-.rep-table th,.rep-table td{border:1px solid #cbd5e1!important;padding:8px 10px;font-size:.85rem;color:#111!important}
-.rep-table th{background:#f1f5f9;color:#0a2540!important}
+.rep-table{width:100%;border-collapse:collapse;margin-top:16px;background:var(--surface)!important}
+.rep-table td{background:var(--surface)!important;color:var(--txt)!important}
+.rep-table th,.rep-table td{border:1px solid var(--line2)!important;padding:8px 10px;font-size:.85rem;color:var(--txt)!important}
+.rep-table th{background:var(--surface2);color:var(--txt)!important}
+@media print{.rep-table,.rep-table td{background:#fff!important;color:#111!important}.rep-table th{background:#f1f5f9;color:#0a2540!important}.rep-table th,.rep-table td{border:1px solid #cbd5e1!important}}
 .report-sheet ul{margin:8px 0 0;padding-inline-start:20px}
 .report-sheet li{color:#333;font-size:.85rem;margin:4px 0}
 .report-sheet .rep-foot{margin-top:18px;font-size:.75rem;color:#666!important;border-top:1px solid #e2e8f0;padding-top:10px}
@@ -545,6 +548,11 @@ html[dir="ltr"] .price .pbadge{transform:translateX(-50%)}
 .art-fig{position:relative}
 .fig-wm::after{content:"BusinessLink.ir";position:absolute;bottom:8px;right:12px;font-size:.68rem;font-weight:800;letter-spacing:.01em;color:#85ced1;opacity:.8;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.35)}
 [data-theme="light"] .art-fig::after,[data-theme="light"] .fig-wm::after{opacity:.95}
+[data-theme="light"] .fig-wm::after{color:#177E8A;text-shadow:none}
+/* v2.21.0 — universal watermark wrapper for content images (dark & light safe) */
+.wm{position:relative;display:block;line-height:0}
+.wm::after{content:"BusinessLink.ir";position:absolute;bottom:8px;right:12px;font-size:.68rem;font-weight:800;letter-spacing:.01em;color:#85ced1;opacity:.85;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+[data-theme="light"] .wm::after{color:#177E8A;text-shadow:none;opacity:.95}
 /* killer stats band */
 
 .kill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 10px}
@@ -711,7 +719,7 @@ JS = '''
 })();
 '''
 
-SITE_VER = "2.20.0"  # bump on every release — asset cache-busting
+SITE_VER = "2.21.0"  # bump on every release — asset cache-busting
 
 def head(title_fa, desc_fa, path, ogtype='website', extra_jsonld=''):
     return f'''<meta charset="UTF-8">
@@ -864,7 +872,7 @@ def footer():
 <div class="foot-col"><h4 data-en="Membership">عضویت</h4>{col_join}</div>
 <div class="foot-col foot-contact">
 <h4 data-en="Contact">تماس</h4>
-<a href="tel:+989127893644" dir="ltr" style="font-family:var(--mono,monospace)">+98 912 789 3644</a>
+<a href="tel:+989127893644" dir="ltr" style="font-family:var(--mono,monospace)">+۹۸ ۹۱۲ ۷۸۹ ۳۶۴۴</a>
 <a href="mailto:hello@businesslink.ir" data-en="hello@businesslink.ir">hello@businesslink.ir</a>
 <span data-en="Tehran · Isfahan · Shiraz — and online chapters everywhere.">تهران · اصفهان · شیراز — و فصل‌های آنلاین در همه‌جا.</span>
 </div>
@@ -873,7 +881,7 @@ def footer():
 <div class="foot-news">
 <div>
 <h3 data-en="HamAfza Newsletter">خبرنامهٔ هم‌افزا</h3>
-<p data-en="Every Saturday, Monday &amp; Wednesday at 08:00 — one in-depth bilingual networking article. No spam, ever.">هر شنبه، دوشنبه و چهارشنبه ساعت ۰۸:۰۰ — یک مقالهٔ جامع دوزبانهٔ شبکه‌سازی. بدون اسپم.</p>
+<p data-en="Every Saturday, Monday &amp; Wednesday at 08:00 — one in-depth professional bilingual networking article.">هر شنبه، دوشنبه و چهارشنبه ساعت ۰۸:۰۰ ، یک مقالهٔ جامع حرفه‌ای دوزبانهٔ شبکه‌سازی.</p>
 </div>
 <form class="news-form" onsubmit="newsOK(event)">
 <input type="email" required data-en-ph="Your email address" placeholder="ایمیل شما">
@@ -885,7 +893,7 @@ def footer():
 <button id="installBtn" class="btn btn-ghost btn-sm" style="display:none" onclick="return doInstall()" data-en="📱 Install the app on your phone">📱 نصب اپ روی گوشی</button>
 <a href="privacy.html" data-en="Privacy Policy">سیاست حفظ حریم خصوصی</a>
 <a href="terms.html" data-en="Terms &amp; Conditions">قوانین و شرایط استفاده</a>
-<a href="privacy.html#cookies" data-en="Cookie Policy">سیاست کوکی</a>
+<a href="cookies.html" data-en="Cookie Policy">سیاست کوکی</a>
 <span style="opacity:.7" data-en="© 2026 HamAfza — BusinessLink.ir">© ۱۴۰۵ هم‌افزا — BusinessLink.ir</span>
 <span data-en-html="Built with <span style='color:#E5626E'>♥</span> for Iran's business networking by <a href='https://amirmotefaker.ir' target='_blank' rel='noopener' style='color:#E5626E;font-weight:800'>Amir Motefaker</a>">ساخته شده با <span style="color:#E5626E">❤️</span> برای شبکه‌سازی ایران توسط <a href="https://amirmotefaker.ir" target="_blank" rel="noopener" style="color:#E5626E;font-weight:800;text-decoration:underline;text-underline-offset:3px">امیر متفکر</a></span>
 </div></div>
@@ -917,11 +925,50 @@ PAGE_HERO = {
     'zero-to-hundred.html': 'hero-guide.jpg',
 }
 
+import re as _re
+
+# v2.21.0 — universal BusinessLink.ir watermark for content images
+_WM_SKIP = ('/logo/', 'favicon', 'og-image', 'amir', 'data:image', '.svg', 'gravatar', 'qrcode')
+
+def wm_images(html):
+    """Watermark every content image site-wide, once, in one place:
+    • <figure class="art-fig"> blocks that contain an <img> get fig-wm (CSS overlay watermark)
+    • every other content <img> is wrapped in <span class="wm"> (CSS overlay watermark)
+    Logos, favicons, OG images, author portraits (amir) and SVG icons are skipped.
+    The overlay is theme-adaptive (dark & light) and renders exactly one watermark."""
+    def fix_fig(mm):
+        block = mm.group(0)
+        if 'fig-wm' in block or '<img' not in block:
+            return block
+        return block.replace('<figure class="art-fig', '<figure class="art-fig fig-wm', 1)
+    html = _re.sub(r'<figure class="art-fig[^>]*>.*?</figure>', fix_fig, html, flags=_re.S)
+    parts = []
+    last = 0
+    for m in _re.finditer(r'<img\b[^>]*>', html):
+        tag = m.group(0)
+        src = _re.search(r'src="([^"]*)"', tag)
+        sv = src.group(1) if src else ''
+        if any(k in sv for k in _WM_SKIP):
+            continue
+        fstart = html.rfind('<figure', 0, m.start())
+        if fstart != -1 and 'fig-wm' in html[fstart:html.find('>', fstart) + 1] and html.find('</figure>', fstart) > m.start():
+            continue
+        if html[max(0, m.start() - 21):m.start()].endswith('<span class="wm">'):
+            continue
+        parts.append(html[last:m.start()])
+        parts.append('<span class="wm">' + tag + '</span>')
+        last = m.end()
+    if not parts:
+        return html
+    parts.append(html[last:])
+    return ''.join(parts)
+
 def page(title_fa, desc_fa, path, body, ogtype='website', extra_jsonld=''):
     hero = PAGE_HERO.get(path)
     if hero and body.lstrip().startswith('<header class="page-head">'):
         body = body.replace('<header class="page-head">',
             f'<header class="page-head hero-full" style="background-image:url(\'/assets/img/{hero}\')">', 1)
+    body = wm_images(body)
     return f'''<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
