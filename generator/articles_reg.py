@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Knowledge Base registry: 5 articles, publish calendar, post-processing
+"""Knowledge Base registry: 23 articles, publish calendar, post-processing
 (TOC/FAQ/tags/rating/author/share/related/pager), knowledge hub body, JSON-LD."""
 import re, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
@@ -11,6 +11,8 @@ import site_pages6 as P6
 import site_pages7 as P7
 import site_pages16 as P16
 import site_pages17 as P17
+import site_pages22 as P22
+import site_pages23 as P23
 
 SITE_URL = 'https://businesslink.ir'
 TAG_TAX = AL.TAG_TAX  # standard taxonomy lives in article_lib
@@ -63,6 +65,8 @@ ARTICLES = [
     P7.body_02(), P7.body_03(), P7.body_04(), P7.body_05(), P7.body_06(),
     P16.body_08(), P16.body_09(), P16.body_10(), P16.body_11(),
     P17.body_12(), P17.body_13(), P17.body_14(), P17.body_15(),
+    P22.body_16(), P22.body_17(), P22.body_18(), P22.body_19(),
+    P23.body_20(), P23.body_21(), P23.body_22(), P23.body_23(),
 ]
 
 def _split_header(body):

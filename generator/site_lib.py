@@ -711,7 +711,7 @@ JS = '''
 })();
 '''
 
-SITE_VER = "2.19.0"  # bump on every release — asset cache-busting
+SITE_VER = "2.20.0"  # bump on every release — asset cache-busting
 
 def head(title_fa, desc_fa, path, ogtype='website', extra_jsonld=''):
     return f'''<meta charset="UTF-8">
@@ -824,7 +824,7 @@ def nav(path):
         else:
             title, en, links = grp
             items = ''.join(f'<a href="{h}" data-en="{e}">{f}</a>' for h, f, e in links)
-            parts.append(f'<div class="nav-item"><button class="nav-drop" type="button" data-en="{en}">{title} <i>▾</i></button><div class="dropdown">{items}</div></div>')
+            parts.append(f'<div class="nav-item"><button class="nav-drop" type="button"><span data-en="{en}">{title}</span> <i class="dd-ic" aria-hidden="true">▾</i></button><div class="dropdown">{items}</div></div>')
     links = ''.join(parts)
     return f'''<nav><div class="nav-in">
 <a class="logo" href="index.html" aria-label="هم‌افزا — صفحهٔ اصلی"><img class="logo-w" src="/logo/logo-mark-white-192.png?v={SITE_VER}" alt="لوگوی هم‌افزا" width="38" height="38"><img class="logo-c" src="/logo/logo-mark-192.png?v={SITE_VER}" alt="لوگوی هم‌افزا" width="38" height="38"><span data-en="HamAfza">هم‌افزا</span></a>
@@ -841,7 +841,7 @@ def _grp_links(grp):
     return g[2]
 
 def footer():
-    col_org = ''.join(f'<a href="why.html" data-en="Why HamAfza">چرا هم‌افزا</a><a href="validation.html" data-en="Validation">اعتبارسنجی</a><a href="about.html" data-en="About Us">دربارهٔ ما</a><a href="contact.html" data-en="Contact">تماس با ما</a>')
+    col_org = ''.join(f'<a href="why.html" data-en="Why HamAfza">چرا هم‌افزا</a><a href="zero-to-hundred.html" data-en="Zero to Hundred">صفر تا صد</a><a href="validation.html" data-en="Validation">اعتبارسنجی</a><a href="about.html" data-en="About Us">دربارهٔ ما</a><a href="contact.html" data-en="Contact">تماس با ما</a>')
     col_svc = ''.join(f'<a href="features.html" data-en="Features">امکانات</a><a href="chapters.html" data-en="Chapters">فصل‌ها</a><a href="events.html" data-en="Events">رویدادها</a><a href="academy.html" data-en="Academy">آکادمی</a>')
     col_res = ''.join(f'<a href="knowledge.html" data-en="Knowledge Base">پایگاه دانش</a><a href="guide.html" data-en="Networking Guide">راهنمای شبکه‌سازی</a><a href="business.html" data-en="Business Plan">بیزینس پلن</a><a href="marketing.html" data-en="Marketing Plan">مارکتینگ پلن</a>')
     col_join = ''.join(f'<a href="join.html" data-en="Membership">عضویت</a><a href="join.html#tiers" data-en="Membership Tiers">سطوح عضویت</a><a href="join.html#process" data-en="Review Process">روال بررسی</a><a href="contact.html" data-en="Request an Invitation">درخواست دعوت‌نامه</a>')

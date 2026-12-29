@@ -5,6 +5,27 @@
 
 # tag: platform | content | chapter | brand | growth
 RELEASES = [
+ dict(y='1405', date_fa='۸ دی ۱۴۰۵', date_en='Dec 29, 2026', tag='platform',
+      title_fa='نسخهٔ ۲٫۲۰ — زنجیرهٔ انتشار مقالات تا ۳ بهمن تقویم شد + اتوماسیون Release',
+      title_en='v2.20 — the article pipeline scheduled through Bahman 3 + release automation',
+      sum_fa='مخزن پایگاه دانش از ۱۵ به ۲۳ مقاله رسید: هشت مقالهٔ جامع جدید با تاریخ دقیق روی تقویم شنبه/دوشنبه/چهارشنبه نشست، خرابی‌های متن (نویسه‌های غیرفارسی) ممیزی و رفع شد، آیکن زیرمنوی هدر در حالت انگلیسی هم می‌ماند و از این به بعد هر تگ نسخه، Release خودش را در گیت‌هاب می‌گیرد.',
+      sum_en='The knowledge-base pool grew from 15 to 23 articles: eight new in-depth pieces dated on the Sat/Mon/Wed calendar, foreign-script text corruption audited and fixed, the header submenu icon now survives English mode, and every version tag now produces its own GitHub Release.',
+      bullets=[
+        ('۸ مقالهٔ جدید تقویم شد (مقالهٔ ۱۶ تا ۲۳): اعتبارسنجی اعضا، اول بده، قانون یک، دفتر ارجاع، رویدادها و نمایشگاه‌ها، شبکه‌سازی دیجیتال، صفر تا صد فصل و داشبورد شبکه‌سازی — انتشار خودکار از ۱۶ دی تا ۳ بهمن ۱۴۰۵', '8 new articles scheduled (16–23): member validation, give-first, the power of one, the referral ledger, events and expos, digital networking, the 12-week chapter roadmap and the networking dashboard — auto-publishing from Jan 6 to Jan 23, 2027'),
+        ('ممیزی کامل ژنراتور برای نویسه‌های غیرفارسی/غیرانگلیسی و رفع دو خرابی در مقالهٔ «سرمایهٔ اجتماعی» (عنوان و متن) — متن فارسی مقالات ۱۰۰٪ فارسی و انگلیسیِ متناظر، کامل', 'A full foreign-script audit of the generator and two corruption fixes in the social-capital article (title and body) — Persian text is 100% Persian and the English counterpart is complete'),
+        ('رفع باگ آیکن زیرمنو (▾): در حالت انگلیسی، جایگزینی متنِ data-en آیکن را حذف می‌کرد — حالا آیکن خارج از برچسب زبانی است و در هر دو زبان نشان داده می‌شود', 'Submenu-icon (▾) bug fixed: in English mode the data-en text swap wiped the icon — the icon now lives outside the language label and shows in both languages'),
+        ('اتوماسیون Release: workflow جدید با هر push تگ v* یک GitHub Release با یادداشت کامل نسخه می‌سازد (docs/RELEASE_NOTES-latest.md) — صفحهٔ Releases گیت‌هاب همیشه به‌روز', 'Release automation: a new workflow turns every v* tag push into a GitHub Release with full notes (docs/RELEASE_NOTES-latest.md) — the Releases page stays current automatically'),
+      ]),
+ dict(y='1405', date_fa='۸ دی ۱۴۰۵', date_en='Dec 29, 2026', tag='content',
+      title_fa='تقویت زنجیرهٔ انتشار و بک‌لینک‌های داخلی مقالات جدید',
+      title_en='Stronger publishing chain and richer internal linking in the new articles',
+      sum_fa='مقالهٔ دوشنبه (سرمایهٔ اجتماعی) در چرخهٔ انتشار خودکار منتشر شد و هشت مقالهٔ جدید با شبکهٔ بک‌لینک داخلی به صفحات اعتبارسنجی، صفر تا صد، گام‌های ساخت فصل، آکادمی و رشد منطقه‌ای وصل شدند — هر مقاله با TL;DR، اینفوگرافیک SVG و FAQ دوزبانه.',
+      sum_en='Monday’s article (social capital) shipped through the auto-publish pipeline and the eight new articles link internally to the validation, zero-to-hundred, chapter-steps, academy and regional pages — each with a TL;DR, an SVG infographic and a bilingual FAQ.',
+      bullets=[
+        ('بک‌لینک داخلی جدید: مقالات ۱۶ تا ۲۳ به validation، zero-to-hundred، step-1، step-5، step-7، academy، regional و updates لینک می‌دهند — شبکهٔ لینک داخلی پایگاه دانش کامل‌تر شد', 'New internal backlinks: articles 16–23 link to validation, zero-to-hundred, step-1, step-5, step-7, academy, regional and updates — the knowledge base’s internal link web is denser'),
+        ('ایفوگرافیک‌های SVG جدید با واترمارک BusinessLink.ir: پنج لایهٔ اعتبارسنجی، منوی دادن، اثر مرکب قانون یک، قیف دفتر ارجاع، قیف رویداد، نقشهٔ ۱۲ هفته و داشبورد ۸ سنجه‌ای', 'New SVG infographics with the BusinessLink.ir watermark: the five validation layers, the giving menu, the power-of-one compounding, the ledger funnel, the event funnel, the 12-week map and the 8-metric dashboard'),
+        ('فوتر: لینک «صفر تا صد» به ستون سازمان اضافه شد؛ SITE_VER به ۲٫۲۰ bumped تا کش مرورگر بازدیدکنندگان قدیمی تازه شود', 'Footer: the “Zero to Hundred” link joined the Organization column; SITE_VER bumped to 2.20 so returning visitors get fresh assets'),
+      ]),
  dict(y='1405', date_fa='۵ دی ۱۴۰۵', date_en='Dec 26, 2026', tag='platform',
       title_fa='نسخهٔ ۲٫۱۹ — صفحهٔ اختصاصی «اعتبارسنجی»؛ پنج لایهٔ اعتماد پیش و پس از عضویت',
       title_en='v2.19 — Dedicated Validation page; five trust layers before and after membership',
@@ -317,7 +338,7 @@ def updates_body():
 <span class="kicker reveal" data-en="RELEASE NOTES">به‌روزرسانی‌ها</span>
 <h1 class="reveal" data-en-html="Every step, <span class='grad-txt'>dated and documented</span>">همهٔ قدم‌ها، <span class="grad-txt">با تاریخ و سند</span></h1>
 <p class="hero-sub reveal" data-en="The complete release history of HamAfza — from the birth of the idea on Farvardin 5, 1404, to today: every feature, every page, every change to the platform, the chapters and the knowledge base. Newest first.">تاریخچهٔ کامل نسخه‌های هم‌افزا — از تولد ایده در ۵ فروردین ۱۴۰۴ تا امروز: هر قابلیت، هر صفحه و هر تغییر در پلتفرم، فصل‌ها و پایگاه دانش. جدیدترین‌ها اول.</p>
-<div class="meta reveal" style="margin-top:14px"><span class="art-chip art-chip-soft" data-en="🕐 Last update: 5 Dey 1405">🕐 آخرین به‌روزرسانی: ۵ دی ۱۴۰۵</span>
+<div class="meta reveal" style="margin-top:14px"><span class="art-chip art-chip-soft" data-en="🕐 Last update: 8 Dey 1405">🕐 آخرین به‌روزرسانی: ۸ دی ۱۴۰۵</span>
 <span class="art-chip art-chip-soft" data-en="{len(RELEASES)} documented updates">{len(RELEASES)} به‌روزرسانی ثبت‌شده</span></div>
 </div></header>
 

@@ -1,0 +1,35 @@
+name: GitHub Release (auto on version tag)
+
+# هر بار که تگ نسخه (مثل v2.20.0) پوش شود، این workflow به‌صورت خودکار
+# یک GitHub Release با یادداشت کامل از docs/RELEASE_NOTES-latest.md می‌سازد —
+# صفحهٔ Releases گیت‌هاب همیشه با آخرین نسخه هم‌گام می‌ماند.
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create the GitHub Release from the release notes file
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "Release $GITHUB_REF_NAME already exists — updating notes"
+            gh release edit "$GITHUB_REF_NAME" \
+              --title "هم‌افزا $GITHUB_REF_NAME — BusinessLink.ir" \
+              --notes-file docs/RELEASE_NOTES-latest.md
+          else
+            gh release create "$GITHUB_REF_NAME" \
+              --title "هم‌افزا $GITHUB_REF_NAME — BusinessLink.ir" \
+              --notes-file docs/RELEASE_NOTES-latest.md
+          fi
+          echo "RELEASE-OK: https://github.com/${GITHUB_REPOSITORY}/releases/tag/$GITHUB_REF_NAME"

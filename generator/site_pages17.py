@@ -12,7 +12,7 @@ def body_12():
     dt = datetime(2026, 12, 28, 8, 0, tzinfo=TEHRAN)
     chips = meta_chips(dt, 11, ('مقالهٔ ۱۲', 'Article 12'))
     head = art_hero('/assets/img/hero-handshake.jpg',
-        'سرمایهٔ اجتماعی: دارایی نامرئی که资产负债表 شما نشان نمی‌دهد',
+        'سرمایهٔ اجتماعی: دارایی نامرئی که ترازنامهٔ شما نشان نمی‌دهد',
         'Social capital: the invisible asset your balance sheet does not show',
         'اعتماد به‌عنوان زیرساخت، سه سطح سرمایهٔ اجتماعی و چراغ‌های فرصت — چرا یک فصل ارجاع، کار یک دپارتمان بازاریابی را می‌کند.',
         'Trust as infrastructure, the three levels of social capital and opportunity lights — why a referral chapter does the work of a marketing department.',
@@ -44,7 +44,7 @@ def body_12():
  'فصل ارجاع دقیقاً برای سطوح ۲ و ۳ مهندسی شده است', 'اعتماد انباشته = هزینهٔ تراکنش پایین‌تر')}
 
 <h2 class="art-h2" data-en="3 · Trust as infrastructure">۳ · اعتماد به‌عنوان زیرساخت</h2>
-<p data-en="Trust works like a road network: invisible while it works, catastrophic when it fails. Gallup's B2B finding — only 29% of customers fully engaged, 71% at risk — is a map of worn roads; most relationships are one competitor's call away from closure. The repair crew is not a campaign; it is rhythm: the weekly meeting, the {bl_1o1} calendar, the {bl_fu} cycle. Each is a maintenance pass on the road between you and your market.">اعتماد مثل شبکهٔ جاده работает: تا کار می‌کند ناپیداست، وقتی می‌شکند فاجعه است. یافتهٔ B2B گالوپ — فقط ۲۹٪ مشتری کاملاً درگیر، ۷۱٪ در معرض ریسک — نقشهٔ جاده‌های فرسوده است؛ بیشتر رابطه‌ها یک تماسِ رقیب تا بسته‌شدن فاصله دارند. تیم تعمیر، کمپین نیست؛ ریتم است: جلسهٔ هفتگی، تقویم {bl_1o1}، چرخهٔ {bl_fu}. هر کدام یک عبورِ تعمیراتی روی جادهٔ بین شما و بازارتان است.</p>
+<p data-en="Trust works like a road network: invisible while it works, catastrophic when it fails. Gallup's B2B finding — only 29% of customers fully engaged, 71% at risk — is a map of worn roads; most relationships are one competitor's call away from closure. The repair crew is not a campaign; it is rhythm: the weekly meeting, the {bl_1o1} calendar, the {bl_fu} cycle. Each is a maintenance pass on the road between you and your market.">اعتماد مثل شبکهٔ جاده‌هاست: تا کار می‌کند ناپیداست، وقتی می‌شکند فاجعه است. یافتهٔ B2B گالوپ — فقط ۲۹٪ مشتری کاملاً درگیر، ۷۱٪ در معرض ریسک — نقشهٔ جاده‌های فرسوده است؛ بیشتر رابطه‌ها یک تماسِ رقیب تا بسته‌شدن فاصله دارند. تیم تعمیر، کمپین نیست؛ ریتم است: جلسهٔ هفتگی، تقویم {bl_1o1}، چرخهٔ {bl_fu}. هر کدام یک عبورِ تعمیراتی روی جادهٔ بین شما و بازارتان است.</p>
 
 <h2 class="art-h2" data-en="4 · Opportunity lights: signaling in a low-trust market">۴ · چراغ‌های فرصت: علامت‌دهی در بازار کم‌اعتماد</h2>
 <p data-en="In a low-trust market, the most expensive information is «who is ready to buy this week». The opportunity-light ritual makes it public inside the room: red — not now; yellow — carefully; green — open to contact. Signaling converts private knowledge into chapter infrastructure; a green light means 24 members are now actively prospecting for you — a marketing department's work, at the cost of one sentence. In {bl_rm} terms, the light is the trigger station of the referral pipeline.">در بازار کم‌اعتماد، گران‌ترین اطلاعات این است که «این هفته کسی آمادهٔ خرید است». آیین چراغ فرصت آن را داخل اتاق علنی می‌کند: قرمز — فعلاً نه؛ زرد — با احتیاط؛ سبز — آمادهٔ تماس. علامت‌دهی، دانش خصوصی را به زیرساخت فصل تبدیل می‌کند؛ یک چراغ سبز یعنی ۲۴ عضو الان برای شما پروسپکت می‌کنند — کارِ یک دپارتمان بازاریابی، به قیمت یک جمله. به زبان {bl_rm}، چراغ، ایستگاهِ ماشهٔ خط لولهٔ ارجاع است.</p>
