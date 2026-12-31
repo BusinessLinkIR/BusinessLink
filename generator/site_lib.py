@@ -719,7 +719,7 @@ JS = '''
 })();
 '''
 
-SITE_VER = "2.21.0"  # bump on every release — asset cache-busting
+SITE_VER = "2.22.0"  # bump on every release — asset cache-busting
 
 def head(title_fa, desc_fa, path, ogtype='website', extra_jsonld=''):
     return f'''<meta charset="UTF-8">
@@ -797,8 +797,6 @@ NAV_GROUPS = [
     ('سازمان', 'Organization', [('why.html', 'چرا هم‌افزا', 'Why HamAfza'),
                                  ('zero-to-hundred.html', 'صفر تا صد', 'Zero to Hundred'),
                                  ('validation.html', 'اعتبارسنجی', 'Validation'),
-                                 ('about.html', 'دربارهٔ ما', 'About'),
-                                 ('contact.html', 'تماس با ما', 'Contact'),
                                  ('regional.html', 'رشد منطقه‌ای', 'Regional Growth')]),
     ('خدمات', 'Services', [('features.html', 'امکانات', 'Features'),
                             ('chapters.html', 'فصل‌ها', 'Chapters'),
@@ -819,7 +817,9 @@ NAV_GROUPS = [
     ('برند', 'Brand', [('partner.html', 'برنامهٔ پارتنر', 'Partner Program'),
                           ('store.html', 'فروشگاه برندینگ', 'Brand Store'),
                           ('media.html', 'رسانه و خبر', 'Media & Press')]),
-    (None, 'updates.html', 'به‌روزرسانی', 'Updates'),
+    ('ارتباط با ما', 'Contact Us', [('about.html', 'دربارهٔ ما', 'About'),
+                          ('contact.html', 'تماس با ما', 'Contact'),
+                          ('updates.html', 'به‌روزرسانی', 'Updates')]),
     (None, 'join.html', 'عضویت', 'Join'),
 ]
 
@@ -967,7 +967,7 @@ def page(title_fa, desc_fa, path, body, ogtype='website', extra_jsonld=''):
     hero = PAGE_HERO.get(path)
     if hero and body.lstrip().startswith('<header class="page-head">'):
         body = body.replace('<header class="page-head">',
-            f'<header class="page-head hero-full" style="background-image:url(\'/assets/img/{hero}\')">', 1)
+            f'<header class="page-head hero-full" style="background-image:url(\'/assets/img/{hero}?v={SITE_VER}\')">', 1)
     body = wm_images(body)
     return f'''<!DOCTYPE html>
 <html lang="fa" dir="rtl">

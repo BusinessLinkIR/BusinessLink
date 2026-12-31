@@ -79,7 +79,9 @@ def meta_chips(dt, read_min, special=None):
     return f'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">{"".join(chips)}</div>'
 
 def art_hero(img, title_fa, title_en, sub_fa, sub_en, chips_html, alt_fa):
-    return f'''<header class="art-hero art-hero-full" style="background-image:url('{img}')">
+    # cache-bust raster hero images (SVG-safe)
+    img_v = f'{img}?v=2.22.0' if img.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')) else img
+    return f'''<header class="art-hero art-hero-full" style="background-image:url('{img_v}')">
   <div class="hs-shade" style="background:linear-gradient(to top,rgba(4,10,18,.96) 0%,rgba(4,10,18,.62) 46%,rgba(7,11,20,.18) 100%)"></div>
   <div class="container">
     {chips_html}
