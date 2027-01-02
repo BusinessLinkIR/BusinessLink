@@ -16,7 +16,7 @@
 - [/customer-lifetime-value](https://businesslink.ir/customer-lifetime-value.html): ارزش طول عمر مشتری (CLV): عددی که به شما می‌گوید برای یک مشتری چند بدهید (منتشرشده — شنبه، ۵ دی ۱۴۰۵ — ساعت ۰۸:۰۰)
 - [/social-capital-trust](https://businesslink.ir/social-capital-trust.html): سرمایهٔ اجتماعی: دارایی نامرئی که ترازنامهٔ شما نشان نمی‌دهد (منتشرشده — دوشنبه، ۷ دی ۱۴۰۵ — ساعت ۰۸:۰۰)
 - [/thought-leadership-b2b](https://businesslink.ir/thought-leadership-b2b.html): مرجعیت صنعتی: روشی که خریدار B2B از شما شروع می‌کند (منتشرشده — چهارشنبه، ۹ دی ۱۴۰۵ — ساعت ۰۸:۰۰)
-- [/chapter-president](https://businesslink.ir/chapter-president.html): رئیس فصل: شغلی که ۷۰٪ موفقیت فصل شما را تعیین می‌کند (زمان‌بندی‌شده — شنبه، ۱۲ دی ۱۴۰۵ — ساعت ۰۸:۰۰)
+- [/chapter-president](https://businesslink.ir/chapter-president.html): رئیس فصل: شغلی که ۷۰٪ موفقیت فصل شما را تعیین می‌کند (منتشرشده — شنبه، ۱۲ دی ۱۴۰۵ — ساعت ۰۸:۰۰)
 - [/bni-model-iran](https://businesslink.ir/bni-model-iran.html): مدل BNI و درس‌های آن برای بازار ایران: چه چیزی قابل کپی است و چه چیزی نه (زمان‌بندی‌شده — دوشنبه، ۱۴ دی ۱۴۰۵ — ساعت ۰۸:۰۰)
 - [/member-validation-trust](https://businesslink.ir/member-validation-trust.html): اعتبارسنجی اعضا: سپر اعتمادی که هر معامله را ارزان‌تر می‌کند (زمان‌بندی‌شده — چهارشنبه، ۱۶ دی ۱۴۰۵ — ساعت ۰۸:۰۰)
 - [/give-first-economics](https://businesslink.ir/give-first-economics.html): اول بده: اقتصادی که در آن کسی که اول می‌دهد، برنده می‌شود (زمان‌بندی‌شده — شنبه، ۱۹ دی ۱۴۰۵ — ساعت ۰۸:۰۰)
